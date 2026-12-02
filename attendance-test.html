@@ -24,15 +24,14 @@ const bonuses={7:100,14:300,21:500,30:1000};
 let username="",records={},serverBalance=null;
 const balanceLabels={ko:["조회 중","조회 실패","기기 출석 임시 기록"],en:["Loading","Unavailable","Local check-in preview"],zh:["查询中","查询失败","本地签到记录"],ja:["取得中","取得失敗","端末の出席記録"],vi:["Đang tải","Không thể tải","Điểm danh trên thiết bị"],id:["Memuat","Gagal memuat","Catatan presensi lokal"],es:["Cargando","No disponible","Registro local"],fr:["Chargement","Indisponible","Pointage local"],de:["Laden","Nicht verfügbar","Lokaler Check-in"],pt:["Carregando","Indisponível","Registro local"]};
 const bl=balanceLabels[attendanceLanguage]||balanceLabels.en;
-async function refreshBalance(){const name=username,token=sessionStorage.getItem("pi_access_token");serverBalance=null;render();try{const r=await fetch("https://kmon-points-testnet.jamieahn72.workers.dev/me",{headers:{Authorization:"Bearer "+token},cache:"no-store",redirect:"error"});const d=await r.json();if(!r.ok||d.username!==name||d.network!=="testnet"||!Number.isSafeInteger(d.balance)||d.balance<0)throw Error("balance");if(username!==name)return;serverBalance=d.balance;}catch{if(username!==name)return;serverBalance=-1;}render();}
-function key(){return "kmon-sandbox-attendance-v1:"+username}
-function read(){try{const data=JSON.parse(localStorage.getItem(key())||"{}");return data&&typeof data==="object"&&!Array.isArray(data)?data:{}}catch{return {}}}
+let busy=false,ready=false,serverToday="";
+async function refreshBalance(method="GET"){if(busy)return;const name=username,token=sessionStorage.getItem("pi_access_token");busy=true;ready=false;render();try{const r=await fetch("https://kmon-points-testnet.jamieahn72.workers.dev/checkin",{method,headers:{Authorization:"Bearer "+token},cache:"no-store",redirect:"error"});const d=await r.json();if(!r.ok||d.username!==name||d.network!=="testnet"||!Number.isSafeInteger(d.balance)||d.balance<0||!Array.isArray(d.records)||!/^\d{4}-\d{2}-\d{2}$/.test(d.today))throw Error("balance");if(username!==name)return;serverBalance=d.balance;serverToday=d.today;records=Object.fromEntries(d.records.map(x=>[x.checkin_date,true]));ready=true;}catch{if(username===name)serverBalance=-1;}finally{busy=false;render();}}
 function render(){
- const now=today(),prefix=now.slice(0,7),days=new Date(Number(now.slice(0,4)),Number(now.slice(5,7)),0).getDate();
+ const now=serverToday||today(),prefix=now.slice(0,7),days=new Date(Number(now.slice(0,4)),Number(now.slice(5,7)),0).getDate();
  $("month").textContent=tr(19,prefix);
  const checked=Object.keys(records).filter(d=>records[d]===true);
  $("balance").textContent=!username?"— KP":serverBalance===null?bl[0]:serverBalance<0?bl[1]:serverBalance.toLocaleString()+" KP";
- $("local-preview").textContent=username?bl[2]+": "+checked.reduce((sum,d)=>sum+20+(bonuses[streakAt(d)]||0),0).toLocaleString()+" KP":"";
+ $("local-preview").textContent="";
  let streak=0,cursor=records[now]?now:dateBefore(now);
  while(cursor.slice(0,7)===prefix&&records[cursor]===true){streak++;cursor=dateBefore(cursor);if(streak>3660)break}
  $("streak").textContent=tr(20,streak);
@@ -48,17 +47,17 @@ function render(){
  const label=document.createElement("span");label.textContent=tr(23,i);node.append(label);
  if(bonus){const gift=document.createElementNS("http://www.w3.org/2000/svg","svg");gift.setAttribute("viewBox","0 0 24 24");gift.setAttribute("fill","none");gift.setAttribute("stroke","currentColor");gift.setAttribute("stroke-width","2");gift.setAttribute("aria-hidden","true");const p=document.createElementNS("http://www.w3.org/2000/svg","path");p.setAttribute("d","M3 8h18v4H3z M5 12v9h14v-9 M12 8v13 M12 8C3 8 5 0 9 4l3 4 M12 8c9 0 7-8 3-4z");gift.append(p);node.append(gift)}
  if(done){const check=document.createElement("span");check.textContent="✓";node.append(check)}
- node.disabled=d!==now||!username||done;node.setAttribute("aria-label",d+(done?tr(24):d===now?tr(25):tr(26))+(bonus?tr(27):""));if(!node.disabled)node.onclick=checkInToday;$("calendar").append(node)}
+ node.disabled=d!==now||!username||done||!ready||busy;node.setAttribute("aria-label",d+(done?tr(24):d===now?tr(25):tr(26))+(bonus?tr(27):""));if(!node.disabled)node.onclick=checkInToday;$("calendar").append(node)}
 
  const done=records[now]===true;
  $("message").textContent=!username?tr(28):done?tr(29):tr(30);
 }
 function streakAt(day){let count=1,cursor=dateBefore(day);while(cursor.slice(0,7)===day.slice(0,7)&&records[cursor]===true){count++;cursor=dateBefore(cursor);if(count>3660)break}return count}
-function setUser(name){username=name;records=read();$("user").textContent="@"+name;$("login").textContent=tr(31);$("login").disabled=true;refreshBalance()}
+function setUser(name){username=name;records={};$("user").textContent="@"+name;$("login").textContent=tr(31);$("login").disabled=true;refreshBalance()}
 async function verify(token){const response=await fetch("https://api.minepi.com/v2/me",{headers:{Authorization:"Bearer "+token}});if(!response.ok)throw Error(tr(32));const data=await response.json();if(!data.username)throw Error(tr(33));return data.username}
 $("login").onclick=async()=>{const btn=$("login");btn.disabled=true;try{if(!window.Pi?.authenticate)throw Error(tr(34));const auth=await Pi.authenticate(["username"],payment=>console.info("미완료 결제:",payment?.identifier));if(!auth?.accessToken)throw Error(tr(35));const name=await verify(auth.accessToken);sessionStorage.setItem("pi_access_token",auth.accessToken);sessionStorage.setItem("pi_username",name);setUser(name)}catch(e){$("message").textContent=tr(36)+(e.message||tr(37));btn.disabled=false}};
 async function restorePiLogin(){const token=sessionStorage.getItem("pi_access_token");if(!token)return;$("user").textContent=tr(38);$("login").disabled=true;try{const name=await verify(token);setUser(name)}catch(e){$("user").textContent=tr(3);$("login").disabled=false;$("message").textContent=tr(39);console.warn("KMON 출석 로그인 복원 실패:",e?.message)}}
-function checkInToday(){if(!username)return;const now=today();records=read();if(records[now]){render();return}records[now]=true;try{localStorage.setItem(key(),JSON.stringify(records));render()}catch{records=read();render();$("message").textContent=tr(40);}}
+function checkInToday(){if(username&&ready&&!busy)refreshBalance("POST");}
 render();
 restorePiLogin();
 </script></body></html>
