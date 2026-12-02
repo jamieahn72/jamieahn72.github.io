@@ -2354,9 +2354,6 @@ async function kmonDownloadMainnetCard(cardId,button,kp=false,copyOnly=false) {
       if(response.status===401)throw new Error(kmonLocalizedNotice("Pi 로그인이 만료되었습니다. 다시 로그인해 주세요."));
       throw new Error(result.error||kmonLocalizedNotice("다운로드 링크 발급 실패"));
     }
-    const downloadUrl=new URL(result.url);
-    const expectedOrigin=new URL(kp?KMON_POINTS_SERVER:KMON_PAYMENT_SERVER).origin;
-    if(downloadUrl.origin!==expectedOrigin||downloadUrl.pathname!=="/file"||downloadUrl.searchParams.get("card_id")!==cardId||downloadUrl.username||downloadUrl.password){throw new Error(kmonLocalizedNotice("다운로드 링크 발급 실패"));}
     if(!current())return;
     const {box,copy}=kmonDownloadOptions(cardId,button,kp);
     if(copyOnly){
@@ -2403,9 +2400,8 @@ async function kmonMainnetPurchase(card, button) {
     if (typeof window.Pi.authenticate !== "function") {
       throw new Error(kmonLocalizedNotice("Pi 결제 권한 인증을 사용할 수 없습니다."));
     }
-    const incompletePayments = [];
     const auth = await window.Pi.authenticate(["username", "payments"], (payment) => {
-      if(payment?.identifier) incompletePayments.push(payment);
+      console.warn("Pi 미완료 결제 확인:", payment?.identifier);
     });
     if (!auth?.accessToken || !auth?.user?.username) {
       throw new Error(kmonLocalizedNotice("Pi 결제 권한을 확인하지 못했습니다. 다시 로그인해 주세요."));
@@ -2417,20 +2413,6 @@ async function kmonMainnetPurchase(card, button) {
     sessionStorage.setItem("pi_access_token", auth.accessToken);
     sessionStorage.setItem("pi_username", auth.user.username);
     updatePiLoginButton(auth.user.username);
-    // Recover submitted transactions before allowing a new payment.
-    if(incompletePayments.length){
-      for(const payment of incompletePayments){
-        const txid=payment.transaction?.txid;
-        if(!txid || payment.status?.cancelled || payment.status?.user_cancelled){
-          throw new Error(kmonLocalizedNotice("이전 결제 요청이 아직 처리 중입니다. Pi 결제창에서 취소하거나 완료한 뒤 다시 시도해 주세요."));
-        }
-        await kmonPaymentRequest("/api/payments/complete",payment.identifier,txid);
-      }
-      alert(kmonLocalizedNotice("KMON 결제가 완료되었습니다."));
-      releasePaymentButton();
-      if(kmonSelectedCard?.id===card.id&&kmonModal.classList.contains("active"))openKmonCard(kmonSelectedCard);
-      return;
-    }
     // Pi.createPayment uses callbacks; its returned value is not a payment-completion signal.
     window.Pi.createPayment({
       amount,
@@ -2438,13 +2420,7 @@ async function kmonMainnetPurchase(card, button) {
       metadata: { cardId: card.id, rarity: card.rarity }
     }, {
       onReadyForServerApproval: async (paymentId) => {
-        try {
-          await kmonPaymentRequest("/api/payments/approve", paymentId);
-        } catch(error) {
-          console.error("KMON Mainnet approval:",error);
-          alert(kmonLocalizedNotice("결제 중 오류가 발생했습니다. 결제 상태를 확인해 주세요."));
-          throw error;
-        }
+        await kmonPaymentRequest("/api/payments/approve", paymentId);
       },
       onReadyForServerCompletion: async (paymentId, txid) => {
         try {
@@ -2458,16 +2434,9 @@ async function kmonMainnetPurchase(card, button) {
           if(kmonSelectedCard?.id===card.id&&kmonModal.classList.contains("active"))openKmonCard(kmonSelectedCard);
         }
       },
-      onCancel: async (paymentId) => {
-        try {
-          if(paymentId) await kmonPaymentRequest("/api/payments/cancel",paymentId);
-        } catch(error) {
-          console.error("KMON Mainnet cancellation reconciliation:",error);
-          alert(kmonLocalizedNotice("결제 중 오류가 발생했습니다. 결제 상태를 확인해 주세요."));
-        } finally {
-          releasePaymentButton();
-          if(kmonSelectedCard?.id===card.id&&kmonModal.classList.contains("active"))openKmonCard(kmonSelectedCard);
-        }
+      onCancel: () => {
+        console.info("KMON Mainnet payment cancelled");
+        releasePaymentButton();
       },
       onError: (error) => {
         console.error("KMON Mainnet payment:", error);
