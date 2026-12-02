@@ -2354,6 +2354,9 @@ async function kmonDownloadMainnetCard(cardId,button,kp=false,copyOnly=false) {
       if(response.status===401)throw new Error(kmonLocalizedNotice("Pi 로그인이 만료되었습니다. 다시 로그인해 주세요."));
       throw new Error(result.error||kmonLocalizedNotice("다운로드 링크 발급 실패"));
     }
+    const downloadUrl=new URL(result.url);
+    const expectedOrigin=new URL(kp?KMON_POINTS_SERVER:KMON_PAYMENT_SERVER).origin;
+    if(downloadUrl.origin!==expectedOrigin||downloadUrl.pathname!=="/file"||downloadUrl.searchParams.get("card_id")!==cardId||downloadUrl.username||downloadUrl.password){throw new Error(kmonLocalizedNotice("다운로드 링크 발급 실패"));}
     if(!current())return;
     const {box,copy}=kmonDownloadOptions(cardId,button,kp);
     if(copyOnly){
@@ -2420,7 +2423,13 @@ async function kmonMainnetPurchase(card, button) {
       metadata: { cardId: card.id, rarity: card.rarity }
     }, {
       onReadyForServerApproval: async (paymentId) => {
-        await kmonPaymentRequest("/api/payments/approve", paymentId);
+        try {
+          await kmonPaymentRequest("/api/payments/approve", paymentId);
+        } catch(error) {
+          console.error("KMON Mainnet approval:",error);
+          alert(kmonLocalizedNotice("결제 중 오류가 발생했습니다. 결제 상태를 확인해 주세요."));
+          throw error;
+        }
       },
       onReadyForServerCompletion: async (paymentId, txid) => {
         try {
