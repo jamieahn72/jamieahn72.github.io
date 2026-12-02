@@ -3249,7 +3249,7 @@ function openKmonCard(card){
  const pilot=["egg-normal","chery-normal","chemi-normal"].includes(card.id);let status=content.querySelector("#kmon-card-status");if(!status){status=document.createElement("div");status.id="kmon-card-status";status.style.cssText="text-align:center;color:#987632;font-weight:700;margin-top:12px;";kp.before(status);}status.hidden=true;status.style.display="none";kp.style.background="var(--orange)";kp.hidden=!pilot;if(buy){buy.hidden=pilot;buy.style.display=pilot?"none":"";}
  kp.style.display="none";
  kp.disabled=true;
- kp.textContent=kpLabels[activeLanguage]||kpLabels.en;
+ kp.textContent=kpLabels[activeLanguage]||kpLabels.en;kp.dataset.purchaseLabel=kp.textContent;
  if(pilot)kmonSetupKP(card.id,kp,download);
 
 
@@ -3260,21 +3260,25 @@ const KMON_POINTS_SERVER="https://kmon-points-testnet.jamieahn72.workers.dev";
 async function kmonSetupKP(id,button,download){
  const buy=button.parentElement.querySelector(".sero-buy-button"),status=button.parentElement.querySelector("#kmon-card-status");const show=(el,v)=>{el.hidden=!v;el.style.display=v?"block":"none";};const owned=(isKP=false)=>{show(buy,false);show(button,false);show(download,true);const notice=button.parentElement.querySelector(".sero-modal-notice");if(notice)show(notice,false);kmonDownloadOptions(id,download,isKP);status.textContent=activeLanguage==="ko"?"이미 소장한 카드입니다.":"Already owned.";show(status,true);};
  const token=sessionStorage.getItem("pi_access_token");
- if(!token)return;
+ if(!token){status.textContent=kmonLocalizedNotice("먼저 Pi 로그인을 해 주세요.");show(status,true);return;}
  const headers={Authorization:"Bearer "+token};
  const current=()=>kmonSelectedCard?.id===id&&sessionStorage.getItem("pi_access_token")===token;
  const ko=activeLanguage==="ko";
+ const retry=()=>{if(!current())return;status.textContent=ko?"소장 여부를 확인하지 못했습니다. 다시 확인해 주세요.":"Could not verify ownership. Please retry.";show(status,true);button.textContent=ko?"다시 확인":"Retry";show(button,true);button.disabled=false;button.onclick=()=>{if(current()){button.disabled=true;show(button,false);kmonSetupKP(id,button,download);}};};
+ status.textContent=ko?"소장 여부 확인 중...":"Checking ownership...";show(status,true);
  try{
- const responses=await Promise.all([fetch(KMON_POINTS_SERVER+"/cards",{headers,cache:"no-store"}),fetch("https://kmon-payment.jamieahn72.workers.dev/api/my-cards",{headers,cache:"no-store"})]);
- if(responses.some(r=>!r.ok))return;
- const [kp,pi]=await Promise.all(responses.map(r=>r.json()));
- if(!current()||!Array.isArray(kp.cards)||!Array.isArray(pi.cards)||!pi.success)return;
- if(kp.cards.some(c=>c.card_id===id)){
+ const read=async(url)=>{const r=await fetch(url,{headers,cache:"no-store"});if(!r.ok)throw Error("Ownership lookup failed");return r.json();};
+ const [kr,pr]=await Promise.allSettled([read(KMON_POINTS_SERVER+"/cards"),read(KMON_PAYMENT_SERVER+"/api/my-cards")]);
+ if(!current())return;
+ const kp=kr.status==="fulfilled"?kr.value:null,pi=pr.status==="fulfilled"?pr.value:null;
+ if(Array.isArray(kp?.cards)&&kp.cards.some(c=>c.card_id===id)){
  owned(true);
  download.onclick=()=>{if(current())return kmonDownloadTestCard(id,download,true);};
  return;
  }
- if(pi.cards.includes(id)){owned();return;}
+ if(pi?.success&&Array.isArray(pi.cards)&&pi.cards.includes(id)){owned();return;}
+ if(!Array.isArray(kp?.cards)||!pi?.success||!Array.isArray(pi.cards)){retry();return;}
+ button.textContent=button.dataset.purchaseLabel||button.textContent;
  show(status,false);show(buy,true);show(button,true);show(download,false);
  button.disabled=false;
  button.onclick=async()=>{
@@ -3288,7 +3292,7 @@ async function kmonSetupKP(id,button,download){
  }catch(e){alert((ko?"구매 상태 확인: ":"Check purchase status: ")+e.message);}
  if(current())await kmonSetupKP(id,button,download);
  };
- }catch(e){if(current())button.disabled=true;}
+ }catch(e){retry();}
 }
 const KMON_PAYMENT_SERVER = "https://kmon-payment.jamieahn72.workers.dev";
 async function kmonPaymentRequest(path, paymentId, txid) {
