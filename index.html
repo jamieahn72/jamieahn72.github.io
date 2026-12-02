@@ -2458,9 +2458,16 @@ async function kmonMainnetPurchase(card, button) {
           if(kmonSelectedCard?.id===card.id&&kmonModal.classList.contains("active"))openKmonCard(kmonSelectedCard);
         }
       },
-      onCancel: () => {
-        console.info("KMON Mainnet payment cancelled");
-        releasePaymentButton();
+      onCancel: async (paymentId) => {
+        try {
+          if(paymentId) await kmonPaymentRequest("/api/payments/cancel",paymentId);
+        } catch(error) {
+          console.error("KMON Mainnet cancellation reconciliation:",error);
+          alert(kmonLocalizedNotice("결제 중 오류가 발생했습니다. 결제 상태를 확인해 주세요."));
+        } finally {
+          releasePaymentButton();
+          if(kmonSelectedCard?.id===card.id&&kmonModal.classList.contains("active"))openKmonCard(kmonSelectedCard);
+        }
       },
       onError: (error) => {
         console.error("KMON Mainnet payment:", error);
