@@ -2403,8 +2403,9 @@ async function kmonMainnetPurchase(card, button) {
     if (typeof window.Pi.authenticate !== "function") {
       throw new Error(kmonLocalizedNotice("Pi 결제 권한 인증을 사용할 수 없습니다."));
     }
+    const incompletePayments = [];
     const auth = await window.Pi.authenticate(["username", "payments"], (payment) => {
-      console.warn("Pi 미완료 결제 확인:", payment?.identifier);
+      if(payment?.identifier) incompletePayments.push(payment);
     });
     if (!auth?.accessToken || !auth?.user?.username) {
       throw new Error(kmonLocalizedNotice("Pi 결제 권한을 확인하지 못했습니다. 다시 로그인해 주세요."));
@@ -2416,6 +2417,20 @@ async function kmonMainnetPurchase(card, button) {
     sessionStorage.setItem("pi_access_token", auth.accessToken);
     sessionStorage.setItem("pi_username", auth.user.username);
     updatePiLoginButton(auth.user.username);
+    // Recover submitted transactions before allowing a new payment.
+    if(incompletePayments.length){
+      for(const payment of incompletePayments){
+        const txid=payment.transaction?.txid;
+        if(!txid || payment.status?.cancelled || payment.status?.user_cancelled){
+          throw new Error(kmonLocalizedNotice("이전 결제 요청이 아직 처리 중입니다. Pi 결제창에서 취소하거나 완료한 뒤 다시 시도해 주세요."));
+        }
+        await kmonPaymentRequest("/api/payments/complete",payment.identifier,txid);
+      }
+      alert(kmonLocalizedNotice("KMON 결제가 완료되었습니다."));
+      releasePaymentButton();
+      if(kmonSelectedCard?.id===card.id&&kmonModal.classList.contains("active"))openKmonCard(kmonSelectedCard);
+      return;
+    }
     // Pi.createPayment uses callbacks; its returned value is not a payment-completion signal.
     window.Pi.createPayment({
       amount,
