@@ -3271,13 +3271,7 @@ async function kmonSetupKP(id,button,download){
  if(!current()||!Array.isArray(kp.cards)||!Array.isArray(pi.cards)||!pi.success)return;
  if(kp.cards.some(c=>c.card_id===id)){
  owned();
- download.onclick=async()=>{
- try{
- const r=await fetch(KMON_POINTS_SERVER+"/download?card_id="+encodeURIComponent(id),{headers,cache:"no-store"});
- if(!r.ok)throw Error("Download failed");
- const blob=await r.blob();const u=URL.createObjectURL(blob);const a=document.createElement("a");a.href=u;a.download="KMON_"+id+"_TesT.png";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000);
- }catch(e){alert(ko?"다운로드 실패":"Download failed");}
- };
+ download.onclick=()=>{if(current())return kmonDownloadTestCard(id,download,true);};
  return;
  }
  if(pi.cards.includes(id)){owned();return;}
@@ -3309,15 +3303,15 @@ async function kmonPaymentRequest(path, paymentId, txid) {
   if (!response.ok || !result.success) throw new Error(result.error || kmonLocalizedNotice("결제 서버 오류"));
   return result;
 }
-async function kmonDownloadTestCard(cardId,button) {
+async function kmonDownloadTestCard(cardId,button,kp=false) {
   const token=sessionStorage.getItem("pi_access_token");
   if(!token){alert(kmonLocalizedNotice("먼저 Pi 로그인을 해 주세요."));return;}
   button.disabled=true;
   const original=button.textContent;
   button.textContent=kmonLocalizedNotice("구매 확인 및 다운로드 준비 중...");
   try{
-    const response=await fetch(KMON_PAYMENT_SERVER+"/api/cards/"+encodeURIComponent(cardId)+"/download-link",{
-      method:"POST",headers:{"Authorization":"Bearer "+token},cache:"no-store"
+    const response=await fetch(kp?KMON_POINTS_SERVER+"/download-link?card_id="+encodeURIComponent(cardId):KMON_PAYMENT_SERVER+"/api/cards/"+encodeURIComponent(cardId)+"/download-link",{
+      method:kp?"GET":"POST",headers:{"Authorization":"Bearer "+token},cache:"no-store"
     });
     const result=await response.json();
     if(!response.ok||!result.success||!result.url){
