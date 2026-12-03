@@ -798,6 +798,7 @@ section { padding:30px 20px; }
 .episode-grid .episode-video { width:100%; margin:0; }
 .episode-item { min-width:0; }
 .episode-title { margin:8px 0 0; font-size:14px; font-weight:700; }
+#episode-title-1 { color:var(--orange); }
 @media (max-width: 600px) { .episode-grid { grid-template-columns:1fr; } }
 
 /* 도감 */
@@ -1970,7 +1971,21 @@ function applyTranslations(language) {
 
   document.querySelector(".more-monsters-button").textContent = t.more;
   document.querySelector("#videos .section-title").textContent = t.videos;
-  { const names = {ko:["뚱보아귀","물귀신"],en:["Hungry Monster","Water Ghost"],zh:["贪吃鬼","水鬼"],ja:["食いしん坊の鬼","水鬼"],vi:["Quỷ háu ăn","Ma nước"],id:["Monster Rakus","Hantu Air"],es:["Monstruo glotón","Fantasma del agua"],fr:["Monstre glouton","Fantôme de l’eau"],de:["Gefräßiges Monster","Wassergeist"],pt:["Monstro guloso","Fantasma da água"]}; const pair = names[activeLanguage] || names.ko; document.getElementById("episode-title-1").textContent = "EP.01 " + pair[0]; document.getElementById("episode-title-2").textContent = "EP.02 " + pair[1]; }
+  const episodeNames = {
+    ko: ["뚱보아귀", "물귀신"],
+    en: ["Hungry Monster", "Water Ghost"],
+    zh: ["贪吃鬼", "水鬼"],
+    ja: ["食いしん坊の鬼", "水鬼"],
+    vi: ["Quỷ háu ăn", "Ma nước"],
+    id: ["Monster Rakus", "Hantu Air"],
+    es: ["Monstruo glotón", "Fantasma del agua"],
+    fr: ["Monstre glouton", "Fantôme de l’eau"],
+    de: ["Gefräßiges Monster", "Wassergeist"],
+    pt: ["Monstro guloso", "Fantasma da água"],
+  };
+  const [episodeOne, episodeTwo] = episodeNames[language] || episodeNames.ko;
+  document.getElementById("episode-title-1").textContent = `EP.01 ${episodeOne}`;
+  document.getElementById("episode-title-2").textContent = `EP.02 ${episodeTwo}`;
   document.querySelector("#cards .section-title").textContent = t.cards;
 
   document.querySelectorAll("#bottom-nav a span:last-child")
