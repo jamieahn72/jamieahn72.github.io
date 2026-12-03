@@ -793,6 +793,13 @@ section { padding:30px 20px; }
   object-fit:contain;
 }
 
+
+.episode-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; margin:16px auto 0; }
+.episode-grid .episode-video { width:100%; margin:0; }
+.episode-item { min-width:0; }
+.episode-title { margin:8px 0 0; font-size:14px; font-weight:700; }
+@media (max-width: 600px) { .episode-grid { grid-template-columns:1fr; } }
+
 /* 도감 */
 .cards {
   display:grid; grid-template-columns:repeat(2,minmax(0,1fr));
@@ -1201,11 +1208,25 @@ if (/Android/i.test(navigator.userAgent) &&
   <section id="videos">
     <div class="label">WATCH KMON</div>
     <h2 class="section-title">에피소드 영상</h2>
+    <div class="episode-grid">
+      <article class="episode-item">
     <div class="episode-video">
       <video controls playsinline preload="metadata">
         <source src="ddboaq_vod_1.mp4" type="video/mp4">
         브라우저에서 영상을 재생할 수 없습니다.
       </video>
+    </div>
+        <h3 class="episode-title" id="episode-title-1">EP.01 뚱보아귀</h3>
+      </article>
+      <article class="episode-item">
+    <div class="episode-video">
+      <video controls playsinline preload="metadata">
+        <source src="water-ghost-final-mix.mp4" type="video/mp4">
+        브라우저에서 영상을 재생할 수 없습니다.
+      </video>
+    </div>
+        <h3 class="episode-title" id="episode-title-2">EP.02 물귀신</h3>
+      </article>
     </div>
   </section>
 
@@ -1949,6 +1970,7 @@ function applyTranslations(language) {
 
   document.querySelector(".more-monsters-button").textContent = t.more;
   document.querySelector("#videos .section-title").textContent = t.videos;
+  { const names = {ko:["뚱보아귀","물귀신"],en:["Hungry Monster","Water Ghost"],zh:["贪吃鬼","水鬼"],ja:["食いしん坊の鬼","水鬼"],vi:["Quỷ háu ăn","Ma nước"],id:["Monster Rakus","Hantu Air"],es:["Monstruo glotón","Fantasma del agua"],fr:["Monstre glouton","Fantôme de l’eau"],de:["Gefräßiges Monster","Wassergeist"],pt:["Monstro guloso","Fantasma da água"]}; const pair = names[activeLanguage] || names.ko; document.getElementById("episode-title-1").textContent = "EP.01 " + pair[0]; document.getElementById("episode-title-2").textContent = "EP.02 " + pair[1]; }
   document.querySelector("#cards .section-title").textContent = t.cards;
 
   document.querySelectorAll("#bottom-nav a span:last-child")
