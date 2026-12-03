@@ -1376,6 +1376,13 @@ if (/Android/i.test(navigator.userAgent) &&
   <div class="detail-bottom"><a class="detail-back" href="#monster-index">← 도감으로 돌아가기</a></div>
 </main>
 
+<main id="geuseundae-detail" class="character-detail">
+  <a class="detail-back" href="#monster-index">← 도감으로 돌아가기</a>
+  <div class="detail-heading"><div class="label">KMON CHARACTER</div><h1>그슨대 (Geusundae)</h1><p class="detail-intro">악귀 : 그슨대</p></div>
+  <div class="character-gallery" id="geuseundae-gallery"></div>
+  <div class="detail-bottom"><a class="detail-back" href="#monster-index">← 도감으로 돌아가기</a></div>
+</main>
+
 <footer id="page-footer"><div>© Kmon · Discover Korean Monsters</div></footer>
 
 <nav class="bottom-nav" id="bottom-nav" aria-label="주요 메뉴">
@@ -1421,7 +1428,7 @@ function renderCharacterDescription(element, description, characterName) {
   if (!element) return;
   element.textContent = description;
   const lines = description.split("\n");
-  const abilityIndex = lines.findIndex(line => /^(고유 능력|Special Ability|专属能力|固有能力|Năng lực đặc biệt)\s*\|/.test(line));
+  const abilityIndex = lines.findIndex(line => /^(고유 능력|Special Ability|专属能力|固有能力|Năng lực đặc biệt)\s*\|/.test(line) || (characterName === "geuseundae" && /^(Kemampuan Khusus|Habilidad especial|Capacité spéciale|Besondere Fähigkeit|Habilidade especial)\s*\|/.test(line)));
   if (abilityIndex < 0) return;
   element.textContent = lines.slice(0, abilityIndex).join("\n").trimEnd();
   const title = document.createElement("strong");
@@ -1505,6 +1512,7 @@ createGallery("water_ghost-gallery",water_ghostImages,water_ghostDescription);
 createGallery("dong_girl-gallery",dong_girlImages,dong_girlDescription);
 createGallery("bbeaq-gallery",bbeaqImages,bbeaqDescription);
 createGallery("dong_boy-gallery",dong_boyImages,dong_boyDescription);
+createGallery("geuseundae-gallery",["geuseundae_1.png","geuseundae_2.png","geuseundae_3.png","geuseundae_4.png"],"작은 몸집에 거대한 공포를 숨기고 다니는 어둠 속의 장난꾸러기, 그슨대.\n\n제주도의 옛이야기에서 전해 내려오는 요사스러운 악귀로, 컴컴한 밤에 나타나 어둠 속에서 한없이 거대한 형상으로 변하는 존재다.\n\n작고 귀여운 외모와 달리 심술과 장난기가 가득하며, 상대를 깜짝 놀라게 하는 것을 무엇보다 좋아한다.\n\n평소에는 자신의 몸집보다 큰 부채를 등에 메고 다니며, 장난칠 상대를 찾아 어슬렁거린다. 작은 몸집 때문에 별다른 위협을 느끼지 못하고 방심하는 순간, 장난이 시작된다.\n\n등 뒤에 메고 있던 부채가 순식간에 위로 길게 솟아오르고, 거대한 부채가 펼쳐지는 순간 무시무시한 그림자 괴물이 모습을 드러낸다. 보랏빛 기운과 함께 나타나는 거대한 괴물의 모습은 보는 이들을 공포에 빠뜨리기에 충분하다.\n\n상대가 화들짝 놀라 달아나는 모습을 지켜보는 것이 더없이 즐거운 일이다.\n\n하지만 자신의 무시무시한 부채를 보고도 전혀 놀라지 않는 상대를 만난다면, 과연 어떤 반응을 보일까?\n\n고유 능력 | 어둠의 수호\n자신과 가족에게 다가오는 나쁜 기운을 물리치고, 두려움과 불안으로부터 보호하여 평온한 일상이 이어지도록 돕는 힘을 가진다.");
 
 /* 전체 몬스터 도감 데이터: 등록 순서대로 추가 */
 const monsters = [
@@ -1518,7 +1526,8 @@ const monsters = [
   {name:"동녀(Ghost of a Little Girl)", description:"요괴 : 동녀", thumbnail:"dong_girl_thumbnail_1.webp", hash:"#dong_girl"},
   {name:"달걀귀", description:"악귀 : 달걀귀신", thumbnail:"egg_1_updated.webp", hash:"#egg"},
   {name:"빼빼아귀(Skinny Hungry Monster)", description:"악귀 : 빼빼아귀", thumbnail:"bbeaq_thumbnail_1.webp", hash:"#bbeaq"},
-  {name:"동자(Ghost of a Little Boy)", description:"요괴 : 동자", thumbnail:"dong_boy_thumbnail_1.webp", hash:"#dong_boy"}
+  {name:"동자(Ghost of a Little Boy)", description:"요괴 : 동자", thumbnail:"dong_boy_thumbnail_1.webp", hash:"#dong_boy"},
+  {name:"그슨대 (Geusundae)", description:"악귀 : 그슨대", thumbnail:"geuseundae_thumbnail_1.png", hash:"#geuseundae"}
 ];
 const MONSTERS_PER_PAGE = 12;
 let monsterIndexPage = 1;
@@ -2752,6 +2761,11 @@ pageTranslations.pt.details = {
   ]
 };
 
+const geuseundaeTranslations = {"ko":["그슨대 (Geusundae)","악귀 : 그슨대","작은 몸집에 거대한 공포를 숨기고 다니는 어둠 속의 장난꾸러기, 그슨대.\n\n제주도의 옛이야기에서 전해 내려오는 요사스러운 악귀로, 컴컴한 밤에 나타나 어둠 속에서 한없이 거대한 형상으로 변하는 존재다.\n\n작고 귀여운 외모와 달리 심술과 장난기가 가득하며, 상대를 깜짝 놀라게 하는 것을 무엇보다 좋아한다.\n\n평소에는 자신의 몸집보다 큰 부채를 등에 메고 다니며, 장난칠 상대를 찾아 어슬렁거린다. 작은 몸집 때문에 별다른 위협을 느끼지 못하고 방심하는 순간, 장난이 시작된다.\n\n등 뒤에 메고 있던 부채가 순식간에 위로 길게 솟아오르고, 거대한 부채가 펼쳐지는 순간 무시무시한 그림자 괴물이 모습을 드러낸다. 보랏빛 기운과 함께 나타나는 거대한 괴물의 모습은 보는 이들을 공포에 빠뜨리기에 충분하다.\n\n상대가 화들짝 놀라 달아나는 모습을 지켜보는 것이 더없이 즐거운 일이다.\n\n하지만 자신의 무시무시한 부채를 보고도 전혀 놀라지 않는 상대를 만난다면, 과연 어떤 반응을 보일까?\n\n고유 능력 | 어둠의 수호\n자신과 가족에게 다가오는 나쁜 기운을 물리치고, 두려움과 불안으로부터 보호하여 평온한 일상이 이어지도록 돕는 힘을 가진다."],"en":["Geusundae","Evil spirit: Geusundae","Geusundae, a mischievous creature of the darkness hiding immense terror in a tiny body.\n\nA sinister spirit from the old tales of Jeju Island, Geusundae appears on pitch-dark nights and transforms into an immensely large figure in the darkness.\n\nDespite its small, adorable appearance, it is full of mischief and loves nothing more than startling others.\n\nIt usually carries a fan larger than itself on its back, wandering in search of someone to prank. The fun begins when someone underestimates its tiny size and lets their guard down.\n\nThe fan on its back suddenly shoots upward, and as it unfolds, a terrifying shadow monster appears. Emerging with a purple aura, the enormous creature is enough to strike fear into anyone who sees it.\n\nNothing delights Geusundae more than watching its startled victims run away.\n\nBut how would it react if it met someone who was not frightened at all by its terrifying fan?\n\nSpecial Ability | Guardian of Darkness\nRepels negative energies approaching you and your family, protects against fear and anxiety, and helps maintain a peaceful everyday life."],"zh":["Geusundae（黑暗恶鬼）","恶鬼：Geusundae","小小的身躯里藏着巨大的恐怖，黑暗中的淘气鬼 Geusundae。\n\n它是济州岛古老传说中的邪异恶鬼，在漆黑的夜晚出现，并在黑暗中化为无比巨大的身影。\n\n虽然外表小巧可爱，却满肚子坏心眼和恶作剧，最喜欢突然吓人一跳。\n\n平时背着比自己还大的扇子四处游荡，寻找恶作剧的对象。当对方因它身形小巧而放松警惕时，恶作剧便开始了。\n\n背上的扇子瞬间向上伸长，巨扇展开之际，可怕的影子怪物现身。伴随紫色气息出现的巨大怪物足以让目睹者陷入恐惧。\n\n看着对方惊慌逃跑，是它最快乐的事。\n\n但如果遇到一个看见可怕扇子也毫不惊慌的对象，它又会作何反应呢？\n\n专属能力 | 黑暗守护\n驱散靠近自己和家人的负面能量，守护大家远离恐惧与不安，帮助维持平静的日常生活。"],"ja":["Geusundae（クスンデ）","悪鬼：クスンデ","小さな体に巨大な恐怖を隠し持つ、闇のいたずらっ子クスンデ。\n\n済州島の昔話に伝わる妖しい悪鬼で、真っ暗な夜に現れ、闇の中で果てしなく巨大な姿に変わる存在だ。\n\n小さくかわいらしい外見とは裏腹に、意地悪でいたずら好き。相手をびっくりさせることが何よりも好きだ。\n\n普段は自分より大きな扇を背負い、いたずらの相手を探してうろついている。小さな体を見て相手が油断した瞬間、いたずらが始まる。\n\n背中の扇が一瞬で上へ伸び、巨大な扇が開くと恐ろしい影の怪物が姿を現す。紫色の気配とともに現れる巨大な怪物は、見る者を恐怖に陥れるには十分だ。\n\n相手が驚いて逃げ出す姿を見ることが、何よりの楽しみだ。\n\nしかし、恐ろしい扇を見てもまったく驚かない相手に出会ったら、いったいどんな反応を見せるのだろう？\n\n固有能力 | 闇の守護\n自分と家族に近づく悪い気を払い、恐怖や不安から守り、穏やかな日常が続くよう助ける力を持つ。"],"vi":["Geusundae","Ác quỷ: Geusundae","Geusundae, kẻ tinh nghịch trong bóng tối, giấu nỗi kinh hoàng khổng lồ trong thân hình nhỏ bé.\n\nLà ác quỷ kỳ dị trong truyện cổ đảo Jeju, nó xuất hiện vào đêm tối đen và biến thành hình dạng khổng lồ trong bóng tối.\n\nTrái với vẻ ngoài nhỏ nhắn đáng yêu, nó đầy tinh quái và thích nhất là làm người khác giật mình.\n\nNó thường đeo chiếc quạt lớn hơn cả thân mình sau lưng, lang thang tìm người để trêu chọc. Trò đùa bắt đầu khi đối phương thấy nó nhỏ bé và mất cảnh giác.\n\nChiếc quạt sau lưng bất chợt vươn cao, và khi quạt khổng lồ mở ra, một quái vật bóng tối đáng sợ xuất hiện. Hình dáng khổng lồ cùng luồng khí tím đủ khiến bất cứ ai nhìn thấy cũng kinh hãi.\n\nKhông gì khiến nó vui hơn việc nhìn đối phương hoảng hốt bỏ chạy.\n\nNhưng nếu gặp người không hề sợ chiếc quạt đáng sợ ấy, nó sẽ phản ứng thế nào?\n\nNăng lực đặc biệt | Sự bảo hộ của bóng tối\nXua tan năng lượng xấu đến gần bạn và gia đình, bảo vệ khỏi sợ hãi và lo âu, giúp duy trì cuộc sống bình yên."],"id":["Geusundae","Roh jahat: Geusundae","Geusundae, si usil dalam kegelapan yang menyembunyikan teror besar di balik tubuh mungilnya.\n\nRoh jahat misterius dari cerita rakyat Pulau Jeju ini muncul pada malam yang gelap gulita dan berubah menjadi sosok raksasa dalam kegelapan.\n\nDi balik penampilannya yang mungil dan menggemaskan, ia penuh keusilan dan paling suka mengejutkan orang lain.\n\nBiasanya ia membawa kipas yang lebih besar dari tubuhnya di punggung, berkeliaran mencari sasaran keisengan. Saat orang meremehkan tubuh kecilnya dan lengah, keisengannya dimulai.\n\nKipas di punggungnya tiba-tiba menjulang tinggi. Ketika kipas raksasa itu terbuka, monster bayangan yang mengerikan muncul. Sosok raksasa dengan aura ungu itu cukup membuat siapa pun ketakutan.\n\nTidak ada yang lebih menyenangkan baginya daripada melihat sasarannya terkejut dan lari.\n\nNamun, bagaimana reaksinya jika bertemu seseorang yang sama sekali tidak takut pada kipas mengerikannya?\n\nKemampuan Khusus | Perlindungan Kegelapan\nMenghalau energi negatif yang mendekati Anda dan keluarga, melindungi dari rasa takut dan kecemasan, serta membantu menjaga kedamaian sehari-hari."],"es":["Geusundae","Espíritu maligno: Geusundae","Geusundae, un travieso ser de la oscuridad que esconde un terror inmenso en su pequeño cuerpo.\n\nEste espíritu siniestro de las antiguas leyendas de la isla de Jeju aparece en noches cerradas y se transforma en una figura gigantesca en la oscuridad.\n\nPese a su aspecto pequeño y adorable, está lleno de picardía y nada le gusta más que sobresaltar a los demás.\n\nSuele llevar a la espalda un abanico más grande que él y deambula buscando a alguien a quien gastar una broma. La travesura comienza cuando alguien subestima su tamaño y baja la guardia.\n\nEl abanico de su espalda se alarga de repente hacia arriba y, al desplegarse, aparece un aterrador monstruo de sombras. Su figura gigantesca, envuelta en un aura violeta, basta para sembrar el terror entre quienes la contemplan.\n\nNada le divierte más que ver a su víctima huir sobresaltada.\n\nPero ¿cómo reaccionaría si encontrara a alguien que no se asustara en absoluto ante su temible abanico?\n\nHabilidad especial | Protección de la oscuridad\nRepele las energías negativas que se acercan a ti y a tu familia, protege del miedo y la ansiedad y ayuda a mantener una vida cotidiana tranquila."],"fr":["Geusundae","Esprit maléfique : Geusundae","Geusundae, un petit farceur des ténèbres qui dissimule une terreur immense dans son corps minuscule.\n\nCet esprit maléfique des anciens contes de l'île de Jeju apparaît lors des nuits noires et prend une forme gigantesque dans l'obscurité.\n\nMalgré son apparence petite et adorable, il déborde de malice et aime par-dessus tout faire sursauter les autres.\n\nIl porte habituellement sur son dos un éventail plus grand que lui et erre à la recherche de quelqu'un à qui jouer un tour. La farce commence lorsque sa cible sous-estime sa petite taille et baisse sa garde.\n\nL'éventail sur son dos s'élève soudainement et, lorsqu'il se déploie, un terrifiant monstre d'ombre apparaît. Cette créature gigantesque entourée d'une aura violette suffit à terrifier quiconque la voit.\n\nRien ne lui plaît davantage que de voir sa victime s'enfuir, effrayée.\n\nMais comment réagirait-il face à quelqu'un que son redoutable éventail ne ferait pas sursauter le moins du monde ?\n\nCapacité spéciale | Protection des ténèbres\nRepousse les énergies négatives qui s'approchent de vous et de votre famille, protège de la peur et de l'anxiété et aide à préserver un quotidien paisible."],"de":["Geusundae","Böser Geist: Geusundae","Geusundae, ein schelmisches Wesen der Dunkelheit, das in seinem kleinen Körper gewaltigen Schrecken verbirgt.\n\nDieser unheimliche böse Geist aus alten Erzählungen der Insel Jeju erscheint in stockfinsteren Nächten und nimmt in der Dunkelheit eine riesenhafte Gestalt an.\n\nTrotz seines kleinen, niedlichen Aussehens steckt er voller Boshaftigkeit und Schabernack. Nichts liebt er mehr, als andere zu erschrecken.\n\nMeist trägt er einen Fächer auf dem Rücken, der größer ist als er selbst, und streift auf der Suche nach jemandem umher, dem er einen Streich spielen kann. Sobald sein Gegenüber ihn wegen seiner geringen Größe unterschätzt und unachtsam wird, beginnt der Streich.\n\nDer Fächer auf seinem Rücken schießt plötzlich in die Höhe. Wenn er sich entfaltet, erscheint ein furchterregendes Schattenmonster. Die riesige Gestalt mit ihrer violetten Aura versetzt jeden, der sie sieht, in Angst und Schrecken.\n\nNichts bereitet ihm mehr Freude, als sein Gegenüber erschrocken davonlaufen zu sehen.\n\nDoch wie würde er reagieren, wenn er jemanden träfe, der sich von seinem schrecklichen Fächer überhaupt nicht beeindrucken lässt?\n\nBesondere Fähigkeit | Schutz der Dunkelheit\nWehrt negative Energien ab, die sich dir und deiner Familie nähern, schützt vor Angst und Unruhe und hilft, einen friedlichen Alltag zu bewahren."],"pt":["Geusundae","Espírito maligno: Geusundae","Geusundae, um travesso ser da escuridão que esconde um terror imenso em seu pequeno corpo.\n\nEsse espírito maligno das antigas histórias da ilha de Jeju aparece em noites de escuridão total e assume uma forma gigantesca nas sombras.\n\nApesar da aparência pequena e adorável, é cheio de malícia e adora, acima de tudo, assustar os outros.\n\nCostuma carregar nas costas um leque maior do que ele próprio e vagueia à procura de alguém para pregar uma peça. A brincadeira começa quando alguém subestima seu tamanho e baixa a guarda.\n\nO leque em suas costas se alonga repentinamente para cima e, ao se abrir, revela um aterrorizante monstro de sombras. A figura gigantesca, envolta em uma aura roxa, é suficiente para causar medo em quem a vê.\n\nNada o diverte mais do que observar sua vítima fugir assustada.\n\nMas como reagiria se encontrasse alguém que não se assustasse nem um pouco com seu leque aterrorizante?\n\nHabilidade especial | Proteção da escuridão\nAfasta energias negativas que se aproximam de você e de sua família, protege contra o medo e a ansiedade e ajuda a manter um cotidiano tranquilo."]};
+for (const [language, detail] of Object.entries(geuseundaeTranslations)) {
+  pageTranslations[language].monsters.push(detail.slice(0,2));
+  pageTranslations[language].details.geuseundae = detail;
+}
 let activeLanguage = "ko";
 function applyPageTranslations(language) {
   const t = pageTranslations[language] || pageTranslations.ko;
@@ -2942,7 +2956,8 @@ function updatePage() {
     "#water_ghost":"water_ghost-detail",
     "#dong_girl":"dong_girl-detail",
     "#bbeaq":"bbeaq-detail",
-    "#dong_boy":"dong_boy-detail"
+    "#dong_boy":"dong_boy-detail",
+    "#geuseundae":"geuseundae-detail"
   };
   const selectedPage = pages[hash] || null;
   const isDetailPage = selectedPage !== null;
@@ -2960,6 +2975,7 @@ function updatePage() {
     document.getElementById("dong_girl-detail").style.display = "none";
     document.getElementById("bbeaq-detail").style.display = "none";
     document.getElementById("dong_boy-detail").style.display = "none";
+    document.getElementById("geuseundae-detail").style.display = "none";
     document.getElementById("monster-index-page").style.display = "none";
     document.getElementById("card-collection-page").style.display = "none";
     document.getElementById("page-footer").style.display = "none";
@@ -2984,6 +3000,7 @@ function updatePage() {
   document.getElementById("dong_girl-detail").style.display = selectedPage === "dong_girl-detail" ? "block" : "none";
   document.getElementById("bbeaq-detail").style.display = selectedPage === "bbeaq-detail" ? "block" : "none";
   document.getElementById("dong_boy-detail").style.display = selectedPage === "dong_boy-detail" ? "block" : "none";
+  document.getElementById("geuseundae-detail").style.display = selectedPage === "geuseundae-detail" ? "block" : "none";
   document.getElementById("page-footer").style.display = (isDetailPage || isIndexPage || isCardCollection) ? "none" : "block";
   document.getElementById("bottom-nav").style.display = (isDetailPage || isIndexPage || isCardCollection) ? "none" : "grid";
   if (isIndexPage) renderMonsterIndex(monsterIndexPage);
