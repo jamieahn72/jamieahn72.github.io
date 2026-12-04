@@ -1039,7 +1039,7 @@ footer { padding:25px 20px; color:#9299ad; text-align:center; font-size:12px; }
   display:inline-flex; align-items:center; justify-content:center; gap:8px;
   min-height:44px; max-width:100%; padding:8px 16px; border:0; border-radius:999px;
   background:var(--orange); color:var(--bg); font:inherit; font-size:14px;
-  font-weight:700; cursor:pointer; text-shadow:0 1px 2px var(--text);
+  font-weight:700; cursor:pointer;
 }
 #cards .kmon-share-button:focus-visible {
   outline:2px solid var(--navy); outline-offset:3px;
@@ -1049,11 +1049,11 @@ footer { padding:25px 20px; color:#9299ad; text-align:center; font-size:12px; }
   background:var(--bg); color:var(--navy);
 }
 #cards .kmon-share-icon::before, #cards .kmon-share-icon::after {
-  content:""; position:absolute; width:9px; height:5px;
+  content:""; position:absolute; box-sizing:border-box; width:13px; height:9px;
   border:2px solid currentColor; border-radius:999px; transform:rotate(-45deg);
 }
-#cards .kmon-share-icon::before { top:6px; left:11px; }
-#cards .kmon-share-icon::after { top:12px; left:5px; }
+#cards .kmon-share-icon::before { top:5px; left:9px; }
+#cards .kmon-share-icon::after { top:11px; left:3px; }
 #cards .kmon-share-status { margin:6px 0 0; color:var(--text); font-size:13px; }
 </style>
 <script>
