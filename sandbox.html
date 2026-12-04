@@ -3550,7 +3550,7 @@ const kmonShareStatus = document.getElementById("kmon-share-status");
 document.getElementById("kmon-share-button").addEventListener("click", async () => {
   kmonShareStatus.hidden = true;
   try {
-    await window.Pi.openShareDialog("Kmon", "https://kmon.io.kr/");
+    await window.Pi.openShareDialog("Kmon", "https://jamieahn72.github.io/sandbox.html");
   } catch (error) {
     if (error?.name === "AbortError") return;
     kmonShareStatus.textContent = activeLanguage === "ko"
