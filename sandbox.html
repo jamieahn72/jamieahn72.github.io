@@ -1033,6 +1033,28 @@ footer { padding:25px 20px; color:#9299ad; text-align:center; font-size:12px; }
 #card-collection-page .detail-bottom .kmon-collection-back{margin-bottom:0}
 @media(min-width:700px){#card-collection-page{padding-bottom:50px}}
 @media(max-width:767px){#card-collection-page .kmon-collection-message{font-size:13px;margin-bottom:12px}}
+
+#cards .kmon-share-wrap { margin-top:12px; text-align:center; }
+#cards .kmon-share-button {
+  display:inline-flex; align-items:center; justify-content:center; gap:8px;
+  min-height:44px; max-width:100%; padding:8px 16px; border:0; border-radius:999px;
+  background:var(--orange); color:var(--bg); font:inherit; font-size:14px;
+  font-weight:700; cursor:pointer; text-shadow:0 1px 2px var(--text);
+}
+#cards .kmon-share-button:focus-visible {
+  outline:2px solid var(--navy); outline-offset:3px;
+}
+#cards .kmon-share-icon {
+  position:relative; flex:none; width:25px; height:25px; border-radius:50%;
+  background:var(--bg); color:var(--navy);
+}
+#cards .kmon-share-icon::before, #cards .kmon-share-icon::after {
+  content:""; position:absolute; width:9px; height:5px;
+  border:2px solid currentColor; border-radius:999px; transform:rotate(-45deg);
+}
+#cards .kmon-share-icon::before { top:6px; left:11px; }
+#cards .kmon-share-icon::after { top:12px; left:5px; }
+#cards .kmon-share-status { margin:6px 0 0; color:var(--text); font-size:13px; }
 </style>
 <script>
 /* 카카오톡 인앱 브라우저만 구분해 별도 인트로 너비 적용 */
@@ -1253,6 +1275,13 @@ if (/Android/i.test(navigator.userAgent) &&
     <p class="kmon-card-tagline"><span id="kmon-card-tagline-first">당신만의 Kmon 카드,</span><span class="kmon-mobile-break"><br></span><span class="kmon-desktop-space"> </span><span id="kmon-card-tagline-second">특별한 능력이 당신의 것이 됩니다.</span></p>
     <div class="kmon-card-grid" id="kmon-home-cards"></div>
     <div class="more-monsters-wrap"><a class="more-monsters-button" href="#card-collection">전체 카드 더보기</a></div>
+    <div class="kmon-share-wrap">
+      <button type="button" class="kmon-share-button" id="kmon-share-button">
+        <span class="kmon-share-icon" aria-hidden="true"></span>
+        <span id="kmon-share-label">Kmon 공유하기</span>
+      </button>
+      <p class="kmon-share-status" id="kmon-share-status" role="status" hidden></p>
+    </div>
   </section>
 
   <!-- 세로 카드 상세 팝업 -->
@@ -3512,7 +3541,27 @@ const kmonCharacterSummaries={
 };
 Object.assign(kmonCharacterSummaries, {"id":{"sero":"Melindungi barang berharga Anda.","chery":"Membantu Anda menjalin hubungan bermakna.","chemi":"Menjaga cinta yang abadi.","egg":"Meningkatkan fokus dan wawasan.","bbebbe":"Memulihkan nafsu makan dan vitalitas.","chesy":"Menjaga cinta setia kepada satu orang.","water":"Melindungi Anda dari bahaya terkait air.","ddbo":"Membantu mengendalikan nafsu makan dan mendukung diet.","dongja":"Menjaga kesehatan dan membantu pemulihan.","dongnyeo":"Merawat kesehatan dengan lembut.","dumboo":"Membantu cinta romantis bersemi."},"es":{"sero":"Protege tus pertenencias preciadas.","chery":"Te ayuda a formar vínculos significativos.","chemi":"Protege el amor duradero.","egg":"Mejora la concentración y la perspicacia.","bbebbe":"Restaura el apetito y la vitalidad.","chesy":"Protege tu amor fiel hacia una sola persona.","water":"Te protege de los peligros relacionados con el agua.","ddbo":"Ayuda a controlar el apetito y favorece la dieta.","dongja":"Cuida la salud y favorece la recuperación.","dongnyeo":"Cuida la salud con ternura.","dumboo":"Ayuda a que florezca el amor romántico."},"fr":{"sero":"Protège vos biens précieux.","chery":"Vous aide à nouer des liens significatifs.","chemi":"Protège l’amour durable.","egg":"Renforce la concentration et le discernement.","bbebbe":"Restaure l’appétit et la vitalité.","chesy":"Protège votre amour fidèle envers une seule personne.","water":"Vous protège des dangers liés à l’eau.","ddbo":"Aide à maîtriser l’appétit et accompagne les efforts alimentaires.","dongja":"Préserve la santé et favorise le rétablissement.","dongnyeo":"Prend soin de la santé avec douceur.","dumboo":"Aide l’amour romantique à s’épanouir."},"de":{"sero":"Schützt deine wertvollen Besitztümer.","chery":"Hilft dir, bedeutsame Verbindungen aufzubauen.","chemi":"Schützt dauerhafte Liebe.","egg":"Stärkt Konzentration und Einsicht.","bbebbe":"Stellt Appetit und Vitalität wieder her.","chesy":"Schützt deine treue Liebe zu einem Menschen.","water":"Schützt dich vor Gefahren rund ums Wasser.","ddbo":"Hilft, den Appetit zu kontrollieren, und unterstützt eine Diät.","dongja":"Schützt die Gesundheit und unterstützt die Genesung.","dongnyeo":"Fördert die Gesundheit mit sanfter Fürsorge.","dumboo":"Hilft romantischer Liebe aufzublühen."},"pt":{"sero":"Protege seus pertences preciosos.","chery":"Ajuda você a criar vínculos significativos.","chemi":"Protege o amor duradouro.","egg":"Aumenta o foco e o discernimento.","bbebbe":"Restaura o apetite e a vitalidade.","chesy":"Protege seu amor fiel por uma única pessoa.","water":"Protege você dos perigos relacionados à água.","ddbo":"Ajuda a controlar o apetite e apoia a dieta.","dongja":"Cuida da saúde e favorece a recuperação.","dongnyeo":"Cuida da saúde com carinho.","dumboo":"Ajuda o amor romântico a florescer."}});
 for(const [language, summary] of Object.entries({"ko":"나쁜 기운과 두려움으로부터 지켜줍니다.","en":"Protects against negative energies and fear.","zh":"守护您远离负面能量与恐惧。","ja":"悪い気や恐怖から守ります。","vi":"Bảo vệ khỏi năng lượng xấu và nỗi sợ.","id":"Melindungi dari energi negatif dan ketakutan.","es":"Protege de las energías negativas y el miedo.","fr":"Protège des énergies négatives et de la peur.","de":"Schützt vor negativen Energien und Angst.","pt":"Protege contra energias negativas e medo."})) kmonCharacterSummaries[language].geuseundae=summary;
+const kmonShareLabels = {
+  ko:"Kmon 공유하기", en:"Share Kmon", zh:"分享 Kmon", ja:"Kmon を共有",
+  vi:"Chia sẻ Kmon", id:"Bagikan Kmon", es:"Compartir Kmon", fr:"Partager Kmon",
+  de:"Kmon teilen", pt:"Compartilhar Kmon"
+};
+const kmonShareStatus = document.getElementById("kmon-share-status");
+document.getElementById("kmon-share-button").addEventListener("click", async () => {
+  kmonShareStatus.hidden = true;
+  try {
+    await window.Pi.openShareDialog("Kmon", "https://kmon.io.kr/");
+  } catch (error) {
+    if (error?.name === "AbortError") return;
+    kmonShareStatus.textContent = activeLanguage === "ko"
+      ? "공유 창을 열 수 없습니다. Pi Browser에서 다시 시도해 주세요."
+      : "Could not open sharing. Please try again in Pi Browser.";
+    kmonShareStatus.hidden = false;
+  }
+});
 function renderKmonCards(){
+ document.getElementById("kmon-share-label").textContent = kmonShareLabels[activeLanguage] || kmonShareLabels.en;
+ kmonShareStatus.hidden = true;
  const ui=kmonCardUi[activeLanguage]||kmonCardUi.ko;
  const more=document.querySelector("#cards .more-monsters-button");if(more)more.textContent=ui.more;
  const homeTitle=document.querySelector("#cards .section-title");if(homeTitle)homeTitle.textContent=ui.homeTitle;
