@@ -3925,15 +3925,16 @@ const signalCardEnergy={
  "dongnyeo-normal":[2],"dongnyeo-rare":[2],"dongnyeo-epic":[2],"dongnyeo-legend":[2],
  "bbebbe-normal":[0,2],"bbebbe-rare":[0,2],"bbebbe-epic":[0,2],"bbebbe-legend":[0,2],
  "chesy-normal":[1,2,3],"chesy-rare":[1,2,3],"chesy-epic":[1,2,3],"chesy-legend":[1,2,3],
- "geuseundae-normal":[2],"geuseundae-rare":[2,3],"geuseundae-epic":[2,3],"geuseundae-legend":[2,3]
+ "geuseundae-normal":[2],"geuseundae-rare":[2,3],"geuseundae-epic":[2,3],"geuseundae-legend":[2,3],
+ "dokkaebi-normal":[0,1],"dokkaebi-rare":[0,1],"dokkaebi-epic":[0,1],"dokkaebi-legend":[0,1]
 };
 // Match the recommended card's ability to the selected advice, not just its energy.
 // The three positions correspond to the three existing advice variants in each period.
 // Keep birthdate/period hashing and all five-language advice text unchanged.
 const adviceIndex=adviceSeed%variants.length;
 const signalAdviceCardMatches={
-  0:[["chery","dumboo","bbebbe"],["egg","chery"],["egg","dumboo","bbebbe"]],
-  1:[["chery","chemi","dumboo"],["chery","chemi","chesy"],["dumboo","chesy"]],
+  0:[["chery","dumboo","bbebbe","dokkaebi"],["egg","chery"],["egg","dumboo","bbebbe"]],
+  1:[["chery","chemi","dumboo"],["chery","chemi","chesy"],["dumboo","chesy","dokkaebi"]],
   2:[["ddbo","water","dongja","bbebbe","geuseundae"],["sero","dongnyeo","chesy","water","geuseundae"],["ddbo","sero","egg","dongnyeo","bbebbe","chesy"]],
   3:[["ddbo","sero","egg","geuseundae"],["sero","water","chesy","geuseundae"],["ddbo","egg","chesy"]],
   4:[["egg","water"],["egg","sero"],["water","sero"]]
