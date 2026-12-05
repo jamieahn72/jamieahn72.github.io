@@ -3611,9 +3611,20 @@ function openKmonCard(card){
  const symbolDescription=content.querySelector(".kmon-symbol-guide-description");if(symbolDescription)symbolDescription.textContent=card.id==="sero-legend"?cardLang.symbolSero:(activeLanguage==="ko"?card.character.split(" (")[0]+"의 고유 심볼은 ‘"+card.power+"’의 의미를 담아 캐릭터의 특별한 능력을 상징합니다.":activeLanguage==="ja"?card.character+"の固有シンボルには「"+card.power+"」の意味が込められ、キャラクターの特別な力を表しています。":activeLanguage==="zh"?card.character+"的专属符号蕴含“"+card.power+"”之意，象征角色的特殊能力。":activeLanguage==="vi"?"Biểu tượng riêng của "+card.character+" mang ý nghĩa “"+card.power+"”, tượng trưng cho năng lực đặc biệt của nhân vật.":card.character+"\u0027s unique symbol represents “"+card.power+"” and the character\u0027s special ability.");
  const newSymbolDescriptions={id:`Simbol unik ${card.character} melambangkan “${card.power}” dan kemampuan khusus karakter tersebut.`,es:`El símbolo único de ${card.character} representa «${card.power}» y la habilidad especial del personaje.`,fr:`Le symbole unique de ${card.character} représente « ${card.power} » et le pouvoir spécial du personnage.`,de:`Das einzigartige Symbol von ${card.character} steht für „${card.power}“ und die besondere Fähigkeit des Charakters.`,pt:`O símbolo exclusivo de ${card.character} representa “${card.power}” e a habilidade especial do personagem.`};
  if(symbolDescription&&card.id!=="sero-legend"&&newSymbolDescriptions[activeLanguage])symbolDescription.textContent=newSymbolDescriptions[activeLanguage];
+ const testPrices={NORMAL:9,RARE:19,EPIC:39,LEGEND:79};
  if (card.previewOnly) {
+   const buy = content.querySelector(".sero-buy-button");
+   if (buy) {
+     const preparing = (pageTranslations[activeLanguage] || pageTranslations.ko).preparing;
+     buy.textContent = testPrices[card.rarity] + " " + cardLang.buyTest + " · " + preparing;
+     buy.title = preparing;
+     buy.onclick = null;
+     buy.disabled = true;
+     buy.hidden = false;
+     buy.style.display = "block";
+   }
    content.querySelector("#kmon-download-options")?.remove();
-   for (const selector of [".sero-buy-button", ".sero-modal-notice", "#kmon-test-download", "#kmon-kp-buy", "#kmon-card-status"]) {
+   for (const selector of [".sero-modal-notice", "#kmon-test-download", "#kmon-kp-buy", "#kmon-card-status"]) {
      const control = content.querySelector(selector);
      if (control) {
        control.hidden = true;
@@ -3624,7 +3635,6 @@ function openKmonCard(card){
    document.body.style.overflow = "hidden";
    return;
  }
- const testPrices={NORMAL:9,RARE:19,EPIC:39,LEGEND:79};
  const buy=content.querySelector(".sero-buy-button");if(buy){buy.textContent=testPrices[card.rarity]+" "+cardLang.buyTest;buy.disabled=false;buy.title=cardLang.testTitle;buy.onclick=()=>kmonSandboxPurchase(kmonSelectedCard,buy);}
  const notice=content.querySelector(".sero-modal-notice");if(notice){notice.textContent=cardLang.testNotice;notice.hidden=false;notice.style.display="";}
  // Download is available only for the single watermarked Sandbox test card.
