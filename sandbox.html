@@ -3941,7 +3941,11 @@ const signalAdviceCardMatches={
 };
 // The match list stays broad enough to offer different cards and rarities.
 const eligible=typeof kmonCards!=="undefined"?kmonCards.filter(c=>(signalCardEnergy[c.id]||[]).includes(idx)):[];
-const matchedCharacters=(signalAdviceCardMatches[idx]||[])[adviceIndex]||[];
+const adviceCharacters=(signalAdviceCardMatches[idx]||[])[adviceIndex]||[];
+// Dokkaebi also fits the first-step and steady-growth advice.
+const matchedCharacters=idx===0&&adviceIndex===1&&(period==="day"||period==="month")
+  ? [...adviceCharacters,"dokkaebi"]
+  : adviceCharacters;
 const matched=eligible.filter(c=>matchedCharacters.some(name=>c.id.startsWith(name+"-")));
 // Pick a matching character first, then one of its eligible rarities.
 // This prevents characters with more eligible card tiers from dominating.
