@@ -3631,7 +3631,7 @@ function openKmonCard(card){
  let kp=content.querySelector("#kmon-kp-buy");
  if(!kp){kp=document.createElement("button");kp.id="kmon-kp-buy";kp.type="button";kp.style.cssText=download.style.cssText;download.insertAdjacentElement("beforebegin",kp);}
  const kpLabels={ko:"10,000 KP로 구매하기",en:"Buy for 10,000 KP",zh:"使用 10,000 KP 购买",ja:"10,000 KPで購入",vi:"Mua với 10.000 KP",id:"Beli dengan 10.000 KP",es:"Comprar por 10.000 KP",fr:"Acheter pour 10 000 KP",de:"Für 10.000 KP kaufen",pt:"Comprar por 10.000 KP"};
- const pilot=card.rarity==='NORMAL'&&!card.id.startsWith('dokkaebi-');let status=content.querySelector("#kmon-card-status");if(!status){status=document.createElement("div");status.id="kmon-card-status";status.style.cssText="text-align:center;color:#987632;font-weight:700;margin-top:12px;";kp.before(status);}status.hidden=true;status.style.display="none";kp.style.background="var(--orange)";kp.hidden=!pilot;if(buy){buy.hidden=true;buy.style.display="none";}
+ const pilot=card.rarity==='NORMAL';let status=content.querySelector("#kmon-card-status");if(!status){status=document.createElement("div");status.id="kmon-card-status";status.style.cssText="text-align:center;color:#987632;font-weight:700;margin-top:12px;";kp.before(status);}status.hidden=true;status.style.display="none";kp.style.background="var(--orange)";kp.hidden=!pilot;if(buy){buy.hidden=true;buy.style.display="none";}
  kp.style.display="none";
  kp.disabled=true;
  kp.textContent=kpLabels[activeLanguage]||kpLabels.en;kp.dataset.purchaseLabel=kp.textContent;
