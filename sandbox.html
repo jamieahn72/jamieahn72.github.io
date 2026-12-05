@@ -1435,6 +1435,17 @@ if (/Android/i.test(navigator.userAgent) &&
   <div class="detail-bottom"><a class="detail-back" href="#monster-index">← 도감으로 돌아가기</a></div>
 </main>
 
+<main id="dokkaebi-detail" class="character-detail">
+  <a class="detail-back" href="#monster-index">← 도감으로 돌아가기</a>
+  <div class="detail-heading">
+    <div class="label">KMON CHARACTER</div>
+    <h1>도깨비 (Dokkaebi)</h1>
+    <p class="detail-intro">선귀 : 도깨비</p>
+  </div>
+  <div class="character-gallery" id="dokkaebi-gallery"></div>
+  <div class="detail-bottom"><a class="detail-back" href="#monster-index">← 도감으로 돌아가기</a></div>
+</main>
+
 <footer id="page-footer"><div>© Kmon · Discover Korean Monsters</div></footer>
 
 <nav class="bottom-nav" id="bottom-nav" aria-label="주요 메뉴">
@@ -1505,31 +1516,33 @@ function renderCharacterDescription(element, description, characterName) {
   }
 }
 
-async function createGallery(galleryId, images, description) {
+async function createGallery(galleryId, images, description, loadManifest = true) {
   const gallery = document.getElementById(galleryId);
   if (!gallery) return;
 
   const characterName = galleryId.replace("-gallery", "");
   let imageFiles = images;
 
-  try {
-    const response = await fetch(
-      `${characterName}_images.json?t=${Date.now()}`
-    );
+  if (loadManifest) {
+    try {
+      const response = await fetch(
+        `${characterName}_images.json?t=${Date.now()}`
+      );
 
-    if (!response.ok) {
-      throw new Error("이미지 목록 파일을 불러오지 못했습니다.");
+      if (!response.ok) {
+        throw new Error("이미지 목록 파일을 불러오지 못했습니다.");
+      }
+
+      const loadedImages = await response.json();
+
+      if (!Array.isArray(loadedImages) || loadedImages.length === 0) {
+        throw new Error("이미지 목록 형식이 올바르지 않습니다.");
+      }
+
+      imageFiles = loadedImages;
+    } catch (error) {
+      console.error("갤러리 이미지 목록 오류:", characterName, error);
     }
-
-    const loadedImages = await response.json();
-
-    if (!Array.isArray(loadedImages) || loadedImages.length === 0) {
-      throw new Error("이미지 목록 형식이 올바르지 않습니다.");
-    }
-
-    imageFiles = loadedImages;
-  } catch (error) {
-    console.error("갤러리 이미지 목록 오류:", characterName, error);
   }
 
   gallery.innerHTML = "";
@@ -1579,7 +1592,8 @@ const monsters = [
   {name:"달걀귀", description:"악귀 : 달걀귀신", thumbnail:"egg_1_updated.webp", hash:"#egg"},
   {name:"빼빼아귀(Skinny Hungry Monster)", description:"악귀 : 빼빼아귀", thumbnail:"bbeaq_thumbnail_1.webp", hash:"#bbeaq"},
   {name:"동자(Ghost of a Little Boy)", description:"요괴 : 동자", thumbnail:"dong_boy_thumbnail_1.webp", hash:"#dong_boy"},
-  {name:"그슨대 (Geusundae)", description:"악귀 : 그슨대", thumbnail:"geuseundae_thumbnail_1.png", hash:"#geuseundae"}
+  {name:"그슨대 (Geusundae)", description:"악귀 : 그슨대", thumbnail:"geuseundae_thumbnail_1.png", hash:"#geuseundae"},
+  {name:"도깨비 (Dokkaebi)", description:"선귀 : 도깨비", thumbnail:"dokkaebi_1.png", hash:"#dokkaebi"}
 ];
 const MONSTERS_PER_PAGE = 12;
 let monsterIndexPage = 1;
@@ -2833,6 +2847,16 @@ for (const [language, detail] of Object.entries(geuseundaeTranslations)) {
   pageTranslations[language].monsters.push(detail.slice(0,2));
   pageTranslations[language].details.geuseundae = detail;
 }
+const dokkaebiTranslations = {"ko":["도깨비 (Dokkaebi)","선귀 : 도깨비","신비한 방망이로 재물과 복을 불러오는 천하의 장난꾸러기, 도깨비!\n\n한국의 옛이야기에서 전해 내려오는 신비한 존재로, 뛰어난 괴력과 신통한 능력을 지니고 있으며 인간을 놀리거나 골탕 먹이는 것을 좋아한다.\n\n짓궂고 고집이 센 성격이지만 의외로 순박한 면이 있으며, 힘자랑과 씨름, 내기를 무엇보다 좋아한다.\n\n평소에는 신비한 힘이 깃든 도깨비방망이를 어깨에 걸치고 다니며, 재미있는 일이나 장난칠 상대를 찾아 어슬렁거린다.\n\n도깨비방망이를 휘두르며 주문을 외치면 금은보화와 온갖 귀한 물건들이 눈앞에 나타난다. 자신의 신통한 능력에 사람들이 놀라워하는 모습을 보며 으스대는 것을 무척 좋아한다.\n\n장난기가 많아 사람들을 곤란하게 만들기도 하지만, 자신에게 친절을 베풀거나 마음에 드는 사람에게는 아낌없이 재물과 복을 나누어 주기도 한다.\n\n자신의 힘을 당해낼 상대는 없다고 굳게 믿으며 언제나 자신만만하다.\n\n하지만 자신보다 힘이 세거나 내기에서 자신을 이기는 상대를 만난다면, 과연 순순히 패배를 인정할까?\n\n고유 능력 | 재물과 복의 창조\n재물과 행운을 불러오고 재산의 증식과 번영을 도우며, 풍요롭고 복된 삶을 누릴 수 있도록 돕는 힘을 가진다."],"en":["Dokkaebi","Benevolent Spirit: Dokkaebi","Meet Dokkaebi, the mischievous trickster whose magical club conjures wealth and good fortune!\n\nA mysterious spirit from Korean folktales, Dokkaebi has extraordinary strength and magical powers. He loves teasing people and playing tricks on them.\n\nMischievous and stubborn, he has a surprisingly guileless side. He loves nothing more than showing off his strength, wrestling in ssireum matches, and making bets.\n\nHe usually carries his magical club over his shoulder and wanders about looking for fun or someone to play a prank on.\n\nWhen he swings his club and chants a spell, gold, silver, and all manner of treasures appear before his eyes. He loves to strut when people marvel at his magic.\n\nHis pranks can get people into trouble, but he gladly shares his wealth and good fortune with those who show him kindness or win him over.\n\nHe is always full of confidence, convinced that no one can match his strength.\n\nBut if someone stronger comes along or beats him in a wager, will he admit defeat?\n\nSpecial Ability | Creation of Wealth and Good Fortune\nDokkaebi can summon wealth and luck, help fortunes grow, and bring prosperity and abundance into people's lives."]};
+for (const [language, translation] of Object.entries(pageTranslations)) {
+  const detail = dokkaebiTranslations[language] || dokkaebiTranslations.en;
+  translation.monsters.push(detail.slice(0, 2));
+  translation.details.dokkaebi = detail;
+}
+createGallery("dokkaebi-gallery", [
+  "dokkaebi_1.png", "dokkaebi_2.png", "dokkaebi_3.png", "dokkaebi_4.png"
+], dokkaebiTranslations.ko[2], false);
+
 let activeLanguage = "ko";
 function applyPageTranslations(language) {
   const t = pageTranslations[language] || pageTranslations.ko;
@@ -3024,7 +3048,8 @@ function updatePage() {
     "#dong_girl":"dong_girl-detail",
     "#bbeaq":"bbeaq-detail",
     "#dong_boy":"dong_boy-detail",
-    "#geuseundae":"geuseundae-detail"
+    "#geuseundae":"geuseundae-detail",
+    "#dokkaebi":"dokkaebi-detail"
   };
   const selectedPage = pages[hash] || null;
   const isDetailPage = selectedPage !== null;
@@ -3043,6 +3068,7 @@ function updatePage() {
     document.getElementById("bbeaq-detail").style.display = "none";
     document.getElementById("dong_boy-detail").style.display = "none";
     document.getElementById("geuseundae-detail").style.display = "none";
+    document.getElementById("dokkaebi-detail").style.display = "none";
     document.getElementById("monster-index-page").style.display = "none";
     document.getElementById("card-collection-page").style.display = "none";
     document.getElementById("page-footer").style.display = "none";
@@ -3068,6 +3094,7 @@ function updatePage() {
   document.getElementById("bbeaq-detail").style.display = selectedPage === "bbeaq-detail" ? "block" : "none";
   document.getElementById("dong_boy-detail").style.display = selectedPage === "dong_boy-detail" ? "block" : "none";
   document.getElementById("geuseundae-detail").style.display = selectedPage === "geuseundae-detail" ? "block" : "none";
+  document.getElementById("dokkaebi-detail").style.display = selectedPage === "dokkaebi-detail" ? "block" : "none";
   document.getElementById("page-footer").style.display = (isDetailPage || isIndexPage || isCardCollection) ? "none" : "block";
   document.getElementById("bottom-nav").style.display = (isDetailPage || isIndexPage || isCardCollection) ? "none" : "grid";
   if (isIndexPage) renderMonsterIndex(monsterIndexPage);
