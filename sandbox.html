@@ -3908,6 +3908,9 @@ async function kmonSetupKP(id,button,download,purchaseReady=false){
  const kp=kr.status==="fulfilled"?kr.value:null,pi=pr.status==="fulfilled"?pr.value:null;
  if(Array.isArray(kp?.cards)&&kp.cards.some(c=>c.card_id===id)){
  owned();
+ download.onclick=()=>{if(current())return kmonDownloadTestCard(id,download,true);};
+ show(download,true);
+ kmonDownloadOptions(id,download,true);
  return;
  }
  if(pi?.success&&Array.isArray(pi.cards)&&pi.cards.includes(id)){owned();return;}
