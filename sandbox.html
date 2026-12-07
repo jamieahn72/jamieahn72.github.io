@@ -3839,13 +3839,7 @@ function kmonCardNode(card){
  const img=document.createElement("img");img.src=card.image;img.alt=card.character+" "+card.rarity+" 카드";img.loading="lazy";button.appendChild(img);
  button.addEventListener("click",()=>openKmonCard(card));article.appendChild(button);
  const name=document.createElement("h3");name.textContent=card.character;article.appendChild(name);
- const info=document.createElement("p");const rarity=document.createElement("strong");rarity.className="kmon-rarity-"+card.rarity.toLowerCase();rarity.textContent=card.rarity;info.appendChild(rarity);info.appendChild(document.createTextNode(" · "+card.power));article.appendChild(info);
- if(card.id.startsWith("gumiho-")&&card.description){
-   const description=document.createElement("p");
-   description.textContent=card.description;
-   article.appendChild(description);
- }
- return article;
+ const info=document.createElement("p");const rarity=document.createElement("strong");rarity.className="kmon-rarity-"+card.rarity.toLowerCase();rarity.textContent=card.rarity;info.appendChild(rarity);info.appendChild(document.createTextNode(" · "+card.power));article.appendChild(info);return article;
 }
 function openKmonCard(card){
  if(!kmonModal)return;
