@@ -1447,6 +1447,17 @@ if (/Android/i.test(navigator.userAgent) &&
   <div class="detail-bottom"><a class="detail-back" href="#monster-index">← 도감으로 돌아가기</a></div>
 </main>
 
+<main id="gumiho-detail" class="character-detail">
+  <a class="detail-back" href="#monster-index">← 도감으로 돌아가기</a>
+  <div class="detail-heading">
+    <div class="label">KMON CHARACTER</div>
+    <h1>구미호 (Gumiho)</h1>
+    <p class="detail-intro">요괴 : 구미호</p>
+  </div>
+  <div class="character-gallery" id="gumiho-gallery"></div>
+  <div class="detail-bottom"><a class="detail-back" href="#monster-index">← 도감으로 돌아가기</a></div>
+</main>
+
 <footer id="page-footer"><div>© Kmon · Discover Korean Monsters</div></footer>
 
 <nav class="bottom-nav" id="bottom-nav" aria-label="주요 메뉴">
@@ -1492,7 +1503,7 @@ function renderCharacterDescription(element, description, characterName) {
   if (!element) return;
   element.textContent = description;
   const lines = description.split("\n");
-  const abilityIndex = lines.findIndex(line => /^(고유 능력|Special Ability|专属能力|固有能力|Năng lực đặc biệt)\s*\|/.test(line) || (["geuseundae", "dokkaebi"].includes(characterName) && /^(Kemampuan Khusus|Habilidad especial|Capacité spéciale|Besondere Fähigkeit|Habilidade especial)\s*\|/.test(line)));
+  const abilityIndex = lines.findIndex(line => /^(고유 능력|Special Ability|专属能力|固有能力|Năng lực đặc biệt)\s*\|/.test(line) || (["geuseundae", "dokkaebi", "gumiho"].includes(characterName) && /^(Kemampuan Khusus|Habilidad especial|Capacité spéciale|Besondere Fähigkeit|Habilidade especial)\s*\|/.test(line)));
   if (abilityIndex < 0) return;
   element.textContent = lines.slice(0, abilityIndex).join("\n").trimEnd();
   const title = document.createElement("strong");
@@ -1594,7 +1605,8 @@ const monsters = [
   {name:"빼빼아귀(Skinny Hungry Monster)", description:"악귀 : 빼빼아귀", thumbnail:"bbeaq_thumbnail_1.webp", hash:"#bbeaq"},
   {name:"동자(Ghost of a Little Boy)", description:"요괴 : 동자", thumbnail:"dong_boy_thumbnail_1.webp", hash:"#dong_boy"},
   {name:"그슨대 (Geusundae)", description:"악귀 : 그슨대", thumbnail:"geuseundae_thumbnail_1.png", hash:"#geuseundae"},
-  {name:"도깨비 (Dokkaebi)", description:"선귀 : 도깨비", thumbnail:"dokkaebi_thumbnail_1.png", hash:"#dokkaebi"}
+  {name:"도깨비 (Dokkaebi)", description:"선귀 : 도깨비", thumbnail:"dokkaebi_thumbnail_1.png", hash:"#dokkaebi"},
+  {name:"구미호 (Gumiho)", description:"요괴 : 구미호", thumbnail:"gumiho_thumbnail_1.png", hash:"#gumiho"}
 ];
 const MONSTERS_PER_PAGE = 12;
 let monsterIndexPage = 1;
@@ -2909,6 +2921,67 @@ createGallery("dokkaebi-gallery", [
   "dokkaebi_1.png", "dokkaebi_2.png", "dokkaebi_3.png", "dokkaebi_4.png"
 ], dokkaebiTranslations.ko[2], false);
 
+const gumihoTranslations = {
+  "ko": [
+    "구미호 (Gumiho)",
+    "요괴 : 구미호",
+    "신비한 구슬로 모습을 자유자재로 바꾸는 아홉 꼬리의 변신 귀재, 구미호!\n\n한국의 옛이야기에서 전해 내려오는 여우 요괴로, 신비한 힘이 깃든 구슬을 지니고 있다. 구슬의 힘을 빌려 사람으로 둔갑하거나, 같은 사람의 모습이라도 얼굴과 차림새를 감쪽같이 바꿀 수 있다.\n\n눈치가 빠르고 주변 분위기를 잘 읽어 상황에 어울리는 모습을 고르는 데 능하다. 둔갑한 뒤에는 표정과 말투, 몸짓까지 자연스럽게 바꾸기 때문에 평소 구미호를 잘 아는 몬스터도 쉽게 알아보지 못한다.\n\n아름다운 외모로 다른 몬스터들에게 인기가 많다. 자신에게 쏠리는 시선에도 태연한 척하지만, 뜻밖의 칭찬을 받으면 쑥스러워 슬쩍 화제를 돌리곤 한다.\n\n평소에는 장난기가 많고 능청스러운 성격이다. 친한 몬스터 앞에 낯선 얼굴로 나타나 천연덕스럽게 말을 걸고, 상대가 언제쯤 자신을 알아볼지 지켜보는 것을 좋아한다.\n\n뜻밖의 일이 생겨도 금세 상황을 파악하고 그에 맞는 모습으로 변신한다. 어떤 모습으로든 감쪽같이 둔갑할 자신이 있지만, 친한 몬스터에게는 자신을 알아볼 수 있도록 작은 단서 하나를 슬쩍 남겨 둔다.\n\n고유 능력 | 변화와 적응\n\n낯선 환경이나 뜻밖의 변화 속에서도 자신에게 맞는 방식을 찾고, 익숙한 방법이 통하지 않을 때 새로운 길을 시도할 수 있도록 돕는 힘을 가진다."
+  ],
+  "en": [
+    "Gumiho (Nine-Tailed Fox)",
+    "Mythical Creature : Nine-Tailed Fox",
+    "Meet Gumiho, the nine-tailed master of disguise who can change her appearance at will with a magical orb!\n\nA fox spirit from Korean folktales, Gumiho carries an orb imbued with mysterious power. It lets her take human form or change her face and clothes so completely that she looks like a different person.\n\nQuick to pick up on the mood around her, she knows just what disguise suits the situation. She changes her expressions, speech, and gestures so naturally that even monsters who know her well can have trouble recognizing her.\n\nHer beauty makes her popular with the other monsters. She acts unfazed by all the attention, but a surprise compliment makes her shy, and she quickly changes the subject.\n\nPlayful and good at keeping a straight face, she likes approaching close friends in an unfamiliar guise and chatting casually, just to see how long it takes them to recognize her.\n\nWhen something unexpected happens, she quickly sizes up the situation and takes on a form that fits. She trusts herself to pull off any disguise, but she quietly leaves close friends one small clue to her identity.\n\nSpecial Ability | Change and Adaptation\n\nHer power helps you find an approach that works for you in unfamiliar places or amid unexpected changes, and try a new path when your usual methods fall short."
+  ],
+  "zh": [
+    "九尾狐（Gumiho）",
+    "妖怪 : 九尾狐",
+    "能借神秘宝珠随心变换模样的九尾变身高手，九尾狐！\n\n她是韩国民间故事中的狐狸妖怪，随身带着一颗蕴藏神秘力量的宝珠。借助宝珠，她能化作人形，也能在保持人形时将容貌和装束变得判若两人。\n\n她机敏过人，善于察言观色，总能挑出适合当下的模样。变身后，她连神情、语气和举止都换得自然，连熟悉她的妖怪也难以认出。\n\n她容貌出众，深受其他妖怪喜爱。面对众人的目光，她常故作镇定，却会被突如其来的夸奖弄得害羞，悄悄岔开话题。\n\n她平时调皮，最会装作若无其事。她喜欢换上一副陌生面孔和好友闲聊，看看对方要过多久才会认出她。\n\n遇到意外，她也能迅速看清形势，变成适合当下的模样。她自信能把任何身份演得滴水不漏，却总会悄悄给好友留下一点线索。\n\n专属能力 | 变化与适应\n\n在陌生环境或突如其来的变化中，她的力量能帮你找到适合自己的做法，并在老办法行不通时试一条新路。"
+  ],
+  "ja": [
+    "九尾の狐（Gumiho）",
+    "妖怪 : 九尾の狐",
+    "不思議な玉で姿を自在に変える、九つの尾を持つ変身の名人、クミホ！\n\n韓国の昔話に伝わる狐の妖怪で、不思議な力を宿す玉を持っている。玉の力を借りて人間に化けるほか、人の姿のまま顔や服装を変え、まるで別人のように見せることもできる。\n\n勘が鋭く、その場の空気を読むのが得意なので、状況にぴったりの姿を選べる。化けると表情や話し方、しぐさまで自然に変えるため、よく知る仲間でさえ簡単には見抜けない。\n\n美しい容姿で、ほかの妖怪たちにも人気がある。視線が集まっても平気な顔をしているが、不意に褒められると照れて、そっと話題を変えてしまう。\n\n普段はいたずら好きで、とぼけるのも上手。親しい仲間の前に見知らぬ顔で現れて何食わぬ顔で話しかけ、いつ気づいてもらえるかを楽しんでいる。\n\n思いがけないことが起きても、すぐに状況を見極め、それにふさわしい姿に変わる。どんな姿にも化けられる自信はあるが、親しい仲間には、自分だと気づける小さな手がかりをそっと残しておく。\n\n固有能力 | 変化と適応\n\n慣れない環境や思いがけない変化の中でも、自分に合ったやり方を見つけ、いつもの方法が通じないときに新しい道を試せるようにする力を持つ。"
+  ],
+  "vi": [
+    "Hồ ly chín đuôi (Gumiho)",
+    "Yêu quái : Hồ ly chín đuôi",
+    "Gumiho, hồ ly chín đuôi có tài biến hóa khôn lường nhờ viên ngọc thần bí!\n\nLà yêu quái cáo trong truyện dân gian Hàn Quốc, cô mang theo một viên ngọc chứa sức mạnh bí ẩn. Nhờ viên ngọc, cô có thể hóa thành người hoặc đổi cả gương mặt lẫn trang phục để trông như một người hoàn toàn khác.\n\nCô rất tinh ý, giỏi đọc bầu không khí và chọn dáng vẻ phù hợp với tình huống. Khi biến hóa, cô đổi cả nét mặt, giọng điệu và cử chỉ tự nhiên đến mức những yêu quái thân quen cũng khó nhận ra.\n\nVẻ đẹp khiến cô được nhiều yêu quái yêu mến. Cô tỏ ra bình thản trước những ánh nhìn, nhưng nếu bất ngờ được khen, cô lại ngượng ngùng và khéo léo chuyển chủ đề.\n\nVốn tinh nghịch và rất giỏi giả vờ như không có chuyện gì, cô thích mang một gương mặt xa lạ đến bắt chuyện với bạn thân để xem bao lâu họ mới nhận ra mình.\n\nKhi có chuyện bất ngờ, cô nhanh chóng nắm bắt tình hình và hóa thành dáng vẻ phù hợp. Dù tự tin giấu được thân phận dưới bất cứ hình dạng nào, cô vẫn kín đáo để lại cho bạn thân một manh mối nhỏ.\n\nNăng lực đặc biệt | Thay đổi và thích nghi\n\nSức mạnh của cô giúp bạn tìm ra cách phù hợp với mình trong môi trường xa lạ hoặc khi có thay đổi bất ngờ, và thử một hướng mới khi cách quen thuộc không còn hiệu quả."
+  ],
+  "id": [
+    "Rubah Berekor Sembilan (Gumiho)",
+    "Makhluk Mitologi : Rubah Berekor Sembilan",
+    "Gumiho, rubah berekor sembilan yang mahir berganti rupa sesuka hati dengan bola ajaibnya!\n\nSiluman rubah dari cerita rakyat Korea ini membawa bola yang menyimpan kekuatan misterius. Dengan bola itu, ia bisa menjelma menjadi manusia atau mengubah wajah dan pakaiannya hingga tampak seperti orang lain.\n\nIa tanggap membaca suasana dan pandai memilih rupa yang cocok dengan keadaan. Ekspresi, cara bicara, dan gerak-geriknya pun berubah begitu alami hingga monster yang akrab dengannya sulit mengenalinya.\n\nKecantikannya membuatnya disukai banyak monster. Ia berpura-pura tenang saat jadi pusat perhatian, tetapi pujian tak terduga membuatnya tersipu dan diam-diam mengalihkan pembicaraan.\n\nIa usil dan pandai bersikap seolah tak terjadi apa-apa. Ia suka menghampiri teman dekat dengan wajah asing dan mengajak mereka mengobrol santai untuk melihat kapan mereka sadar siapa dirinya.\n\nSaat terjadi sesuatu di luar dugaan, ia cepat membaca keadaan dan mengambil rupa yang sesuai. Ia yakin bisa menyamar sebagai siapa saja, tetapi selalu menyisakan petunjuk kecil bagi teman dekatnya agar mereka bisa mengenalinya.\n\nKemampuan Khusus | Perubahan dan Adaptasi\n\nKekuatannya membantu kamu menemukan cara yang cocok untukmu dalam lingkungan asing atau saat menghadapi perubahan mendadak, serta mencoba jalan baru ketika cara biasa tak berhasil."
+  ],
+  "es": [
+    "Gumiho (Zorra de nueve colas)",
+    "Criatura mítica : Zorra de nueve colas",
+    "¡Gumiho, la zorra de nueve colas que cambia de aspecto a su antojo con una esfera mágica!\n\nEste espíritu zorro de los cuentos populares coreanos lleva una esfera que guarda un poder misterioso. Gracias a ella puede adoptar forma humana o cambiar de rostro y de ropa hasta parecer otra persona.\n\nCapta enseguida el ambiente y sabe elegir el aspecto que mejor encaja en cada situación. Cambia hasta la expresión, la forma de hablar y los gestos con tanta naturalidad que incluso a los monstruos que la conocen bien les cuesta reconocerla.\n\nSu belleza la hace popular entre los demás monstruos. Finge que tanta atención le da igual, pero un cumplido inesperado la sonroja y hace que cambie discretamente de tema.\n\nEs traviesa y se le da bien fingir que no pasa nada. Le encanta acercarse a sus amigos con un rostro desconocido y entablar conversación con toda naturalidad para ver cuánto tardan en reconocerla.\n\nAnte un imprevisto, entiende enseguida lo que ocurre y adopta la forma adecuada. Confía en poder pasar por cualquiera, pero a sus amigos les deja discretamente una pequeña pista para que puedan descubrir quién es.\n\nHabilidad especial | Cambio y adaptación\n\nSu poder te ayuda a encontrar una manera de actuar que te sirva en un entorno desconocido o ante cambios imprevistos, y a probar un camino nuevo cuando lo de siempre deja de funcionar."
+  ],
+  "fr": [
+    "Gumiho (Renarde à neuf queues)",
+    "Créature mythique : Renarde à neuf queues",
+    "Voici Gumiho, la renarde à neuf queues qui change d’apparence à volonté grâce à son orbe magique !\n\nCet esprit-renard des contes populaires coréens porte un orbe doté d’un pouvoir mystérieux. Il lui permet de prendre forme humaine ou de changer de visage et de tenue au point de passer pour quelqu’un d’autre.\n\nElle saisit vite l’ambiance et sait choisir l’apparence qui convient à la situation. Elle change de mimiques, de façon de parler et de gestes avec tant de naturel que même les monstres qui la connaissent bien peinent à la reconnaître.\n\nSa beauté lui vaut d’être très appréciée des autres monstres. Elle fait mine de rester indifférente aux regards, mais un compliment inattendu l’embarrasse, et elle change discrètement de sujet.\n\nEspiègle et douée pour faire comme si de rien n’était, elle aime aborder ses amis sous des traits inconnus et bavarder avec eux pour voir combien de temps ils mettront à la reconnaître.\n\nEn cas d’imprévu, elle comprend vite la situation et prend la forme la plus adaptée. Elle se sait capable de réussir n’importe quel déguisement, mais laisse discrètement à ses proches un petit indice pour qu’ils puissent la reconnaître.\n\nCapacité spéciale | Changement et adaptation\n\nSon pouvoir t’aide à trouver une façon d’agir qui te convient dans un environnement inconnu ou face à un changement inattendu, et à essayer une nouvelle voie quand tes méthodes habituelles ne fonctionnent plus."
+  ],
+  "de": [
+    "Gumiho (Neunschwänzige Füchsin)",
+    "Fabelwesen : Neunschwänzige Füchsin",
+    "Gumiho, die neunschwänzige Verwandlungskünstlerin, die mit ihrer Zauberkugel nach Belieben ihr Aussehen ändert!\n\nDer Fuchsgeist aus koreanischen Volksmärchen trägt eine Kugel mit geheimnisvoller Kraft bei sich. Damit kann sie Menschengestalt annehmen oder Gesicht und Kleidung so verändern, dass sie wie ein völlig anderer Mensch aussieht.\n\nSie erfasst schnell die Stimmung und weiß, welche Gestalt gerade passt. Mimik, Sprechweise und Gesten verändert sie dabei so natürlich, dass selbst Monster, die sie gut kennen, sie kaum wiedererkennen.\n\nIhr schönes Aussehen macht sie bei den anderen Monstern beliebt. Unter all den Blicken gibt sie sich gelassen. Ein unerwartetes Kompliment macht sie jedoch verlegen, und sie wechselt beiläufig das Thema.\n\nSie ist verspielt und kann gut so tun, als wäre nichts. Gern taucht sie mit fremdem Gesicht bei engen Freunden auf und plaudert ganz unbefangen, um zu sehen, wann sie sie erkennen.\n\nWenn etwas Unerwartetes passiert, schätzt sie die Lage rasch ein und nimmt eine passende Gestalt an. Sie traut sich jede Verwandlung zu, lässt engen Freunden aber heimlich einen kleinen Hinweis, an dem sie sie erkennen können.\n\nBesondere Fähigkeit | Wandel und Anpassung\n\nIhre Kraft hilft dir, in einer fremden Umgebung oder bei plötzlichen Veränderungen einen passenden Weg für dich zu finden und etwas Neues auszuprobieren, wenn das Gewohnte nicht mehr funktioniert."
+  ],
+  "pt": [
+    "Gumiho (Raposa de nove caudas)",
+    "Criatura mítica : Raposa de nove caudas",
+    "Gumiho, a raposa de nove caudas que muda de aparência à vontade com sua esfera mágica!\n\nEspírito de raposa dos contos populares coreanos, ela carrega uma esfera que guarda um poder misterioso. Com ela, pode assumir forma humana ou mudar de rosto e de roupa a ponto de parecer outra pessoa.\n\nEla percebe logo o clima ao redor e sabe escolher a aparência que combina com a situação. Muda até as expressões, o jeito de falar e os gestos com tanta naturalidade que até os monstros que a conhecem bem têm dificuldade para reconhecê-la.\n\nSua beleza faz dela uma figura popular entre os outros monstros. Ela finge não ligar para os olhares, mas fica sem graça com um elogio inesperado e muda discretamente de assunto.\n\nBrincalhona e boa em fazer cara de paisagem, gosta de aparecer com um rosto desconhecido e puxar conversa com os amigos, só para ver quanto tempo eles levam para reconhecê-la.\n\nDiante de um imprevisto, ela entende rapidamente a situação e assume a forma mais adequada. Confia que consegue se disfarçar de quem quiser, mas deixa discretamente uma pequena pista para os amigos mais próximos saberem que é ela.\n\nHabilidade especial | Mudança e adaptação\n\nSeu poder ajuda você a encontrar um jeito de agir que funcione para você em ambientes desconhecidos ou diante de mudanças inesperadas, e a tentar um novo caminho quando os métodos de sempre param de funcionar."
+  ]
+};
+for (const [language, translation] of Object.entries(pageTranslations)) {
+  const detail = gumihoTranslations[language];
+  translation.monsters.push(detail.slice(0, 2));
+  translation.details.gumiho = detail;
+}
+createGallery("gumiho-gallery", [
+  "gumiho_1.png", "gumiho_2.png", "gumiho_3.png", "gumiho_4.png"
+], gumihoTranslations.ko[2], false);
+
 let activeLanguage = "ko";
 function applyPageTranslations(language) {
   const t = pageTranslations[language] || pageTranslations.ko;
@@ -3101,7 +3174,8 @@ function updatePage() {
     "#bbeaq":"bbeaq-detail",
     "#dong_boy":"dong_boy-detail",
     "#geuseundae":"geuseundae-detail",
-    "#dokkaebi":"dokkaebi-detail"
+    "#dokkaebi":"dokkaebi-detail",
+    "#gumiho":"gumiho-detail"
   };
   const selectedPage = pages[hash] || null;
   const isDetailPage = selectedPage !== null;
@@ -3121,6 +3195,7 @@ function updatePage() {
     document.getElementById("dong_boy-detail").style.display = "none";
     document.getElementById("geuseundae-detail").style.display = "none";
     document.getElementById("dokkaebi-detail").style.display = "none";
+    document.getElementById("gumiho-detail").style.display = "none";
     document.getElementById("monster-index-page").style.display = "none";
     document.getElementById("card-collection-page").style.display = "none";
     document.getElementById("page-footer").style.display = "none";
@@ -3147,6 +3222,7 @@ function updatePage() {
   document.getElementById("dong_boy-detail").style.display = selectedPage === "dong_boy-detail" ? "block" : "none";
   document.getElementById("geuseundae-detail").style.display = selectedPage === "geuseundae-detail" ? "block" : "none";
   document.getElementById("dokkaebi-detail").style.display = selectedPage === "dokkaebi-detail" ? "block" : "none";
+  document.getElementById("gumiho-detail").style.display = selectedPage === "gumiho-detail" ? "block" : "none";
   document.getElementById("page-footer").style.display = (isDetailPage || isIndexPage || isCardCollection) ? "none" : "block";
   document.getElementById("bottom-nav").style.display = (isDetailPage || isIndexPage || isCardCollection) ? "none" : "grid";
   if (isIndexPage) renderMonsterIndex(monsterIndexPage);
