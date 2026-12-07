@@ -4188,7 +4188,8 @@ const signalCardEnergy={
  "bbebbe-normal":[0,2],"bbebbe-rare":[0,2],"bbebbe-epic":[0,2],"bbebbe-legend":[0,2],
  "chesy-normal":[1,2,3],"chesy-rare":[1,2,3],"chesy-epic":[1,2,3],"chesy-legend":[1,2,3],
  "geuseundae-normal":[2],"geuseundae-rare":[2,3],"geuseundae-epic":[2,3],"geuseundae-legend":[2,3],
- "dokkaebi-normal":[0,4],"dokkaebi-rare":[0,4],"dokkaebi-epic":[0,4],"dokkaebi-legend":[0,4]
+ "dokkaebi-normal":[0,4],"dokkaebi-rare":[0,4],"dokkaebi-epic":[0,4],"dokkaebi-legend":[0,4],
+ "gumiho-normal":[0],"gumiho-rare":[4],"gumiho-epic":[0,4],"gumiho-legend":[0,4]
 };
 // Match the recommended card's ability to the selected advice, not just its energy.
 // The three positions correspond to the three existing advice variants in each period.
@@ -4206,7 +4207,14 @@ const adviceMatches=(signalAdviceCardMatches[idx]||[])[adviceIndex]||[];
 const matchedCharacters=period==="day"&&idx===4&&adviceIndex===0
   ? [...adviceMatches,"dokkaebi"]
   : adviceMatches;
-const matched=eligible.filter(c=>matchedCharacters.some(name=>c.id.startsWith(name+"-")));
+// Gumiho's eligible tiers depend on the period and the selected advice.
+const gumihoAdviceCards={
+  day:{0:[["gumiho-normal"]]},
+  week:{4:[["gumiho-rare"],["gumiho-rare"]]},
+  month:{0:[["gumiho-epic","gumiho-legend"]],4:[[],[],["gumiho-epic","gumiho-legend"]]}
+};
+const gumihoMatches=gumihoAdviceCards[period]?.[idx]?.[adviceIndex]||[];
+const matched=eligible.filter(c=>gumihoMatches.includes(c.id)||matchedCharacters.some(name=>c.id.startsWith(name+"-")));
 // Pick a matching character first, then one of its eligible rarities.
 // This prevents characters with more eligible card tiers from dominating.
 const recommendationPool=matched;
