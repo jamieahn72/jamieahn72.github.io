@@ -3913,7 +3913,15 @@ async function kmonSetupKP(id,button,download,purchaseReady=false){
  kmonDownloadOptions(id,download,true);
  return;
  }
- if(pi?.success&&Array.isArray(pi.cards)&&pi.cards.includes(id)){owned();return;}
+ if(pi?.success&&Array.isArray(pi.cards)&&pi.cards.includes(id)){
+ owned();
+ show(download,true);
+ download.onclick=()=>{
+   if(!current())return;
+   alert(ko?"Test Pi로 구매한 카드는 원본을 다운로드할 수 없습니다.":"Original downloads are unavailable for cards purchased with Test Pi.");
+ };
+ return;
+ }
  if(!Array.isArray(kp?.cards)||!pi?.success||!Array.isArray(pi.cards)){retry();return;}
  if(!purchaseReady){show(buy,true);show(button,false);show(download,false);show(status,false);return;}
  button.textContent=button.dataset.purchaseLabel||button.textContent;
