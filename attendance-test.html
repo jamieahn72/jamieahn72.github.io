@@ -4,7 +4,7 @@
 </style></head>
 <body><div class="wrap"><a href="./sandbox.html?from=world#world">← 메인으로 돌아가기</a><h1>✦ KMON POINT</h1><p class="muted">출석 · 광고 · NORMAL 카드 교환 | 테스트넷 시범 운영</p>
 <div class="card"><h2>Pi 계정</h2><p id="user" class="status">로그인이 필요합니다.</p><button id="login">Pi 로그인</button></div>
-<div class="card points"><h2>내 포인트</h2><div id="balance" class="score">— KP</div><p id="local-preview" class="muted"></p><p id="streak" class="muted">연속 출석 0일</p><p class="muted">매일 +20 KP · 연속 7일 +100 · 14일 +300 · 21일 +500 · 30일 +1,000 (달성일 보상)</p></div>
+<div class="card points"><h2>내 포인트</h2><div id="balance" class="score">— KP</div><p id="local-preview" class="muted"></p><p id="streak" class="muted">연속 출석 0일</p><p id="checkin-rewards" class="muted">매일 +20 KP · 연속 7일 +100 · 14일 +300 · 21일 +500 · 30일 +1,000 (달성일 보상)</p></div>
 <div class="card"><h2 id="month">30일 출석부</h2><div id="calendar" class="grid"></div><p id="next-bonus" class="muted"></p><p id="message" class="muted">로그인 후 오늘 출석할 수 있습니다.</p></div>
 <div class="card"><h2>광고 보상</h2><p class="muted">광고 시청 완료 시 +50 KP · 하루 최대 5회</p><button disabled>광고 보고 50 KP 받기</button><p class="muted">Pi Ads SDK 및 서버 검증 전까지 비활성화</p></div><div class="card"><h2>NORMAL 카드 <span class="price" style="float:right;font-size:14px">10,000 KP</span></h2><p class="muted">RARE · EPIC · LEGEND 등급은 KP 교환 불가</p><p>디지털 카드 컬렉션에서 카드 교환</p><p class="muted">디지털 카드 컬렉션에서 NORMAL 카드를 선택하여 10,000 KP로 교환할 수 있습니다.</p></div><div class="card"><h2>테스트 안내</h2><small>출석 기록과 KP는 Pi 계정에 연결되어 서버에 저장됩니다. 테스트넷 KP는 테스트용이며 메인넷 KP 및 실제 Pi와 별개입니다.</small></div></div>
 <script>
@@ -21,7 +21,6 @@ const $=id=>document.getElementById(id);
 const fmt=new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Seoul",year:"numeric",month:"2-digit",day:"2-digit"});
 const today=()=>fmt.format(new Date());
 const dateBefore=day=>{const d=new Date(day+"T12:00:00+09:00");d.setUTCDate(d.getUTCDate()-1);return fmt.format(d)};
-const bonuses={7:100,14:300,21:500,30:1000};
 let username="",records={},serverBalance=null;
 const balanceLabels={ko:["조회 중","조회 실패","기기 출석 임시 기록"],en:["Loading","Unavailable","Local check-in preview"],zh:["查询中","查询失败","本地签到记录"],ja:["取得中","取得失敗","端末の出席記録"],vi:["Đang tải","Không thể tải","Điểm danh trên thiết bị"],id:["Memuat","Gagal memuat","Catatan presensi lokal"],es:["Cargando","No disponible","Registro local"],fr:["Chargement","Indisponible","Pointage local"],de:["Laden","Nicht verfügbar","Lokaler Check-in"],pt:["Carregando","Indisponível","Registro local"]};
 const bl=balanceLabels[attendanceLanguage]||balanceLabels.en;
@@ -29,6 +28,9 @@ let busy=false,ready=false,serverToday="";
 async function refreshBalance(method="GET"){if(busy)return;const name=username,token=sessionStorage.getItem("pi_access_token");busy=true;ready=false;render();try{const r=await fetch("https://kmon-points-testnet.jamieahn72.workers.dev/checkin",{method,headers:{Authorization:"Bearer "+token},cache:"no-store",redirect:"error"});const d=await r.json();if(!r.ok||d.username!==name||d.network!=="testnet"||!Number.isSafeInteger(d.balance)||d.balance<0||!Array.isArray(d.records)||!/^\d{4}-\d{2}-\d{2}$/.test(d.today))throw Error("balance");if(username!==name)return;serverBalance=d.balance;serverToday=d.today;records=Object.fromEntries(d.records.map(x=>[x.checkin_date,true]));ready=true;}catch{if(username===name)serverBalance=-1;}finally{busy=false;render();}}
 function render(){
  const now=serverToday||today(),prefix=now.slice(0,7),days=new Date(Number(now.slice(0,4)),Number(now.slice(5,7)),0).getDate();
+ const finalMilestone=Math.min(days,30);
+ const bonuses={7:100,14:300,21:500,[finalMilestone]:1000};
+ $("checkin-rewards").textContent=tr(6).replace(/\b30(?=\D)/,String(finalMilestone));
  $("month").textContent=tr(19,prefix);
  const checked=Object.keys(records).filter(d=>records[d]===true);
  $("balance").textContent=!username?"— KP":serverBalance===null?bl[0]:serverBalance<0?bl[1]:serverBalance.toLocaleString()+" KP";
