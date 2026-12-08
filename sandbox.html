@@ -1264,22 +1264,22 @@ if (/Android/i.test(navigator.userAgent) &&
     <h2 class="section-title">에피소드 영상</h2>
     <div class="episode-grid">
       <article class="episode-item">
-    <div class="episode-video">
-      <video controls playsinline preload="metadata" poster="ddboaq_vod_1-poster.webp">
-        <source src="ddboaq_vod_1.mp4" type="video/mp4">
-        브라우저에서 영상을 재생할 수 없습니다.
-      </video>
-    </div>
-        <h3 class="episode-title" id="episode-title-1">EP.01 뚱보아귀</h3>
-      </article>
-      <article class="episode-item">
     <div class="episode-video" style="aspect-ratio: 20 / 11;">
       <video controls playsinline preload="metadata" poster="water-ghost-final-mix-poster.webp">
         <source src="water-ghost-final-mix.mp4" type="video/mp4">
         브라우저에서 영상을 재생할 수 없습니다.
       </video>
     </div>
-        <h3 class="episode-title" id="episode-title-2">EP.02 물귀신</h3>
+        <h3 class="episode-title" id="episode-title-1">EP.01 물귀신</h3>
+      </article>
+      <article class="episode-item">
+    <div class="episode-video">
+      <video controls playsinline preload="metadata" poster="ddboaq_vod_1-poster.webp">
+        <source src="ddboaq_vod_1.mp4" type="video/mp4">
+        브라우저에서 영상을 재생할 수 없습니다.
+      </video>
+    </div>
+        <h3 class="episode-title" id="episode-title-2">EP.02 뚱보아귀</h3>
       </article>
     </div>
   </section>
@@ -2058,16 +2058,16 @@ function applyTranslations(language) {
   document.querySelector(".more-monsters-button").textContent = t.more;
   document.querySelector("#videos .section-title").textContent = t.videos;
   const episodeNames = {
-    ko: ["뚱보아귀", "물귀신"],
-    en: ["Hungry Monster", "Water Ghost"],
-    zh: ["贪吃鬼", "水鬼"],
-    ja: ["食いしん坊の鬼", "水鬼"],
-    vi: ["Quỷ háu ăn", "Ma nước"],
-    id: ["Monster Rakus", "Hantu Air"],
-    es: ["Monstruo glotón", "Fantasma del agua"],
-    fr: ["Monstre glouton", "Fantôme de l’eau"],
-    de: ["Gefräßiges Monster", "Wassergeist"],
-    pt: ["Monstro guloso", "Fantasma da água"],
+    ko: ["물귀신", "뚱보아귀"],
+    en: ["Water Ghost", "Hungry Monster"],
+    zh: ["水鬼", "贪吃鬼"],
+    ja: ["水鬼", "食いしん坊の鬼"],
+    vi: ["Ma nước", "Quỷ háu ăn"],
+    id: ["Hantu Air", "Monster Rakus"],
+    es: ["Fantasma del agua", "Monstruo glotón"],
+    fr: ["Fantôme de l’eau", "Monstre glouton"],
+    de: ["Wassergeist", "Gefräßiges Monster"],
+    pt: ["Fantasma da água", "Monstro guloso"],
   };
   const [episodeOne, episodeTwo] = episodeNames[language] || episodeNames.ko;
   document.getElementById("episode-title-1").textContent = `EP.01 ${episodeOne}`;
