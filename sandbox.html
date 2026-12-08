@@ -636,7 +636,27 @@ section { padding:30px 20px; }
   object-fit:cover; object-position:center;
 }
 /* Kmon 세계관 상세페이지 안내 버튼: 기존 배너 위에 추가 */
-.world-banner { position:relative; }
+.world-banner { position:relative; container-type:inline-size; }
+.world-banner-copy {
+  position:absolute; top:19%; left:60.8%; right:3.5%;
+  color:#fff; text-align:left; font-family:"Noto Sans KR",Arial,sans-serif;
+  text-shadow:0 1px 4px #1c1823,0 1px 12px #1c1823;
+}
+.world-banner-copy p, .world-banner-copy h2 { margin:0; }
+.world-banner-copy .world-banner-label {
+  color:#b4f4a1; font-size:clamp(8px,1.45cqw,15px); font-weight:800; letter-spacing:.06em;
+}
+.world-banner-copy .world-banner-title {
+  margin:.12em 0 .16em; color:inherit; font-size:clamp(16px,4.3cqw,48px);
+  font-weight:900; line-height:1.04; letter-spacing:-.045em; text-wrap:balance;
+}
+.world-banner-copy .world-banner-description {
+  font-size:clamp(9px,1.7cqw,17px); font-weight:600; line-height:1.26; word-break:keep-all;
+}
+@container (max-width:480px) {
+  .world-banner-copy { top:12%; left:55%; }
+  .world-detail-button { left:55%; padding-block:4px; bottom:4%; }
+}
 .world-detail-button {
   position:absolute; left:60.8%; right:4%; width:auto; max-width:none; bottom:clamp(12px,5%,24px);
   z-index:2; display:flex; align-items:center; justify-content:center; gap:8px;
@@ -1128,7 +1148,12 @@ if (/Android/i.test(navigator.userAgent) &&
 <!-- 홈페이지 -->
 <main id="home-page">
   <section class="world-banner" id="world">
-    <img src="kmon-world.webp" alt="Kmon의 세계">
+    <img src="kmon-world-clean.webp" alt="" width="1600" height="800">
+    <div class="world-banner-copy">
+      <p class="world-banner-label">KMON 탐험</p>
+      <h2 class="world-banner-title">Kmon의 세계</h2>
+      <p class="world-banner-description">신비로운 전설과 새로운 이야기로 가득한 Kmon의 세계를 탐험해 보세요.</p>
+    </div>
     <button class="world-detail-button" type="button" onclick="window.location.href='kmon-world-story.html'">Kmon 탐험하기 <span aria-hidden="true">→</span></button>
   </section>
   <section id="bestiary">
@@ -3072,6 +3097,62 @@ function setLanguage(language) {
   const collectionSecond=document.getElementById("kmon-collection-message-second");
   if(collectionFirst)collectionFirst.textContent=language==="ko"?"각각의 Kmon 카드는 저마다 고유한 능력을 지니고 있습니다.":cardTagline[0];
   if(collectionSecond)collectionSecond.textContent=language==="ko"?"카드를 소유하는 순간, 그 특별한 능력은 당신의 일상과 함께합니다.":cardTagline[1];
+  const worldBannerCopy = {
+    "ko": [
+      "KMON 탐험",
+      "Kmon의 세계",
+      "신비로운 전설과 새로운 이야기로 가득한 Kmon의 세계를 탐험해 보세요."
+    ],
+    "en": [
+      "EXPLORE KMON",
+      "The World of Kmon",
+      "Explore the world of Kmon, filled with mysterious legends and new stories."
+    ],
+    "zh": [
+      "探索 KMON",
+      "Kmon 的世界",
+      "探索充满神秘传说与全新故事的 Kmon 世界。"
+    ],
+    "ja": [
+      "KMONを探検",
+      "Kmonの世界",
+      "不思議な伝説と新しい物語に満ちたKmonの世界を探検しましょう。"
+    ],
+    "vi": [
+      "KHÁM PHÁ KMON",
+      "Thế giới Kmon",
+      "Khám phá thế giới Kmon, nơi có những truyền thuyết kỳ bí và những câu chuyện mới."
+    ],
+    "id": [
+      "JELAJAHI KMON",
+      "Dunia Kmon",
+      "Jelajahi dunia Kmon yang penuh legenda misterius dan kisah baru."
+    ],
+    "es": [
+      "EXPLORA KMON",
+      "El mundo de Kmon",
+      "Explora el mundo de Kmon, lleno de leyendas misteriosas y nuevas historias."
+    ],
+    "fr": [
+      "EXPLOREZ KMON",
+      "Le monde de Kmon",
+      "Explorez le monde de Kmon, riche en légendes mystérieuses et en nouvelles histoires."
+    ],
+    "de": [
+      "ENTDECKE KMON",
+      "Die Welt von Kmon",
+      "Entdecke die Welt von Kmon voller geheimnisvoller Legenden und neuer Geschichten."
+    ],
+    "pt": [
+      "EXPLORE KMON",
+      "O mundo de Kmon",
+      "Explore o mundo de Kmon, repleto de lendas misteriosas e novas histórias."
+    ]
+  };
+  const [worldLabel, worldTitle, worldDescription] = worldBannerCopy[language] || worldBannerCopy.ko;
+  document.querySelector(".world-banner-label").textContent = worldLabel;
+  document.querySelector(".world-banner-title").textContent = worldTitle;
+  document.querySelector(".world-banner-description").textContent = worldDescription;
   const worldButton = document.querySelector(".world-detail-button");
   if (worldButton) {
     const worldLabels = {ko:"Kmon 탐험하기",en:"Explore Kmon",zh:"探索 Kmon",ja:"Kmonを探検",vi:"Khám phá Kmon","id":"Jelajahi Kmon","es":"Explorar Kmon","fr":"Explorer Kmon","de":"Kmon entdecken","pt":"Explorar Kmon"};
