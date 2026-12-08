@@ -637,10 +637,12 @@ section { padding:30px 20px; }
 }
 /* Kmon 세계관 상세페이지 안내 버튼: 기존 배너 위에 추가 */
 .world-banner { position:relative; container-type:inline-size; }
+.world-banner-copy, .world-detail-button { left:60.8%; right:4%; }
 .world-banner-copy {
-  position:absolute; top:19%; left:60.8%; right:3.5%;
+  position:absolute; top:19%;
   color:#fff; text-align:left; font-family:"Noto Sans KR",Arial,sans-serif;
   text-shadow:0 1px 4px #1c1823,0 1px 12px #1c1823;
+  overflow-wrap:anywhere;
 }
 .world-banner-copy p, .world-banner-copy h2 { margin:0; }
 .world-banner-copy .world-banner-label {
@@ -654,11 +656,12 @@ section { padding:30px 20px; }
   font-size:clamp(9px,1.7cqw,17px); font-weight:600; line-height:1.26; word-break:keep-all;
 }
 @container (max-width:480px) {
-  .world-banner-copy { top:12%; left:55%; }
-  .world-detail-button { left:55%; padding-block:4px; bottom:4%; }
+  .world-banner-copy, .world-banner .world-detail-button { left:55%; }
+  .world-banner-copy { top:12%; }
+  .world-banner .world-detail-button { padding-block:4px; bottom:4%; }
 }
 .world-detail-button {
-  position:absolute; left:60.8%; right:4%; width:auto; max-width:none; bottom:clamp(12px,5%,24px);
+  position:absolute; width:auto; max-width:none; bottom:clamp(12px,5%,24px);
   z-index:2; display:flex; align-items:center; justify-content:center; gap:8px;
   padding:9px 5px; border:2px solid #E58A32;
   border-radius:9px; background:var(--orange); color:#fff;
