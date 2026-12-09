@@ -3357,13 +3357,30 @@ if (piLoginButton) {
       return;
     }
 
+    const isPiBrowser = /PiBrowser/i.test(navigator.userAgent);
+    const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+    if (!isPiBrowser && isMobile) {
+      const sandboxUrl = "https://jamieahn72.github.io/sandbox.html";
+      let opened = false;
+      const onVisibilityChange = () => { if (document.hidden) opened = true; };
+      document.addEventListener("visibilitychange", onVisibilityChange);
+      window.setTimeout(() => {
+        document.removeEventListener("visibilitychange", onVisibilityChange);
+        if (opened || document.hidden) return;
+        alert(activeLanguage === "ko"
+          ? "Pi Browser가 열리지 않으면 앱을 열고 주소창에 이 주소를 입력해 주세요.\n" + sandboxUrl
+          : "If Pi Browser did not open, open it and enter this address:\n" + sandboxUrl);
+      }, 1800);
+      window.location.assign("pi://jamieahn72.github.io/sandbox.html");
+      return;
+    }
+
     if (!window.Pi || typeof window.Pi.authenticate !== "function") {
       alert(kmonLocalizedNotice("Pi 로그인 SDK를 불러오지 못했습니다. Pi Browser에서 다시 접속해 주세요."));
       return;
     }
 
     // Desktop Chrome uses Pi Sign-in; Pi Browser retains native SDK authentication.
-    const isPiBrowser = /PiBrowser/i.test(navigator.userAgent);
     if (!isPiBrowser) {
       const state = crypto.randomUUID();
       sessionStorage.setItem("pi_login_state", state);
