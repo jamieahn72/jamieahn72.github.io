@@ -3381,9 +3381,8 @@ if (piLoginButton) {
 
     piLoginButton.disabled = true;
     try {
-      const auth = await window.Pi.authenticate(["username", "payments"], (payment) => {
-        console.warn("Pi 미완료 결제 확인:", payment?.identifier);
-      });
+      const pendingPayments = [];
+      const auth = await window.Pi.authenticate(["username", "payments"], payment => pendingPayments.push(payment));
       if (!auth?.accessToken || !auth?.user?.username) {
         throw new Error(kmonLocalizedNotice("인증 결과가 올바르지 않습니다."));
       }
@@ -3392,6 +3391,13 @@ if (piLoginButton) {
       sessionStorage.setItem("pi_username", user.username);
       updatePiLoginButton(user.username);
       alert((pageTranslations[activeLanguage] || pageTranslations.ko).loginSuccess);
+      try {
+        await kmonCompletePendingPiPayments(pendingPayments, auth.accessToken);
+      } catch {
+        alert(activeLanguage === "ko"
+          ? "미완료 결제를 확인하지 못했습니다. 다시 로그인해 주세요."
+          : "Could not recover your pending payment. Please sign in again.");
+      }
     } catch (error) {
       console.error("Pi 로그인 오류:", error);
       alert(kmonLocalizedNotice("Pi 로그인에 실패했습니다. ") + (error?.message || kmonLocalizedNotice("Pi Browser와 앱 등록 설정을 확인해 주세요.")));
@@ -4025,8 +4031,19 @@ async function kmonSetupKP(id,button,download,purchaseReady=false){
  };
  }catch(e){retry();}
 }
-async function kmonPaymentRequest(path, paymentId, txid) {
-  const token = sessionStorage.getItem("pi_access_token");
+async function kmonCompletePendingPiPayments(payments, token) {
+  const recovered = new Set();
+  for (const payment of payments) {
+    const paymentId = payment?.identifier;
+    const txid = payment?.transaction?.txid;
+    if (!paymentId || !txid || recovered.has(paymentId)) continue;
+    if (sessionStorage.getItem("pi_access_token") !== token) throw new Error("Pi session changed");
+    await kmonPaymentRequest("/api/payments/complete", paymentId, txid, token);
+    recovered.add(paymentId);
+  }
+}
+
+async function kmonPaymentRequest(path, paymentId, txid, token = sessionStorage.getItem("pi_access_token")) {
   if (!token) throw new Error(kmonLocalizedNotice("먼저 Pi 로그인을 해 주세요."));
   const response = await fetch(KMON_PAYMENT_SERVER + path, {
     method: "POST",
@@ -4117,9 +4134,8 @@ async function kmonSandboxPurchase(card, button) {
     if (typeof window.Pi.authenticate !== "function") {
       throw new Error(kmonLocalizedNotice("Pi 결제 권한 인증을 사용할 수 없습니다."));
     }
-    const auth = await window.Pi.authenticate(["username", "payments"], (payment) => {
-      console.warn("Pi 미완료 결제 확인:", payment?.identifier);
-    });
+    const pendingPayments = [];
+    const auth = await window.Pi.authenticate(["username", "payments"], payment => pendingPayments.push(payment));
     if (!auth?.accessToken || !auth?.user?.username) {
       throw new Error(kmonLocalizedNotice("Pi 결제 권한을 확인하지 못했습니다. 다시 로그인해 주세요."));
     }
@@ -4130,6 +4146,7 @@ async function kmonSandboxPurchase(card, button) {
     sessionStorage.setItem("pi_access_token", auth.accessToken);
     sessionStorage.setItem("pi_username", auth.user.username);
     updatePiLoginButton(auth.user.username);
+    await kmonCompletePendingPiPayments(pendingPayments, auth.accessToken);
     // Pi.createPayment uses callbacks; its returned value is not a payment-completion signal.
     window.Pi.createPayment({
       amount,
