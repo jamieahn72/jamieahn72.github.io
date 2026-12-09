@@ -2,7 +2,6 @@
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
-<script>let kmonRecoveryTestOnce = new URLSearchParams(location.search).get("recovery-test") === "once";</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#F7F2E9">
 <title>KMON - Korean Monster Universe</title>
@@ -4159,14 +4158,6 @@ async function kmonSandboxPurchase(card, button) {
       },
       onReadyForServerCompletion: async (paymentId, txid) => {
         try {
-          const recoveryTestUrl = new URL(window.location.href);
-          if (kmonRecoveryTestOnce) {
-            kmonRecoveryTestOnce = false;
-            recoveryTestUrl.searchParams.delete("recovery-test");
-            history.replaceState(history.state, "", recoveryTestUrl);
-            alert("복구 테스트 준비 완료. 구매를 다시 누르지 말고 KMON에서 로그아웃한 뒤 같은 계정으로 다시 로그인해 주세요.");
-            return;
-          }
           await kmonPaymentRequest("/api/payments/complete", paymentId, txid);
           alert(kmonLocalizedNotice("KMON 테스트 결제가 완료되었습니다."));
         } catch (error) {
