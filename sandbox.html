@@ -2091,9 +2091,6 @@ function applyTranslations(language) {
   });
   const episodeMoreLabels = {"ko":"영상 더보기","en":"More Videos","zh":"查看更多视频","ja":"動画をもっと見る","vi":"Xem thêm video","id":"Lihat Video Lainnya","es":"Ver más videos","fr":"Voir plus de vidéos","de":"Weitere Videos","pt":"Ver mais vídeos"};
   document.getElementById("episode-more").textContent = episodeMoreLabels[language] || episodeMoreLabels.ko;
-  const episodeBackLabel = (pageTranslations[language] || pageTranslations.ko).mainBack;
-  document.getElementById("episode-back-top").textContent = episodeBackLabel;
-  document.getElementById("episode-back").textContent = episodeBackLabel;
   document.querySelector("#cards .section-title").textContent = t.cards;
 
   document.querySelectorAll("#bottom-nav a span:last-child")
@@ -3045,7 +3042,7 @@ function applyPageTranslations(language) {
   }
   const setText = (selector, value) => document.querySelectorAll(selector).forEach(el => { el.textContent = value; });
   document.querySelectorAll(".detail-back").forEach(el => {
-    el.textContent = ["#bestiary", "#world", "#cards"].includes(el.getAttribute("href")) ? t.mainBack : t.indexBack;
+    el.textContent = ["#bestiary", "#world", "#cards", "#videos"].includes(el.getAttribute("href")) ? t.mainBack : t.indexBack;
   });
   const index = document.querySelector("#monster-index-page .detail-heading");
   if (index) {
