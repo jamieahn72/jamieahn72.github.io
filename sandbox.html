@@ -1292,7 +1292,7 @@ if (/Android/i.test(navigator.userAgent) &&
         <h3 class="episode-title" id="episode-title-3">EP.03 뚱보아귀</h3>
       </article>
     </div>
-    <div class="more-monsters-wrap" id="episode-more-wrap"><a class="more-monsters-button" id="episode-more" href="#episodes">에피소드 더보기</a></div>
+    <div class="more-monsters-wrap" id="episode-more-wrap"><a class="more-monsters-button" id="episode-more" href="#episodes">영상 더보기</a></div>
     <div class="detail-bottom" id="episode-back-wrap" hidden><a class="detail-back" id="episode-back" href="#videos">← 메인으로 돌아가기</a></div>
   </section>
 
@@ -2087,7 +2087,7 @@ function applyTranslations(language) {
   (episodeNames[language] || episodeNames.ko).forEach((name, index) => {
     document.getElementById("episode-title-" + (index + 1)).textContent = "EP.0" + (index + 1) + " " + name;
   });
-  const episodeMoreLabels = {"ko":"에피소드 더보기","en":"More Episodes","zh":"查看更多剧集","ja":"エピソードをもっと見る","vi":"Xem thêm tập","id":"Lihat Episode Lainnya","es":"Ver más episodios","fr":"Voir plus d’épisodes","de":"Weitere Episoden","pt":"Ver mais episódios"};
+  const episodeMoreLabels = {"ko":"영상 더보기","en":"More Videos","zh":"查看更多视频","ja":"動画をもっと見る","vi":"Xem thêm video","id":"Lihat Video Lainnya","es":"Ver más videos","fr":"Voir plus de vidéos","de":"Weitere Videos","pt":"Ver mais vídeos"};
   document.getElementById("episode-more").textContent = episodeMoreLabels[language] || episodeMoreLabels.ko;
   document.getElementById("episode-back").textContent = (pageTranslations[language] || pageTranslations.ko).mainBack;
   document.querySelector("#cards .section-title").textContent = t.cards;
