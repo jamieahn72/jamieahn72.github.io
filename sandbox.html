@@ -819,6 +819,7 @@ section { padding:30px 20px; }
 
 
 .episode-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; margin:16px auto 0; }
+[id^="episode-"][hidden] { display:none; }
 .episode-grid .episode-video { width:100%; margin:0; }
 .episode-item { min-width:0; }
 .episode-title { margin:8px 0 0; font-size:14px; font-weight:700; color:#B75C12; }
@@ -1273,17 +1274,29 @@ if (/Android/i.test(navigator.userAgent) &&
         <h3 class="episode-title" id="episode-title-1">EP.01 물귀신</h3>
       </article>
       <article class="episode-item">
+        <div class="episode-video">
+          <video controls playsinline preload="metadata">
+            <source src="eggghost_vod_4.mp4" type="video/mp4">
+            브라우저에서 영상을 재생할 수 없습니다.
+          </video>
+        </div>
+        <h3 class="episode-title" id="episode-title-2">EP.02 달걀귀신</h3>
+      </article>
+      <article class="episode-item" id="episode-extra" hidden>
     <div class="episode-video">
       <video controls playsinline preload="metadata" poster="ddboaq_vod_1-poster.webp">
         <source src="ddboaq_vod_2.mp4" type="video/mp4">
         브라우저에서 영상을 재생할 수 없습니다.
       </video>
     </div>
-        <h3 class="episode-title" id="episode-title-2">EP.02 뚱보아귀</h3>
+        <h3 class="episode-title" id="episode-title-3">EP.03 뚱보아귀</h3>
       </article>
     </div>
+    <div class="more-monsters-wrap" id="episode-more-wrap"><a class="more-monsters-button" id="episode-more" href="#episodes">에피소드 더보기</a></div>
+    <div class="detail-bottom" id="episode-back-wrap" hidden><a class="detail-back" id="episode-back" href="#videos">← 메인으로 돌아가기</a></div>
   </section>
 
+  <span id="episode-home-anchor" hidden></span>
   <section id="signal" aria-labelledby="signal-title">
     <div class="signal-panel">
       <div class="signal-kicker">DISCOVER YOUR SIGNAL</div>
@@ -1363,6 +1376,8 @@ if (/Android/i.test(navigator.userAgent) &&
 <!-- 물귀신 상세 -->
 <main id="water_ghost-detail" class="character-detail"><a class="detail-back" href="#monster-index">← 도감으로 돌아가기</a><div class="detail-heading"><div class="label">KMON CHARACTER</div><h1>물귀신(Water Ghost)</h1><p class="detail-intro">악귀 : 물귀신</p></div><div class="character-gallery" id="water_ghost-gallery"></div><div class="detail-bottom"><a class="detail-back" href="#monster-index">← 도감으로 돌아가기</a></div></main>
 <!-- 전체 몬스터 도감 -->
+<main id="episode-list-page" style="display:none; min-height:80vh;"></main>
+
 <main id="monster-index-page">
   <a class="detail-back" href="#bestiary">← 메인으로 돌아가기</a>
   <div class="detail-heading">
@@ -2058,20 +2073,23 @@ function applyTranslations(language) {
   document.querySelector(".more-monsters-button").textContent = t.more;
   document.querySelector("#videos .section-title").textContent = t.videos;
   const episodeNames = {
-    ko: ["물귀신", "뚱보아귀"],
-    en: ["Water Ghost", "Hungry Monster"],
-    zh: ["水鬼", "贪吃鬼"],
-    ja: ["水鬼", "食いしん坊の鬼"],
-    vi: ["Ma nước", "Quỷ háu ăn"],
-    id: ["Hantu Air", "Monster Rakus"],
-    es: ["Fantasma del agua", "Monstruo glotón"],
-    fr: ["Fantôme de l’eau", "Monstre glouton"],
-    de: ["Wassergeist", "Gefräßiges Monster"],
-    pt: ["Fantasma da água", "Monstro guloso"],
+    ko: ["물귀신", "달걀귀신", "뚱보아귀"],
+    en: ["Water Ghost", "Egg Ghost", "Hungry Monster"],
+    zh: ["水鬼", "鸡蛋鬼", "贪吃鬼"],
+    ja: ["水鬼", "卵おばけ", "食いしん坊の鬼"],
+    vi: ["Ma nước", "Ma trứng", "Quỷ háu ăn"],
+    id: ["Hantu Air", "Hantu Telur", "Monster Rakus"],
+    es: ["Fantasma del agua", "Fantasma del huevo", "Monstruo glotón"],
+    fr: ["Fantôme de l’eau", "Fantôme de l’œuf", "Monstre glouton"],
+    de: ["Wassergeist", "Eiergeist", "Gefräßiges Monster"],
+    pt: ["Fantasma da água", "Fantasma do ovo", "Monstro guloso"],
   };
-  const [episodeOne, episodeTwo] = episodeNames[language] || episodeNames.ko;
-  document.getElementById("episode-title-1").textContent = `EP.01 ${episodeOne}`;
-  document.getElementById("episode-title-2").textContent = `EP.02 ${episodeTwo}`;
+  (episodeNames[language] || episodeNames.ko).forEach((name, index) => {
+    document.getElementById("episode-title-" + (index + 1)).textContent = "EP.0" + (index + 1) + " " + name;
+  });
+  const episodeMoreLabels = {"ko":"에피소드 더보기","en":"More Episodes","zh":"查看更多剧集","ja":"エピソードをもっと見る","vi":"Xem thêm tập","id":"Lihat Episode Lainnya","es":"Ver más episodios","fr":"Voir plus d’épisodes","de":"Weitere Episoden","pt":"Ver mais episódios"};
+  document.getElementById("episode-more").textContent = episodeMoreLabels[language] || episodeMoreLabels.ko;
+  document.getElementById("episode-back").textContent = (pageTranslations[language] || pageTranslations.ko).mainBack;
   document.querySelector("#cards .section-title").textContent = t.cards;
 
   document.querySelectorAll("#bottom-nav a span:last-child")
@@ -3267,6 +3285,7 @@ function updatePage() {
 
   if (document.body.classList.contains("intro-active")) {
     document.getElementById("home-page").style.display = "none";
+    document.getElementById("episode-list-page").style.display = "none";
     document.getElementById("sero-detail").style.display = "none";
     document.getElementById("chesy-detail").style.display = "none";
     document.getElementById("chery-detail").style.display = "none";
@@ -3290,7 +3309,17 @@ function updatePage() {
 
   const isIndexPage = hash === "#monster-index";
   const isCardCollection = hash === "#card-collection";
-  const showHome = !isDetailPage && !isIndexPage && !isCardCollection;
+  const isEpisodeList = hash === "#episodes";
+  const episodes = document.getElementById("videos");
+  const episodeList = document.getElementById("episode-list-page");
+  const episodeHomeAnchor = document.getElementById("episode-home-anchor");
+  if (isEpisodeList && episodes.parentElement !== episodeList) episodeList.appendChild(episodes);
+  if (!isEpisodeList && episodes.parentElement === episodeList) episodeHomeAnchor.before(episodes);
+  episodeList.style.display = isEpisodeList ? "block" : "none";
+  document.getElementById("episode-extra").hidden = !isEpisodeList;
+  document.getElementById("episode-more-wrap").hidden = isEpisodeList;
+  document.getElementById("episode-back-wrap").hidden = !isEpisodeList;
+  const showHome = !isDetailPage && !isIndexPage && !isCardCollection && !isEpisodeList;
   document.getElementById("home-page").style.display = showHome ? "block" : "none";
   document.getElementById("monster-index-page").style.display = isIndexPage ? "block" : "none";
   document.getElementById("card-collection-page").style.display = isCardCollection ? "block" : "none";
@@ -3311,7 +3340,7 @@ function updatePage() {
   document.getElementById("page-footer").style.display = (isDetailPage || isIndexPage || isCardCollection) ? "none" : "block";
   document.getElementById("bottom-nav").style.display = (isDetailPage || isIndexPage || isCardCollection) ? "none" : "grid";
   if (isIndexPage) renderMonsterIndex(monsterIndexPage);
-  if (hash === "#bestiary" || hash === "#cards") {
+  if (hash === "#bestiary" || hash === "#cards" || hash === "#videos") {
     requestAnimationFrame(() => {
       const section = document.querySelector(hash);
       if (section) section.scrollIntoView({block:"start",behavior:"instant"});
