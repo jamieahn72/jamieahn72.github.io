@@ -1504,6 +1504,17 @@ if (/Android/i.test(navigator.userAgent) &&
   <div class="detail-bottom"><a class="detail-back" href="#monster-index">← 도감으로 돌아가기</a></div>
 </main>
 
+<main id="jiangshi-detail" class="character-detail">
+  <a class="detail-back" href="#monster-index">← 도감으로 돌아가기</a>
+  <div class="detail-heading">
+    <div class="label">KMON CHARACTER</div>
+    <h1>강시 (Jiangshi)</h1>
+    <p class="detail-intro">중국 요괴 : 강시</p>
+  </div>
+  <div class="character-gallery" id="jiangshi-gallery"></div>
+  <div class="detail-bottom"><a class="detail-back" href="#monster-index">← 도감으로 돌아가기</a></div>
+</main>
+
 <footer id="page-footer"><div>© Kmon · Discover Korean Monsters</div></footer>
 
 <nav class="bottom-nav" id="bottom-nav" aria-label="주요 메뉴">
@@ -1549,7 +1560,7 @@ function renderCharacterDescription(element, description, characterName) {
   if (!element) return;
   element.textContent = description;
   const lines = description.split("\n");
-  const abilityIndex = lines.findIndex(line => /^(고유 능력|Special Ability|专属能力|固有能力|Năng lực đặc biệt)\s*\|/.test(line) || (["geuseundae", "dokkaebi", "gumiho"].includes(characterName) && /^(Kemampuan Khusus|Habilidad especial|Capacité spéciale|Besondere Fähigkeit|Habilidade especial)\s*\|/.test(line)));
+  const abilityIndex = lines.findIndex(line => /^(고유 능력|Special Ability|专属能力|固有能力|Năng lực đặc biệt)\s*\|/.test(line) || (["geuseundae", "dokkaebi", "gumiho", "jiangshi"].includes(characterName) && /^(Kemampuan Khusus|Habilidad especial|Capacité spéciale|Besondere Fähigkeit|Habilidade especial)\s*\|/.test(line)));
   if (abilityIndex < 0) return;
   element.textContent = lines.slice(0, abilityIndex).join("\n").trimEnd();
   const title = document.createElement("strong");
@@ -1652,7 +1663,8 @@ const monsters = [
   {name:"동자(Ghost of a Little Boy)", description:"요괴 : 동자", thumbnail:"dong_boy_thumbnail_1.webp", hash:"#dong_boy"},
   {name:"그슨대 (Geusundae)", description:"악귀 : 그슨대", thumbnail:"geuseundae_thumbnail_1.png", hash:"#geuseundae"},
   {name:"도깨비 (Dokkaebi)", description:"선귀 : 도깨비", thumbnail:"dokkaebi_thumbnail_1.png", hash:"#dokkaebi"},
-  {name:"구미호 (Gumiho)", description:"요괴 : 구미호", thumbnail:"gumiho_thumbnail_1.png", hash:"#gumiho"}
+  {name:"구미호 (Gumiho)", description:"요괴 : 구미호", thumbnail:"gumiho_thumbnail_1.png", hash:"#gumiho"},
+  {"name":"강시 (Jiangshi)","description":"중국 요괴 : 강시","thumbnail":"Jiangshi_thumbnail_1.webp","hash":"#jiangshi"}
 ];
 const MONSTERS_PER_PAGE = 12;
 let monsterIndexPage = 1;
@@ -3030,6 +3042,65 @@ createGallery("gumiho-gallery", [
   "gumiho_1.png", "gumiho_2.png", "gumiho_3.png", "gumiho_4.png"
 ], gumihoTranslations.ko[2], false);
 
+const jiangshiTranslations = {
+  "ko": [
+    "강시 (Jiangshi)",
+    "중국 요괴 : 강시",
+    "이마의 부적이 떨어지는 순간, 두 팔을 쭉 뻗고 통통 뛰어오는 귀신, 강시!\n\n중국의 옛이야기에서 전해 내려오는 귀신으로, 뻣뻣하게 굳은 몸을 움직여 두 발을 모아 뛰어다닌다. 양 볼에 찍힌 붉은 곤지와 이마에 붙은 노란 부적이 강시의 가장 눈에 띄는 특징이다. 표정 하나 바뀌지 않는 얼굴에 동그란 곤지가 찍혀 있어, 가만히 서 있는 모습은 어딘가 익살스럽다.\n\n부적이 붙어 있을 때는 눈앞에서 무슨 일이 벌어져도 꼼짝 않고 서 있다. 하지만 부적이 떨어지면 기다렸다는 듯 두 팔을 앞으로 뻗고 움직이기 시작한다.\n몸을 굽히기 어려워 낮은 문턱을 넘을 때도 두 발을 모아 폴짝 뛴다. 한 번 뛸 때는 느릿해 보이지만, 통통 몇 번만 뛰고 나면 어느새 코앞까지 다가와 있다.\n\n고유 능력 | 다시 내딛는 한 걸음\n하고 싶은 일이 있어도 막막해서 멈춰 있거나, 뜻밖의 어려움으로 하던 일을 이어가기 힘들 때 마음을 가다듬고 지금 내디딜 수 있는 한 걸음을 찾도록 돕는다."
+  ],
+  "en": [
+    "Jiangshi",
+    "Chinese folklore creature: Jiangshi",
+    "The moment the talisman falls from its forehead, Jiangshi hops toward you with both arms outstretched!\n\nThis creature from Chinese folktales moves its stiff body by hopping with both feet together. Its red cheek dots and yellow forehead talisman stand out. Those round dots give its unchanging expression a comical look.\n\nWhile the talisman stays on, it stands motionless no matter what happens. Once it falls, Jiangshi stretches out its arms and springs into motion. It can barely bend, so it even hops over low thresholds. One hop looks slow, but a few later it’s right in front of you.\n\nSpecial Ability | Taking a Step Again\nWhen something you want to do feels overwhelming or a setback makes it hard to continue, Jiangshi helps you steady yourself and find one step you can take now."
+  ],
+  "zh": [
+    "僵尸（Jiangshi）",
+    "中国妖怪：僵尸",
+    "额头上的符纸一掉，僵尸就伸直双臂，一蹦一跳地过来了！\n\n它来自中国民间故事，身体僵硬，只能双脚并拢跳着走。两颊的红点和额头的黄符最为醒目。圆圆的红点配上纹丝不动的表情，让它站在那里也有些滑稽。\n\n符纸贴着时，眼前发生什么它都一动不动。符纸一落，它便伸出双臂，仿佛等了很久似的动起来。身体难以弯曲，连过矮门槛也得并脚跳。单看一步似乎很慢，可没跳几下，它就到了你眼前。\n\n专属能力 | 再迈一步\n想做的事让你无从下手，或突如其来的困难让你难以继续时，它会帮你平复心情，找到此刻能迈出的一步。"
+  ],
+  "ja": [
+    "キョンシー（Jiangshi）",
+    "中国の妖怪：キョンシー",
+    "おでこのお札が落ちた瞬間、両腕を伸ばしてぴょんぴょん近づいてくるキョンシー！\n\n中国の昔話に登場する妖怪。体がこわばっているため、両足をそろえて跳ねます。両頬の赤い丸とおでこの黄色いお札が目印です。表情が変わらないだけに、赤い丸がどこかおどけて見えます。\n\nお札が貼られている間は、目の前で何が起きても動きません。お札が落ちると、待っていたかのように両腕を前に伸ばして動き出します。体を曲げにくく、低い敷居も両足でぴょんと越えます。一跳びはゆっくりでも、数回跳ねればもう目の前です。\n\n固有能力 | もう一歩踏み出す\nやりたいことがあっても途方に暮れたり、思いがけない困難で続けにくくなったりしたとき、気持ちを整え、今踏み出せる一歩を見つける手助けをします。"
+  ],
+  "vi": [
+    "Cương thi (Jiangshi)",
+    "Yêu quái Trung Hoa: Cương thi",
+    "Lá bùa vừa rơi khỏi trán, Cương thi đã duỗi thẳng hai tay và nhảy tưng tưng tới!\n\nNhân vật trong truyện dân gian Trung Hoa này có thân mình cứng đờ và di chuyển bằng cách chụm chân nhảy. Hai chấm đỏ trên má và lá bùa vàng trên trán rất dễ nhận ra. Khuôn mặt không đổi sắc với đôi má chấm đỏ trông thật ngộ nghĩnh.\n\nKhi lá bùa còn dính, dù có chuyện gì trước mắt, Cương thi vẫn đứng im. Bùa vừa rơi, nó lập tức vươn tay và nhảy đi. Khó cúi mình nên cả khi qua ngưỡng cửa thấp nó cũng phải nhảy. Tưởng chậm, nhưng chỉ vài cú nhảy là nó đã ở ngay trước mặt.\n\nNăng lực đặc biệt | Bước tiếp một bước\nKhi bạn thấy bế tắc trước việc muốn làm hoặc khó tiếp tục vì trở ngại bất ngờ, Cương thi giúp bạn bình tâm và tìm một bước có thể thực hiện ngay."
+  ],
+  "id": [
+    "Jiangshi",
+    "Makhluk legenda Tiongkok: Jiangshi",
+    "Begitu jimat di dahinya terlepas, Jiangshi melompat ke arahmu dengan kedua lengan terentang!\n\nMakhluk dari cerita rakyat Tiongkok ini bertubuh kaku dan bergerak dengan melompat menggunakan kedua kaki rapat. Bulatan merah di pipi dan jimat kuning di dahi membuatnya mudah dikenali. Wajahnya yang datar tampak lucu dengan bulatan merah itu.\n\nSelama jimat menempel, Jiangshi tetap diam apa pun yang terjadi. Begitu jimat jatuh, ia mengulurkan lengan dan mulai bergerak. Karena sulit membungkuk, ia bahkan harus melompati ambang pintu yang rendah. Satu lompatan tampak lambat, tetapi beberapa lompatan kemudian ia sudah di depanmu.\n\nKemampuan Khusus | Melangkah Kembali\nSaat kamu buntu atau hambatan tak terduga menyulitkanmu untuk melanjutkan, Jiangshi membantumu menenangkan diri dan menemukan satu langkah yang bisa diambil sekarang."
+  ],
+  "es": [
+    "Jiangshi",
+    "Criatura del folclore chino: Jiangshi",
+    "¡En cuanto se le cae el talismán de la frente, Jiangshi se acerca dando saltos con los brazos estirados!\n\nEsta criatura de los cuentos chinos tiene el cuerpo rígido y se desplaza a saltos con los pies juntos. Los círculos rojos de las mejillas y el talismán amarillo de la frente la delatan. Con esos círculos y su expresión inmóvil, resulta cómica incluso quieta.\n\nMientras lleva el talismán, no se mueve pase lo que pase. Cuando se cae, estira los brazos y se pone en marcha. Le cuesta agacharse y hasta cruza los umbrales bajos de un salto. Parece lenta, pero en unos cuantos brincos ya está delante de ti.\n\nHabilidad especial | Volver a dar un paso\nCuando te cuesta empezar algo que quieres hacer o un contratiempo te impide seguir, Jiangshi te ayuda a serenarte y encontrar un paso que puedas dar ahora."
+  ],
+  "fr": [
+    "Jiangshi",
+    "Créature du folklore chinois : Jiangshi",
+    "Dès que le talisman tombe de son front, Jiangshi bondit vers toi, les bras tendus !\n\nCette créature des contes chinois a le corps raide et se déplace par bonds, les pieds joints. On la reconnaît à ses joues marquées de ronds rouges et à son talisman jaune. Ses joues et son expression figée lui donnent un air comique même immobile.\n\nTant que le talisman tient, Jiangshi reste immobile quoi qu’il arrive. Dès qu’il tombe, la créature tend les bras et se met à bondir. Comme elle se plie difficilement, elle saute même par-dessus les seuils bas. Un bond paraît lent, mais en quelques sauts elle est déjà devant toi.\n\nCapacité spéciale | Faire un pas de nouveau\nQuand tu te sens bloqué ou qu’un imprévu t’empêche de continuer, Jiangshi t’aide à retrouver ton calme et à trouver un pas que tu peux faire maintenant."
+  ],
+  "de": [
+    "Jiangshi",
+    "Wesen aus der chinesischen Sagenwelt: Jiangshi",
+    "Sobald der Talisman von der Stirn fällt, hüpft Jiangshi mit ausgestreckten Armen auf dich zu!\n\nDieses Wesen aus chinesischen Volksgeschichten hat einen steifen Körper und hüpft mit geschlossenen Füßen. Rote Wangenpunkte und ein gelber Stirntalisman machen es unverkennbar. Die roten Kreise lassen sein regloses Gesicht ulkig wirken.\n\nSolange der Talisman haftet, bleibt Jiangshi reglos, egal was passiert. Fällt er ab, streckt Jiangshi die Arme aus und hüpft los. Weil es sich kaum beugen kann, springt es sogar über niedrige Schwellen. Ein Sprung wirkt langsam, doch nach wenigen Hüpfern steht es direkt vor dir.\n\nBesondere Fähigkeit | Wieder einen Schritt wagen\nWenn du nicht weißt, wie du anfangen sollst, oder ein Rückschlag dich ausbremst, hilft Jiangshi dir, dich zu sammeln und einen Schritt zu finden, den du jetzt gehen kannst."
+  ],
+  "pt": [
+    "Jiangshi",
+    "Criatura do folclore chinês: Jiangshi",
+    "Assim que o talismã cai da testa, Jiangshi vem saltitando com os braços esticados!\n\nEssa criatura dos contos chineses tem o corpo rígido e se move aos saltos, com os pés juntos. As marcas vermelhas nas bochechas e o talismã amarelo na testa chamam a atenção. As bolinhas dão um ar engraçado à sua expressão imóvel.\n\nCom o talismã no lugar, Jiangshi fica imóvel aconteça o que acontecer. Quando ele cai, a criatura estica os braços e começa a pular. Como mal consegue se curvar, salta até para cruzar soleiras baixas. Um salto parece lento, mas em poucos pulos ela já está bem na sua frente.\n\nHabilidade especial | Dar mais um passo\nQuando você não sabe por onde começar ou um obstáculo inesperado dificulta continuar, Jiangshi ajuda você a se recompor e a encontrar um passo que pode dar agora."
+  ]
+};
+for (const [language, translation] of Object.entries(pageTranslations)) {
+  const detail = jiangshiTranslations[language];
+  translation.monsters.push(detail.slice(0, 2));
+  translation.details.jiangshi = detail;
+}
+createGallery("jiangshi-gallery", ["Jiangshi_1.webp", "Jiangshi_2.webp", "Jiangshi_3.webp", "Jiangshi_4.webp"], jiangshiTranslations.ko[2], false);
+
 let activeLanguage = "ko";
 function applyPageTranslations(language) {
   const t = pageTranslations[language] || pageTranslations.ko;
@@ -3279,7 +3350,8 @@ function updatePage() {
     "#dong_boy":"dong_boy-detail",
     "#geuseundae":"geuseundae-detail",
     "#dokkaebi":"dokkaebi-detail",
-    "#gumiho":"gumiho-detail"
+    "#gumiho":"gumiho-detail",
+    "#jiangshi":"jiangshi-detail"
   };
   const selectedPage = pages[hash] || null;
   const isDetailPage = selectedPage !== null;
@@ -3301,6 +3373,7 @@ function updatePage() {
     document.getElementById("geuseundae-detail").style.display = "none";
     document.getElementById("dokkaebi-detail").style.display = "none";
     document.getElementById("gumiho-detail").style.display = "none";
+    document.getElementById("jiangshi-detail").style.display = "none";
     document.getElementById("monster-index-page").style.display = "none";
     document.getElementById("card-collection-page").style.display = "none";
     document.getElementById("page-footer").style.display = "none";
@@ -3339,6 +3412,7 @@ function updatePage() {
   document.getElementById("geuseundae-detail").style.display = selectedPage === "geuseundae-detail" ? "block" : "none";
   document.getElementById("dokkaebi-detail").style.display = selectedPage === "dokkaebi-detail" ? "block" : "none";
   document.getElementById("gumiho-detail").style.display = selectedPage === "gumiho-detail" ? "block" : "none";
+  document.getElementById("jiangshi-detail").style.display = selectedPage === "jiangshi-detail" ? "block" : "none";
   document.getElementById("page-footer").style.display = (isDetailPage || isIndexPage || isCardCollection) ? "none" : "block";
   document.getElementById("bottom-nav").style.display = (isDetailPage || isIndexPage || isCardCollection) ? "none" : "grid";
   if (isIndexPage) renderMonsterIndex(monsterIndexPage);
