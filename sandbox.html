@@ -1284,7 +1284,7 @@ if (/Android/i.test(navigator.userAgent) &&
         </div>
         <h3 class="episode-title" id="episode-title-2">EP.02 달걀귀신</h3>
       </article>
-      <article class="episode-item" id="episode-extra" hidden>
+      <article class="episode-item" id="episode-extra-3" data-episode-extra hidden>
     <div class="episode-video">
       <video controls playsinline preload="metadata" poster="ddboaq_vod_1-poster.webp">
         <source src="ddboaq_vod_2.mp4" type="video/mp4">
@@ -1292,6 +1292,15 @@ if (/Android/i.test(navigator.userAgent) &&
       </video>
     </div>
         <h3 class="episode-title" id="episode-title-3">EP.03 뚱보아귀</h3>
+      </article>
+      <article class="episode-item" id="episode-extra-4" data-episode-extra hidden>
+        <div class="episode-video">
+          <video controls playsinline preload="metadata" poster="chery_vod_1_poster.webp">
+            <source src="chery_vod_1.mp4" type="video/mp4">
+            브라우저에서 영상을 재생할 수 없습니다.
+          </video>
+        </div>
+        <h3 class="episode-title" id="episode-title-4">EP.04 체리</h3>
       </article>
     </div>
     <div class="more-monsters-wrap" id="episode-more-wrap"><a class="more-monsters-button" id="episode-more" href="#episodes">영상 더보기</a></div>
@@ -2098,7 +2107,8 @@ function applyTranslations(language) {
     de: ["Wassergeist", "Eiergeist", "Gefräßiges Monster"],
     pt: ["Fantasma da água", "Fantasma do ovo", "Monstro guloso"],
   };
-  (episodeNames[language] || episodeNames.ko).forEach((name, index) => {
+  const names = episodeNames[language] || episodeNames.ko;
+  [...names, language === "ko" ? "체리" : "Chery"].forEach((name, index) => {
     document.getElementById("episode-title-" + (index + 1)).textContent = "EP.0" + (index + 1) + " " + name;
   });
   const episodeMoreLabels = {"ko":"영상 더보기","en":"More Videos","zh":"查看更多视频","ja":"動画をもっと見る","vi":"Xem thêm video","id":"Lihat Video Lainnya","es":"Ver más videos","fr":"Voir plus de vidéos","de":"Weitere Videos","pt":"Ver mais vídeos"};
@@ -3390,7 +3400,9 @@ function updatePage() {
   if (isEpisodeList && episodes.parentElement !== episodeList) episodeList.appendChild(episodes);
   if (!isEpisodeList && episodes.parentElement === episodeList) episodeHomeAnchor.before(episodes);
   episodeList.style.display = isEpisodeList ? "block" : "none";
-  document.getElementById("episode-extra").hidden = !isEpisodeList;
+  episodes.querySelectorAll("[data-episode-extra]").forEach((episode) => {
+    episode.hidden = !isEpisodeList;
+  });
   document.getElementById("episode-more-wrap").hidden = isEpisodeList;
   document.getElementById("episode-back-top-wrap").hidden = !isEpisodeList;
   document.getElementById("episode-back-wrap").hidden = !isEpisodeList;
