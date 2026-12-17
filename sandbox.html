@@ -1533,6 +1533,17 @@ if (/Android/i.test(navigator.userAgent) &&
   <div class="detail-bottom"><a class="detail-back" href="#monster-index">← 도감으로 돌아가기</a></div>
 </main>
 
+<main id="dracula-detail" class="character-detail">
+  <a class="detail-back" href="#monster-index">← 도감으로 돌아가기</a>
+  <div class="detail-heading">
+    <div class="label">KMON CHARACTER</div>
+    <h1>드라큘라 (Dracula)</h1>
+    <p class="detail-intro">루마니아 흡혈귀 : 드라큘라</p>
+  </div>
+  <div class="character-gallery" id="dracula-gallery"></div>
+  <div class="detail-bottom"><a class="detail-back" href="#monster-index">← 도감으로 돌아가기</a></div>
+</main>
+
 <footer id="page-footer"><div>© Kmon · Discover Korean Monsters</div></footer>
 
 <nav class="bottom-nav" id="bottom-nav" aria-label="주요 메뉴">
@@ -1578,7 +1589,7 @@ function renderCharacterDescription(element, description, characterName) {
   if (!element) return;
   element.textContent = description;
   const lines = description.split("\n");
-  const abilityIndex = lines.findIndex(line => /^(고유 능력|Special Ability|专属能力|固有能力|Năng lực đặc biệt)\s*\|/.test(line) || (["geuseundae", "dokkaebi", "gumiho", "jiangshi"].includes(characterName) && /^(Kemampuan Khusus|Habilidad especial|Capacité spéciale|Besondere Fähigkeit|Habilidade especial)\s*\|/.test(line)));
+  const abilityIndex = lines.findIndex(line => /^(고유 능력|Special Ability|专属能力|固有能力|Năng lực đặc biệt)\s*\|/.test(line) || (["geuseundae", "dokkaebi", "gumiho", "jiangshi", "dracula"].includes(characterName) && /^(Kemampuan Khusus|Habilidad especial|Capacité spéciale|Besondere Fähigkeit|Habilidade especial)\s*\|/.test(line)));
   if (abilityIndex < 0) return;
   element.textContent = lines.slice(0, abilityIndex).join("\n").trimEnd();
   const title = document.createElement("strong");
@@ -1682,7 +1693,8 @@ const monsters = [
   {name:"그슨대 (Geusundae)", description:"악귀 : 그슨대", thumbnail:"geuseundae_thumbnail_1.png", hash:"#geuseundae"},
   {name:"도깨비 (Dokkaebi)", description:"선귀 : 도깨비", thumbnail:"dokkaebi_thumbnail_1.png", hash:"#dokkaebi"},
   {name:"구미호 (Gumiho)", description:"요괴 : 구미호", thumbnail:"gumiho_thumbnail_1.png", hash:"#gumiho"},
-  {"name":"강시 (Jiangshi)","description":"중국 요괴 : 강시","thumbnail":"Jiangshi_thumbnail_1.webp","hash":"#jiangshi"}
+  {"name":"강시 (Jiangshi)","description":"중국 요괴 : 강시","thumbnail":"Jiangshi_thumbnail_1.webp","hash":"#jiangshi"},
+  {"name":"드라큘라 (Dracula)","description":"루마니아 흡혈귀 : 드라큘라","thumbnail":"dracula_thumbnail_1.webp","hash":"#dracula"}
 ];
 const MONSTERS_PER_PAGE = 12;
 let monsterIndexPage = 1;
@@ -3120,6 +3132,65 @@ for (const [language, translation] of Object.entries(pageTranslations)) {
 }
 createGallery("jiangshi-gallery", ["Jiangshi_1.webp", "Jiangshi_2.webp", "Jiangshi_3.webp", "Jiangshi_4.webp"], jiangshiTranslations.ko[2], false);
 
+const draculaTranslations = {
+  "ko": [
+    "드라큘라 (Dracula)",
+    "루마니아 흡혈귀 : 드라큘라",
+    "달이 뜨면 느긋하게 모습을 드러내는 밤의 신사, 드라큘라!\n\n오래된 성에 사는 드라큘라는 해가 지고 나서야 하루를 시작한다. 망토의 깃을 세우고 달빛이 드는 복도를 거니는 게 그의 오랜 습관이다. 입을 다물고 있으면 제법 점잖아 보이지만, 재미있는 일이 생겨 씩 웃는 순간에는 뾰족한 송곳니가 어김없이 드러난다.\n\n성 안에서 낯선 발소리가 들리면 드라큘라는 복도 기둥 뒤에 몸을 숨기고 가만히 기다린다. 손님이 지나가다 문득 걸음을 멈춰도 망토 자락 하나 내보이지 않는다. 그러다 손님이 아무도 없다고 안심한 순간, 어느새 바로 옆에 서서 태연하게 인사를 건넨다.\n\n그 점잖은 인사에 안심했다면 조심할 것. 드라큘라의 송곳니가 가장 가까워지는 순간이니까.\n\n고유 능력 | 때를 읽는 눈\n원하는 기회가 아직 오지 않았을 때, 조급한 마음을 가라앉히고 차분히 준비하며 기다릴 수 있도록 돕는다. 그리고 때가 오면 그 기회를 놓치지 않고 한발 내딛게 해 준다."
+  ],
+  "en": [
+    "Dracula",
+    "Romanian vampire: Dracula",
+    "When the moon rises, Dracula makes his unhurried entrance, a true gentleman of the night!\n\nDracula lives in an old castle, and his day begins only after sunset. For as long as he can remember, he has turned up his cape collar and strolled through the moonlit corridors. With his mouth closed, he looks quite distinguished. But whenever something amuses him enough to grin, his sharp fangs are sure to show.\n\nAt the sound of unfamiliar footsteps in the castle, Dracula slips behind a corridor pillar and waits. Even if the visitor stops short, not so much as the hem of his cape gives him away. The instant the visitor decides no one is there, Dracula is already standing right beside them, calmly saying hello.\n\nCareful if that courteous greeting puts you at ease. That's when Dracula's fangs are closest.\n\nSpecial Ability | An Eye for the Right Moment\nWhile you wait for the opportunity you want, Dracula helps you quiet your impatience and prepare calmly. When the moment comes, he helps you step forward and seize it."
+  ],
+  "zh": [
+    "德古拉（Dracula）",
+    "罗马尼亚吸血鬼：德古拉",
+    "月亮升起时，夜之绅士德古拉才不紧不慢地现身！\n\n德古拉住在一座古堡里，太阳落山后，他的一天才刚刚开始。竖起披风领子，在洒满月光的走廊里散步，是他多年来的习惯。他闭着嘴时颇有绅士风度，可一遇到有趣的事咧嘴一笑，尖尖的獠牙准会露出来。\n\n听见城堡里传来陌生的脚步声，德古拉就躲到走廊的柱子后面，静静等候。哪怕来客突然停下脚步，也看不见他半片披风。等来客以为四下无人、放下心来，德古拉早已站在对方身旁，若无其事地打起招呼。\n\n要是那声彬彬有礼的问候让你放松了警惕，可得当心。那正是德古拉的獠牙离你最近的时候。\n\n专属能力 | 洞察时机\n当期待的机会还没到来时，他能帮你平复焦躁，沉着准备，耐心等待。时机一到，他会助你迈出一步，抓住机会。"
+  ],
+  "ja": [
+    "ドラキュラ（Dracula）",
+    "ルーマニアの吸血鬼：ドラキュラ",
+    "月が昇ると、ゆったりと姿を現す夜の紳士、ドラキュラ！\n\n古城に住むドラキュラの一日は、日が沈んでから始まる。マントの襟を立て、月明かりの差す廊下を散歩するのが、昔からの習慣だ。口を閉じていればなかなか紳士らしいが、面白いことがあってニヤリと笑えば、鋭い牙が決まってのぞく。\n\n城の中で聞き慣れない足音がすると、ドラキュラは廊下の柱の陰に身を隠し、じっと待つ。客がふと足を止めても、マントの裾ひとつ見せない。誰もいないと思って客がほっとした瞬間、いつの間にかすぐ隣に立ち、何食わぬ顔で挨拶する。\n\nその丁寧な挨拶に安心したなら、ご用心。ドラキュラの牙がいちばん近づくのは、まさにその瞬間だから。\n\n固有能力 | 時機を見極める目\n望む機会がまだ訪れないとき、焦る気持ちを静め、落ち着いて準備しながら待てるように助ける。そして時が来れば、好機を逃さず一歩踏み出せるようにしてくれる。"
+  ],
+  "vi": [
+    "Dracula",
+    "Ma cà rồng Romania: Dracula",
+    "Khi trăng lên, quý ông của màn đêm Dracula mới thong thả xuất hiện!\n\nDracula sống trong một lâu đài cổ, và ngày của ông chỉ bắt đầu sau khi mặt trời lặn. Dựng cổ áo choàng rồi dạo bước trong hành lang ngập ánh trăng là thói quen lâu năm của ông. Khi ngậm miệng, ông trông khá lịch lãm, nhưng hễ có chuyện thú vị khiến ông nở nụ cười thì cặp răng nanh nhọn lập tức lộ ra.\n\nNghe tiếng bước chân lạ trong lâu đài, Dracula nép sau một cây cột ngoài hành lang và lặng lẽ chờ. Dù vị khách chợt dừng chân, ông cũng không để lộ dù chỉ một vạt áo choàng. Ngay khi vị khách yên tâm vì nghĩ chẳng có ai, Dracula đã đứng sát bên và điềm nhiên cất lời chào.\n\nNếu lời chào lịch thiệp ấy khiến bạn yên tâm thì hãy cẩn thận. Đó chính là lúc răng nanh của Dracula ở gần bạn nhất.\n\nNăng lực đặc biệt | Nhìn ra đúng thời điểm\nKhi cơ hội bạn mong đợi chưa đến, Dracula giúp bạn bớt sốt ruột, bình tĩnh chuẩn bị và kiên nhẫn chờ đợi. Đến đúng lúc, ông giúp bạn bước tới và nắm lấy cơ hội."
+  ],
+  "id": [
+    "Dracula",
+    "Vampir Rumania: Dracula",
+    "Saat bulan terbit, Dracula muncul dengan santai, sang pria necis penghuni malam!\n\nDracula tinggal di kastel tua, dan harinya baru dimulai setelah matahari terbenam. Sudah lama ia terbiasa menegakkan kerah jubahnya dan berjalan menyusuri koridor yang diterangi cahaya bulan. Dengan mulut tertutup, ia tampak sopan. Begitu sesuatu membuatnya menyeringai, taringnya yang tajam langsung terlihat.\n\nSaat mendengar langkah kaki asing di dalam kastel, Dracula bersembunyi di balik pilar koridor dan menunggu dalam diam. Sekalipun tamunya tiba-tiba berhenti, ujung jubahnya pun tak terlihat. Begitu si tamu merasa lega karena mengira tak ada siapa-siapa, Dracula sudah berdiri tepat di sampingnya dan menyapa dengan tenang.\n\nAwas kalau sapaan sopan itu membuatmu lengah. Saat itulah taring Dracula paling dekat denganmu.\n\nKemampuan Khusus | Jeli Membaca Saat yang Tepat\nSaat kesempatan yang kamu inginkan belum datang, Dracula membantumu meredakan rasa tak sabar, bersiap dengan tenang, dan menunggu. Begitu waktunya tiba, ia membantumu melangkah maju dan meraih kesempatan itu."
+  ],
+  "es": [
+    "Drácula",
+    "Vampiro rumano: Drácula",
+    "Cuando sale la luna, Drácula, el caballero de la noche, hace su aparición sin prisas.\n\nDrácula vive en un viejo castillo y su día empieza cuando se pone el sol. Desde hace mucho tiene la costumbre de alzarse el cuello de la capa y pasear por los pasillos iluminados por la luna. Con la boca cerrada parece todo un caballero, pero basta con que algo lo divierta y sonría para que asomen sus afilados colmillos.\n\nAl oír pasos desconocidos en el castillo, Drácula se esconde tras una columna del pasillo y espera en silencio. Aunque el visitante se detenga de golpe, no se le ve ni el borde de la capa. Justo cuando el visitante se tranquiliza pensando que no hay nadie, Drácula ya está a su lado y lo saluda con toda naturalidad.\n\nCuidado si ese saludo tan cortés te tranquiliza. Es justo entonces cuando los colmillos de Drácula están más cerca.\n\nHabilidad especial | Ojo para el momento oportuno\nMientras esperas la oportunidad que deseas, Drácula te ayuda a calmar la impaciencia y a prepararte con serenidad. Cuando llega el momento, te ayuda a dar un paso al frente y aprovecharla."
+  ],
+  "fr": [
+    "Dracula",
+    "Vampire roumain : Dracula",
+    "Quand la lune se lève, Dracula, le gentleman de la nuit, fait son apparition sans se presser !\n\nDracula vit dans un vieux château et sa journée ne commence qu’au coucher du soleil. Depuis longtemps, il a l’habitude de relever le col de sa cape et d’arpenter les couloirs baignés de lune. La bouche fermée, il a l’air fort distingué. Dès que quelque chose l’amuse et lui arrache un sourire, ses crocs pointus se dévoilent à coup sûr.\n\nS’il entend des pas inconnus dans le château, Dracula se cache derrière une colonne du couloir et attend sans bruit. Même si le visiteur s’arrête brusquement, pas un pan de sa cape ne dépasse. Au moment où le visiteur se croit seul et se rassure, Dracula se tient déjà à ses côtés et le salue avec le plus grand calme.\n\nMéfie-toi si ce salut courtois te rassure. C’est justement à cet instant que les crocs de Dracula sont le plus près de toi.\n\nCapacité spéciale | L’œil pour le bon moment\nTant que l’occasion que tu espères ne s’est pas présentée, Dracula t’aide à calmer ton impatience, à te préparer sereinement et à attendre. Le moment venu, il t’aide à faire le premier pas et à saisir ta chance."
+  ],
+  "de": [
+    "Dracula",
+    "Rumänischer Vampir: Dracula",
+    "Wenn der Mond aufgeht, gibt sich Dracula, der Gentleman der Nacht, ganz gemächlich die Ehre!\n\nDracula lebt in einem alten Schloss, und sein Tag beginnt erst nach Sonnenuntergang. Seit Langem schlägt er den Kragen seines Umhangs hoch und schlendert durch die mondbeschienenen Gänge. Mit geschlossenem Mund wirkt er recht vornehm. Sobald ihn aber etwas amüsiert und er grinst, kommen unweigerlich seine spitzen Fangzähne zum Vorschein.\n\nHört Dracula fremde Schritte im Schloss, versteckt er sich hinter einer Säule im Gang und wartet still. Selbst wenn der Besucher plötzlich stehen bleibt, ist kein Zipfel seines Umhangs zu sehen. Kaum wähnt sich der Besucher allein, steht Dracula schon direkt neben ihm und begrüßt ihn seelenruhig.\n\nWenn dich diese höfliche Begrüßung beruhigt, sei auf der Hut. Genau dann sind Draculas Fangzähne dir am nächsten.\n\nBesondere Fähigkeit | Ein Gespür für den richtigen Augenblick\nSolange die ersehnte Gelegenheit auf sich warten lässt, hilft Dracula dir, deine Ungeduld zu zügeln und dich in Ruhe vorzubereiten. Wenn der Moment gekommen ist, hilft er dir, den ersten Schritt zu machen und die Chance zu ergreifen."
+  ],
+  "pt": [
+    "Drácula",
+    "Vampiro romeno: Drácula",
+    "Quando a lua nasce, Drácula, o cavalheiro da noite, aparece sem pressa!\n\nDrácula vive em um castelo antigo, e seu dia só começa depois que o sol se põe. Há muito tempo ele tem o hábito de erguer a gola da capa e passear pelos corredores iluminados pela lua. De boca fechada, parece muito distinto. É só algo o divertir a ponto de fazê-lo sorrir que suas presas afiadas aparecem.\n\nAo ouvir passos desconhecidos no castelo, Drácula se esconde atrás de uma coluna do corredor e espera em silêncio. Mesmo que a visita pare de repente, nem a ponta da capa fica à vista. No instante em que a visita se tranquiliza, achando que não há ninguém, Drácula já está bem ao lado e cumprimenta a pessoa com toda a calma.\n\nCuidado se esse cumprimento tão cortês fizer você baixar a guarda. É justamente aí que as presas de Drácula estão mais perto.\n\nHabilidade especial | Olho para a hora certa\nEnquanto a oportunidade que você deseja não chega, Drácula ajuda você a conter a impaciência, a se preparar com calma e a esperar. Quando chega a hora, ele ajuda você a dar um passo à frente e aproveitar a oportunidade."
+  ]
+};
+for (const [language, translation] of Object.entries(pageTranslations)) {
+  const detail = draculaTranslations[language];
+  translation.monsters.push(detail.slice(0, 2));
+  translation.details.dracula = detail;
+}
+createGallery("dracula-gallery", ["dracula_1.webp", "dracula_2.webp", "dracula_3.webp", "dracula_4.webp"], draculaTranslations.ko[2], false);
+
 let activeLanguage = "ko";
 function applyPageTranslations(language) {
   const t = pageTranslations[language] || pageTranslations.ko;
@@ -3370,7 +3441,8 @@ function updatePage() {
     "#geuseundae":"geuseundae-detail",
     "#dokkaebi":"dokkaebi-detail",
     "#gumiho":"gumiho-detail",
-    "#jiangshi":"jiangshi-detail"
+    "#jiangshi":"jiangshi-detail",
+    "#dracula":"dracula-detail"
   };
   const selectedPage = pages[hash] || null;
   const isDetailPage = selectedPage !== null;
@@ -3393,6 +3465,7 @@ function updatePage() {
     document.getElementById("dokkaebi-detail").style.display = "none";
     document.getElementById("gumiho-detail").style.display = "none";
     document.getElementById("jiangshi-detail").style.display = "none";
+    document.getElementById("dracula-detail").style.display = "none";
     document.getElementById("monster-index-page").style.display = "none";
     document.getElementById("card-collection-page").style.display = "none";
     document.getElementById("page-footer").style.display = "none";
@@ -3434,6 +3507,7 @@ function updatePage() {
   document.getElementById("dokkaebi-detail").style.display = selectedPage === "dokkaebi-detail" ? "block" : "none";
   document.getElementById("gumiho-detail").style.display = selectedPage === "gumiho-detail" ? "block" : "none";
   document.getElementById("jiangshi-detail").style.display = selectedPage === "jiangshi-detail" ? "block" : "none";
+  document.getElementById("dracula-detail").style.display = selectedPage === "dracula-detail" ? "block" : "none";
   document.getElementById("page-footer").style.display = (isDetailPage || isIndexPage || isCardCollection) ? "none" : "block";
   document.getElementById("bottom-nav").style.display = (isDetailPage || isIndexPage || isCardCollection) ? "none" : "grid";
   if (isIndexPage) renderMonsterIndex(monsterIndexPage);
