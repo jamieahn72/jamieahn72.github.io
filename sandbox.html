@@ -1317,6 +1317,15 @@ if (/Android/i.test(navigator.userAgent) &&
         </div>
         <h3 class="episode-title" id="episode-title-5">EP.05 강시</h3>
       </article>
+      <article class="episode-item" id="episode-extra-6" data-episode-extra hidden>
+        <div class="episode-video" style="aspect-ratio: 20 / 11;">
+          <video controls playsinline preload="metadata" poster="sero_vod_1_poster.webp">
+            <source src="sero_vod_1.mp4" type="video/mp4">
+            브라우저에서 영상을 재생할 수 없습니다.
+          </video>
+        </div>
+        <h3 class="episode-title" id="episode-title-6">EP.06 세로</h3>
+      </article>
     </div>
     <div class="more-monsters-wrap" id="episode-more-wrap"><a class="more-monsters-button" id="episode-more" href="#episodes">영상 더보기</a></div>
     <div class="detail-bottom" id="episode-back-wrap" hidden><a class="detail-back" id="episode-back" href="#videos">← 메인으로 돌아가기</a></div>
@@ -2135,7 +2144,7 @@ function applyTranslations(language) {
     pt: ["Fantasma da água", "Fantasma do ovo", "Monstro guloso"],
   };
   const names = episodeNames[language] || episodeNames.ko;
-  [...names, ...(language === "ko" ? ["체리", "강시"] : ["Chery", "Jiangshi"])].forEach((name, index) => {
+  [...names, ...(language === "ko" ? ["체리", "강시", "세로"] : ["Chery", "Jiangshi", "Sero"])].forEach((name, index) => {
     document.getElementById("episode-title-" + (index + 1)).textContent = "EP.0" + (index + 1) + " " + name;
   });
   const episodeMoreLabels = {"ko":"영상 더보기","en":"More Videos","zh":"查看更多视频","ja":"動画をもっと見る","vi":"Xem thêm video","id":"Lihat Video Lainnya","es":"Ver más videos","fr":"Voir plus de vidéos","de":"Weitere Videos","pt":"Ver mais vídeos"};
