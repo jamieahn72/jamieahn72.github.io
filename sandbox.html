@@ -1559,6 +1559,17 @@ if (/Android/i.test(navigator.userAgent) &&
   <div class="detail-bottom"><a class="detail-back" href="#monster-index">← 도감으로 돌아가기</a></div>
 </main>
 
+<main id="frankenstein-detail" class="character-detail">
+  <a class="detail-back" href="#monster-index">← 도감으로 돌아가기</a>
+  <div class="detail-heading">
+    <div class="label">KMON CHARACTER</div>
+    <h1>프랑켄슈타인 (Frankenstein)</h1>
+    <p class="detail-intro">영국의 인조 괴물 : 프랑켄슈타인</p>
+  </div>
+  <div class="character-gallery" id="frankenstein-gallery"></div>
+  <div class="detail-bottom"><a class="detail-back" href="#monster-index">← 도감으로 돌아가기</a></div>
+</main>
+
 <footer id="page-footer"><div>© Kmon · Discover Korean Monsters</div></footer>
 
 <nav class="bottom-nav" id="bottom-nav" aria-label="주요 메뉴">
@@ -1604,7 +1615,7 @@ function renderCharacterDescription(element, description, characterName) {
   if (!element) return;
   element.textContent = description;
   const lines = description.split("\n");
-  const abilityIndex = lines.findIndex(line => /^(고유 능력|Special Ability|专属能力|固有能力|Năng lực đặc biệt)\s*\|/.test(line) || (["geuseundae", "dokkaebi", "gumiho", "jiangshi", "dracula"].includes(characterName) && /^(Kemampuan Khusus|Habilidad especial|Capacité spéciale|Besondere Fähigkeit|Habilidade especial)\s*\|/.test(line)));
+  const abilityIndex = lines.findIndex(line => /^(고유 능력|Special Ability|专属能力|固有能力|Năng lực đặc biệt)\s*\|/.test(line) || (["geuseundae", "dokkaebi", "gumiho", "jiangshi", "dracula", "frankenstein"].includes(characterName) && /^(Kemampuan Khusus|Habilidad especial|Capacité spéciale|Besondere Fähigkeit|Habilidade especial)\s*\|/.test(line)));
   if (abilityIndex < 0) return;
   element.textContent = lines.slice(0, abilityIndex).join("\n").trimEnd();
   const title = document.createElement("strong");
@@ -1709,7 +1720,8 @@ const monsters = [
   {name:"도깨비 (Dokkaebi)", description:"선귀 : 도깨비", thumbnail:"dokkaebi_thumbnail_1.png", hash:"#dokkaebi"},
   {name:"구미호 (Gumiho)", description:"요괴 : 구미호", thumbnail:"gumiho_thumbnail_1.png", hash:"#gumiho"},
   {"name":"강시 (Jiangshi)","description":"중국 요괴 : 강시","thumbnail":"Jiangshi_thumbnail_1.webp","hash":"#jiangshi"},
-  {"name":"드라큘라 (Dracula)","description":"루마니아 흡혈귀 : 드라큘라","thumbnail":"dracula_thumbnail_1.webp","hash":"#dracula"}
+  {"name":"드라큘라 (Dracula)","description":"루마니아 흡혈귀 : 드라큘라","thumbnail":"dracula_thumbnail_1.webp","hash":"#dracula"},
+  {"name":"프랑켄슈타인 (Frankenstein)","description":"영국의 인조 괴물 : 프랑켄슈타인","thumbnail":"frankenstein_thumbnail_1.webp","hash":"#frankenstein"}
 ];
 const MONSTERS_PER_PAGE = 12;
 let monsterIndexPage = 1;
@@ -3206,6 +3218,65 @@ for (const [language, translation] of Object.entries(pageTranslations)) {
 }
 createGallery("dracula-gallery", ["dracula_1.webp", "dracula_2.webp", "dracula_3.webp", "dracula_4.webp"], draculaTranslations.ko[2], false);
 
+const frankensteinTranslations = {
+  "ko": [
+    "프랑켄슈타인 (Frankenstein)",
+    "영국의 인조 괴물 : 프랑켄슈타인",
+    "커다란 발소리를 숨기며 밤마다 장작을 나르는 괴물, 프랑켄슈타인!\n\n빅터 프랑켄슈타인의 실험으로 태어난 그는 사람들이 자기 모습을 보고 놀라 달아나자, 숲가의 오두막 옆에 몸을 숨겼다. 벽 틈으로 들려오는 이야기를 귀 기울여 듣다가 ‘빵’, ‘우유’, ‘장작’ 같은 말을 하나씩 배웠다. 오두막 식구들이 서로를 부르는 소리를 들을 때면, 언젠가 자기도 그들과 이야기를 나누고 싶었다.\n\n어느 날, 식구들이 먹을 것을 아껴 서로에게 내주는 모습을 본 뒤로는 밤에 몰래 가져다 먹던 음식을 더는 건드리지 않았다. 대신 모두 잠든 사이 숲에서 장작을 모아 문 앞에 쌓아 두었다. 아침에 식구들이 문을 열고 놀라는 모습을 보면, 그는 해진 멜빵바지에 묻은 나무껍질을 털며 슬쩍 웃었다.\n\n눈이 온 아침, 문 앞에 장작이 한 아름 쌓여 있다면 숲 쪽을 한번 보자. 커다란 구두 자국이 나무 사이로 이어져 있을지도 모른다.\n\n고유 능력 | 말없이 내미는 손\n누군가 힘들어 보이는데 어떻게 다가갈지 망설여질 때, 그 사람에게 지금 무엇이 필요한지 살피게 해 준다. 무거운 짐을 잠깐 들어 주거나 밀린 일을 조금 나눠 맡는 것처럼, 내가 할 수 있는 작은 도움부터 건네도록 돕는다."
+  ],
+  "en": [
+    "Frankenstein",
+    "Man-made monster from Britain: Frankenstein",
+    "Frankenstein is the monster who brings firewood every night, doing his best to muffle his heavy footsteps!\n\nBrought to life by Victor Frankenstein's experiment, he hid beside a cottage at the edge of the forest after people fled at the sight of him. Listening to conversations through a crack in the wall, he learned words like “bread,” “milk,” and “firewood” one by one. Whenever he heard the family call to one another, he wished he could talk with them someday.\n\nOne day, he saw the family save what little food they had to share with one another. From then on, he stopped sneaking bites at night. Instead, while everyone slept, he gathered firewood in the forest and stacked it by the door. When the family opened the door in surprise the next morning, he brushed bits of bark from his worn overalls and smiled to himself.\n\nIf you find an armful of firewood at your door on a snowy morning, take a look toward the forest. You might see a trail of enormous boot prints leading between the trees.\n\nSpecial Ability | A Quiet Helping Hand\nWhen someone seems to be struggling and you're unsure how to approach them, Frankenstein helps you notice what they need right now. He helps you start with a small kindness you can offer, like carrying something heavy for a moment or taking on a little of their unfinished work."
+  ],
+  "zh": [
+    "弗兰肯斯坦（Frankenstein）",
+    "英国人造怪物：弗兰肯斯坦",
+    "每晚悄悄掩住沉重的脚步声，偷偷送来柴火的怪物，就是弗兰肯斯坦！\n\n他诞生于维克多·弗兰肯斯坦的实验。人们一见到他就吓得逃走，他便躲在林边的小屋旁。他留心听着从墙缝里传来的谈话，一个词一个词地学会了“面包”“牛奶”和“柴火”。每当听见屋里的人彼此呼唤，他总希望有一天也能和他们说说话。\n\n有一天，他看见一家人省下为数不多的食物分给彼此，从此再也不碰自己从前夜里偷拿来吃的东西。等大家睡熟后，他便到林子里捡柴，把柴火堆在门前。清晨瞧见一家人开门时惊讶的样子，他一边掸去旧背带裤上的树皮屑，一边偷偷笑了。\n\n雪后的早晨，要是门口堆着一大抱柴火，不妨朝树林望一眼。也许有一串大大的鞋印，一直延伸到树丛里。\n\n专属能力 | 默默伸出的援手\n如果有人看起来遇到了困难，而你又不知该怎么开口，他会帮你留意对方眼下真正需要什么，也会帮你从力所能及的小事做起，比如帮忙提一会儿重物，或分担一点积压的工作。"
+  ],
+  "ja": [
+    "フランケンシュタイン（Frankenstein）",
+    "イギリスの人造怪物：フランケンシュタイン",
+    "大きな足音を忍ばせ、毎晩こっそり薪を運ぶ怪物、フランケンシュタイン！\n\nヴィクター・フランケンシュタインの実験で生まれた彼は、姿を見た人々が驚いて逃げ出したため、森のはずれにある小屋のそばに身を隠した。壁の隙間から聞こえる話に耳を澄まし、「パン」「牛乳」「薪」といった言葉を一つずつ覚えた。小屋の家族が互いに呼びかける声を聞くたび、いつか自分も話に加わりたいと思った。\n\nある日、家族がわずかな食べ物を分け合う姿を見てから、夜中にこっそり口にしていた食べ物には手をつけなくなった。代わりに、みんなが眠ったあと森で薪を集め、戸口に積んでおいた。朝、戸を開けた家族が驚くのを見ると、彼はすり切れたオーバーオールについた木の皮を払い、そっと笑った。\n\n雪の朝、戸口に抱えきれないほどの薪が積んであったら、森のほうを見てみよう。大きな靴跡が木々の間へと続いているかもしれない。\n\n固有能力 | 黙って差し伸べる手\n困っていそうな人にどう声をかけるか迷ったとき、その人が今何を必要としているのかに気づかせてくれる。重い荷物を少しの間持ったり、たまった仕事を少し引き受けたりと、自分にできる小さな手助けから始められるよう支えてくれる。"
+  ],
+  "vi": [
+    "Frankenstein",
+    "Quái vật nhân tạo của Anh: Frankenstein",
+    "Frankenstein là quái vật đêm nào cũng mang củi đến, cố giấu tiếng bước chân nặng nề của mình!\n\nRa đời từ thí nghiệm của Victor Frankenstein, anh ẩn mình bên một căn nhà nhỏ ven rừng sau khi mọi người hoảng sợ bỏ chạy vì thấy anh. Lắng nghe những câu chuyện vọng qua khe tường, anh học từng từ như “bánh mì”, “sữa” và “củi”. Mỗi khi nghe những người trong nhà gọi nhau, anh lại mong một ngày mình cũng có thể trò chuyện với họ.\n\nMột hôm, thấy cả nhà chắt chiu chút thức ăn ít ỏi để chia cho nhau, anh không còn lén lấy đồ ăn vào ban đêm nữa. Thay vào đó, khi mọi người đã ngủ, anh gom củi trong rừng và xếp trước cửa. Sáng ra, thấy họ mở cửa và ngạc nhiên, anh phủi những mẩu vỏ cây bám trên chiếc quần yếm sờn cũ rồi mỉm cười.\n\nNếu một sáng tuyết rơi bạn thấy một ôm củi trước cửa, hãy nhìn về phía rừng. Có thể một hàng dấu giày to tướng đang dẫn vào giữa những hàng cây.\n\nNăng lực đặc biệt | Bàn tay lặng lẽ đưa ra\nKhi thấy ai đó đang gặp khó khăn mà bạn chưa biết nên đến gần thế nào, Frankenstein giúp bạn nhận ra họ cần gì ngay lúc ấy. Anh giúp bạn bắt đầu bằng một việc nhỏ trong khả năng của mình, như xách hộ đồ nặng một lát hoặc san sẻ một phần công việc còn dang dở."
+  ],
+  "id": [
+    "Frankenstein",
+    "Monster buatan dari Inggris: Frankenstein",
+    "Frankenstein adalah monster yang mengantar kayu bakar setiap malam sambil berusaha meredam langkahnya yang berat!\n\nIa tercipta dari eksperimen Victor Frankenstein. Setelah orang-orang lari ketakutan saat melihatnya, ia bersembunyi di sisi sebuah pondok di tepi hutan. Dari percakapan yang terdengar lewat celah dinding, ia belajar kata-kata seperti “roti”, “susu”, dan “kayu bakar” satu demi satu. Setiap kali mendengar keluarga itu saling memanggil, ia berharap suatu hari bisa ikut mengobrol dengan mereka.\n\nSuatu hari ia melihat keluarga itu menyisihkan makanan mereka yang sedikit untuk saling berbagi. Sejak itu ia berhenti diam-diam mengambil makanan pada malam hari. Sebagai gantinya, saat semua tertidur, ia mengumpulkan kayu bakar di hutan lalu menumpuknya di depan pintu. Ketika mereka membuka pintu dan terkejut di pagi hari, ia menyibakkan serpihan kulit kayu dari baju kodoknya yang sudah usang dan tersenyum kecil.\n\nJika suatu pagi bersalju kamu menemukan setumpuk kayu bakar di depan pintu, coba lihat ke arah hutan. Mungkin ada jejak sepatu besar yang mengarah ke sela-sela pepohonan.\n\nKemampuan Khusus | Uluran Tangan dalam Diam\nSaat seseorang tampak kesulitan dan kamu ragu bagaimana menghampirinya, Frankenstein membantumu memperhatikan apa yang sedang ia butuhkan. Ia membantumu mulai dari bantuan kecil yang sanggup kamu berikan, seperti membawakan barang berat sebentar atau mengambil alih sedikit pekerjaan yang tertunda."
+  ],
+  "es": [
+    "Frankenstein",
+    "Monstruo artificial del Reino Unido: Frankenstein",
+    "¡Frankenstein es el monstruo que lleva leña cada noche procurando que sus pesadas pisadas no se oigan!\n\nNació de un experimento de Víctor Frankenstein. Al ver que la gente huía asustada en cuanto lo veía, se escondió junto a una cabaña al borde del bosque. Escuchando las conversaciones que se colaban por una rendija de la pared, aprendió poco a poco palabras como «pan», «leche» y «leña». Siempre que oía a los miembros de la familia llamarse entre sí, deseaba poder conversar con ellos algún día.\n\nUn día vio cómo la familia reservaba la poca comida que tenía para compartirla. A partir de entonces, dejó de tomar comida a escondidas por las noches. En su lugar, mientras todos dormían, recogía leña en el bosque y la apilaba junto a la puerta. Cuando por la mañana la familia abría la puerta y se llevaba una sorpresa, él se sacudía los trocitos de corteza de su peto gastado y sonreía para sí.\n\nSi una mañana de nieve encuentras un buen montón de leña junto a la puerta, mira hacia el bosque. Quizá veas un rastro de enormes huellas de zapatos que se adentra entre los árboles.\n\nHabilidad especial | Una mano tendida en silencio\nCuando alguien parece estar pasando por un mal momento y no sabes cómo acercarte, Frankenstein te ayuda a darte cuenta de lo que necesita en ese instante. Te anima a empezar por un pequeño gesto a tu alcance, como cargar algo pesado un rato o encargarte de una parte del trabajo pendiente."
+  ],
+  "fr": [
+    "Frankenstein",
+    "Créature artificielle britannique : Frankenstein",
+    "Frankenstein, c’est le monstre qui apporte du bois chaque nuit en essayant d’étouffer le bruit de ses pas lourds !\n\nNé d’une expérience de Victor Frankenstein, il se cacha près d’une chaumière à l’orée de la forêt après avoir vu les gens s’enfuir, effrayés par son apparence. En écoutant les conversations qui filtraient par une fente du mur, il apprit peu à peu des mots comme « pain », « lait » et « bois de chauffage ». Chaque fois qu’il entendait les membres de la famille s’appeler, il rêvait de parler avec eux un jour.\n\nUn jour, il vit la famille économiser le peu de nourriture qu’elle avait pour la partager. Dès lors, il cessa de se servir en cachette la nuit. À la place, pendant que tout le monde dormait, il ramassait du bois dans la forêt et l’empilait devant la porte. Le matin, en voyant les visages étonnés à l’ouverture de la porte, il ôtait quelques morceaux d’écorce de sa salopette usée et souriait en coin.\n\nSi un matin de neige tu trouves une brassée de bois devant ta porte, regarde du côté de la forêt. De grandes traces de chaussures mènent peut-être entre les arbres.\n\nCapacité spéciale | Une main tendue en silence\nQuand quelqu’un semble en difficulté et que tu hésites à l’aborder, Frankenstein t’aide à comprendre ce dont cette personne a besoin sur le moment. Il t’aide à commencer par un petit geste à ta portée, comme porter un objet lourd un instant ou prendre en charge une partie du travail en retard."
+  ],
+  "de": [
+    "Frankenstein",
+    "Künstlich erschaffenes Monster aus Großbritannien: Frankenstein",
+    "Frankenstein ist das Monster, das jede Nacht Feuerholz bringt und seine schweren Schritte zu dämpfen versucht!\n\nEr entstand bei einem Experiment von Victor Frankenstein. Als die Menschen bei seinem Anblick erschrocken davonliefen, versteckte er sich neben einer Hütte am Waldrand. Er lauschte den Gesprächen, die durch einen Spalt in der Wand drangen, und lernte nach und nach Wörter wie „Brot“, „Milch“ und „Feuerholz“. Wenn er hörte, wie die Familienmitglieder einander riefen, wünschte er sich, eines Tages selbst mit ihnen reden zu können.\n\nEines Tages sah er, wie die Familie das wenige Essen aufteilte, das sie hatte. Von da an nahm er sich nachts nichts mehr heimlich davon. Stattdessen sammelte er, während alle schliefen, Feuerholz im Wald und stapelte es vor der Tür. Wenn die Familie morgens die Tür öffnete und staunte, klopfte er sich die Rindenstücke von seiner abgetragenen Latzhose und lächelte leise vor sich hin.\n\nWenn an einem verschneiten Morgen ein Armvoll Feuerholz vor deiner Tür liegt, schau einmal zum Wald hinüber. Vielleicht führt eine Spur riesiger Schuhabdrücke zwischen die Bäume.\n\nBesondere Fähigkeit | Eine stille helfende Hand\nWenn jemand offenbar Hilfe braucht und du nicht weißt, wie du auf die Person zugehen sollst, hilft Frankenstein dir zu erkennen, was sie gerade braucht. Er hilft dir, mit einer kleinen Geste anzufangen, etwa kurz etwas Schweres zu tragen oder einen Teil der liegen gebliebenen Arbeit zu übernehmen."
+  ],
+  "pt": [
+    "Frankenstein",
+    "Monstro artificial britânico: Frankenstein",
+    "Frankenstein é o monstro que leva lenha todas as noites, tentando abafar o som dos próprios passos pesados!\n\nNascido de um experimento de Victor Frankenstein, ele se escondeu ao lado de uma cabana na beira da floresta depois que as pessoas fugiram assustadas ao vê-lo. Ouvindo as conversas por uma fresta na parede, aprendeu aos poucos palavras como “pão”, “leite” e “lenha”. Toda vez que ouvia as pessoas da casa chamarem umas às outras, desejava poder conversar com elas algum dia.\n\nUm dia, ele viu a família repartir a pouca comida que tinha. A partir daí, parou de pegar comida escondido à noite. Em vez disso, enquanto todos dormiam, juntava lenha na floresta e a empilhava diante da porta. De manhã, quando a família abria a porta e se surpreendia, ele tirava as lascas de casca de árvore do macacão surrado e sorria discretamente.\n\nSe numa manhã de neve você encontrar uma braçada de lenha diante da porta, olhe na direção da floresta. Talvez haja um rastro de pegadas enormes seguindo por entre as árvores.\n\nHabilidade especial | Uma mão estendida em silêncio\nQuando alguém parece estar passando por dificuldades e você não sabe bem como se aproximar, Frankenstein ajuda você a perceber do que a pessoa precisa naquele momento. Ele ajuda você a começar com um pequeno gesto ao seu alcance, como carregar algo pesado por um instante ou assumir uma parte do trabalho acumulado."
+  ]
+};
+for (const [language, translation] of Object.entries(pageTranslations)) {
+  const detail = frankensteinTranslations[language];
+  translation.monsters.push(detail.slice(0, 2));
+  translation.details.frankenstein = detail;
+}
+createGallery("frankenstein-gallery", ["frankenstein_1.webp", "frankenstein_2.webp", "frankenstein_3.webp", "frankenstein_4.webp"], frankensteinTranslations.ko[2], false);
+
 let activeLanguage = "ko";
 function applyPageTranslations(language) {
   const t = pageTranslations[language] || pageTranslations.ko;
@@ -3457,7 +3528,8 @@ function updatePage() {
     "#dokkaebi":"dokkaebi-detail",
     "#gumiho":"gumiho-detail",
     "#jiangshi":"jiangshi-detail",
-    "#dracula":"dracula-detail"
+    "#dracula":"dracula-detail",
+    "#frankenstein":"frankenstein-detail"
   };
   const selectedPage = pages[hash] || null;
   const isDetailPage = selectedPage !== null;
@@ -3481,6 +3553,7 @@ function updatePage() {
     document.getElementById("gumiho-detail").style.display = "none";
     document.getElementById("jiangshi-detail").style.display = "none";
     document.getElementById("dracula-detail").style.display = "none";
+    document.getElementById("frankenstein-detail").style.display = "none";
     document.getElementById("monster-index-page").style.display = "none";
     document.getElementById("card-collection-page").style.display = "none";
     document.getElementById("page-footer").style.display = "none";
@@ -3523,6 +3596,7 @@ function updatePage() {
   document.getElementById("gumiho-detail").style.display = selectedPage === "gumiho-detail" ? "block" : "none";
   document.getElementById("jiangshi-detail").style.display = selectedPage === "jiangshi-detail" ? "block" : "none";
   document.getElementById("dracula-detail").style.display = selectedPage === "dracula-detail" ? "block" : "none";
+  document.getElementById("frankenstein-detail").style.display = selectedPage === "frankenstein-detail" ? "block" : "none";
   document.getElementById("page-footer").style.display = (isDetailPage || isIndexPage || isCardCollection) ? "none" : "block";
   document.getElementById("bottom-nav").style.display = (isDetailPage || isIndexPage || isCardCollection) ? "none" : "grid";
   if (isIndexPage) renderMonsterIndex(monsterIndexPage);
