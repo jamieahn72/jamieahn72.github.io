@@ -155,7 +155,8 @@
 .kmon-purchase-info dl{margin:0;font-size:13px;line-height:1.5}
 .kmon-purchase-info dt{margin-top:8px;font-weight:700;color:var(--navy)}
 .kmon-purchase-info dd{margin:2px 0 0}
-.kmon-purchase-info a{display:inline-block;margin-top:4px;color:var(--navy);font-weight:700;text-underline-offset:3px}
+.kmon-purchase-info .kmon-purchase-signal-action{grid-template-columns:1fr;margin-top:7px}
+#kmon-purchase-signal-link{--sero-link-icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 12h5l3-6 4 12 3-6h5'/%3E%3C/svg%3E")}
 .sero-modal-notice {
   margin-top: 18px !important;
   color: #9299a8 !important;
@@ -1450,7 +1451,7 @@ if (/Android/i.test(navigator.userAgent) &&
           <dt data-purchase-info="ownership"></dt><dd data-purchase-info="ownership-description"></dd>
           <dt>KMON SIGNAL</dt>
           <dd data-purchase-info="signal"></dd>
-          <dd><a id="kmon-purchase-signal-link" href="#signal">KMON SIGNAL 바로가기</a></dd>
+          <dd class="sero-episode-links kmon-purchase-signal-action"><a id="kmon-purchase-signal-link" href="#signal">KMON SIGNAL 바로가기</a></dd>
         </dl>
       </section>
       <button type="button" class="sero-buy-button" disabled>Pi로 구매하기 · 준비 중</button>
