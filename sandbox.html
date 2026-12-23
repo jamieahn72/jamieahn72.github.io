@@ -3519,7 +3519,7 @@ function applyPageTranslations(language) {
   }
   const modal = document.getElementById("sero-card-modal");
   if (modal) {
-    if (window.kmonCardsReady && kmonSelectedCard) {
+    if (window.kmonCardsReady && kmonSelectedCard && modal.classList.contains("active")) {
       openKmonCard(kmonSelectedCard);
     }
     modal.querySelectorAll(".sero-modal-guide p").forEach((p, i) => {
