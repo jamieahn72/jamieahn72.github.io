@@ -824,6 +824,9 @@ section { padding:30px 20px; }
 .episode-grid .episode-video { width:100%; margin:0; }
 .episode-item { min-width:0; }
 
+.sero-episode-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.sero-episode-links-detail{width:min(100%,640px);margin-inline:auto}
+.sero-episode-links .detail-back{margin:0}
 .sero-related{width:min(100%,640px);margin:22px auto;display:grid;gap:18px}
 .sero-episode-link,.sero-related-card{border:1px solid #d5dce6;border-radius:12px;background:#fff;color:var(--navy);text-decoration:none}
 .sero-episode-link{display:grid;overflow:hidden}
@@ -1344,6 +1347,10 @@ if (/Android/i.test(navigator.userAgent) &&
           </video>
         </div>
         <h3 class="episode-title" id="episode-title-6">EP.06 세로</h3>
+        <div class="sero-episode-links">
+      <a class="detail-back" href="#sero" data-sero-bestiary>세로 도감 보기</a>
+      <a class="detail-back" href="#card-collection-sero" data-sero-card-link>세로 카드 보기</a>
+    </div>
       </article>
     </div>
     <div class="more-monsters-wrap" id="episode-more-wrap"><a class="more-monsters-button" id="episode-more" href="#episodes">영상 더보기</a></div>
@@ -1439,6 +1446,10 @@ if (/Android/i.test(navigator.userAgent) &&
       <source src="sero_vod_1.mp4" type="video/mp4">
     </video>
   </div>
+  <div class="sero-episode-links sero-episode-links-detail">
+      <a class="detail-back" href="#sero" data-sero-bestiary>세로 도감 보기</a>
+      <a class="detail-back" href="#card-collection-sero" data-sero-card-link>세로 카드 보기</a>
+    </div>
   <div class="sero-related"><div data-sero-related-card></div></div>
 </main>
 
@@ -3606,7 +3617,8 @@ function updatePage() {
   }
 
   const isIndexPage = hash === "#monster-index";
-  const isCardCollection = hash === "#card-collection";
+  const isSeroCollection = hash === "#card-collection-sero";
+  const isCardCollection = hash === "#card-collection" || isSeroCollection;
   const isEpisodeList = hash === "#episodes";
   const episodes = document.getElementById("videos");
   const episodeList = document.getElementById("episode-list-page");
@@ -3645,9 +3657,9 @@ function updatePage() {
   document.getElementById("page-footer").style.display = (isDetailPage || isIndexPage || isCardCollection) ? "none" : "block";
   document.getElementById("bottom-nav").style.display = (isDetailPage || isIndexPage || isCardCollection) ? "none" : "grid";
   if (isIndexPage) renderMonsterIndex(monsterIndexPage);
-  if (hash === "#bestiary" || hash === "#cards" || hash === "#videos") {
+  if (isSeroCollection || hash === "#bestiary" || hash === "#cards" || hash === "#videos") {
     requestAnimationFrame(() => {
-      const section = document.querySelector(hash);
+      const section = document.querySelector(isSeroCollection ? "#sero-card-group" : hash);
       if (section) section.scrollIntoView({block:"start",behavior:"instant"});
     });
   } else {
@@ -4579,7 +4591,7 @@ function renderKmonCards(){
  if(home){const byCharacter=new Map();kmonCards.filter(card=>!card.collectionOnly).forEach(card=>{if(!byCharacter.has(card.character))byCharacter.set(card.character,[]);byCharacter.get(card.character).push(card);});const characters=[...byCharacter.keys()];for(let i=characters.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[characters[i],characters[j]]=[characters[j],characters[i]];}const chosen=characters.slice(0,4).map(character=>{const cards=byCharacter.get(character);return cards[Math.floor(Math.random()*cards.length)];});home.replaceChildren(...chosen.map(kmonCardNode));}
  if(collection){const groups=new Map();const sorted=[...kmonCards].sort((a,b)=>(kmonCharacterOrder.indexOf(a.character)-kmonCharacterOrder.indexOf(b.character))||(kmonRarityOrder[a.rarity]-kmonRarityOrder[b.rarity]));
  sorted.forEach(card=>{if(!groups.has(card.character))groups.set(card.character,[]);groups.get(card.character).push(card);});
- collection.replaceChildren();groups.forEach((cards,name)=>{const section=document.createElement("section");section.className="kmon-collection-group";const h=document.createElement("h2");h.textContent=kmonTranslated(cards[0]).character;section.appendChild(h);const summary=document.createElement("p");summary.className="kmon-character-summary";summary.textContent=(kmonCharacterSummaries[activeLanguage]||kmonCharacterSummaries.ko)[cards[0].id.split("-")[0]]||"";if(summary.textContent)section.appendChild(summary);const rule=document.createElement("div");rule.className="kmon-character-divider";section.appendChild(rule);const grid=document.createElement("div");grid.className="kmon-card-grid";cards.forEach(card=>grid.appendChild(kmonCardNode(card)));section.appendChild(grid);collection.appendChild(section);});}
+ collection.replaceChildren();groups.forEach((cards,name)=>{const section=document.createElement("section");section.className="kmon-collection-group";if(cards.some(card=>card.id==="sero-normal"))section.id="sero-card-group";const h=document.createElement("h2");h.textContent=kmonTranslated(cards[0]).character;section.appendChild(h);const summary=document.createElement("p");summary.className="kmon-character-summary";summary.textContent=(kmonCharacterSummaries[activeLanguage]||kmonCharacterSummaries.ko)[cards[0].id.split("-")[0]]||"";if(summary.textContent)section.appendChild(summary);const rule=document.createElement("div");rule.className="kmon-character-divider";section.appendChild(rule);const grid=document.createElement("div");grid.className="kmon-card-grid";cards.forEach(card=>grid.appendChild(kmonCardNode(card)));section.appendChild(grid);collection.appendChild(section);});}
 }
 function renderSeroRelated() {
   const cards = kmonCards.filter(({id}) => id.startsWith("sero-"));
@@ -4587,7 +4599,12 @@ function renderSeroRelated() {
     ko:"세로 도감 보기", en:"View Sero’s bestiary entry", zh:"查看塞罗图鉴", ja:"セロの図鑑を見る", vi:"Xem mục về Sero trong bách khoa",
     id:"Lihat entri Sero", es:"Ver a Sero en el bestiario", fr:"Voir la fiche de Sero", de:"Seros Bestiarium-Eintrag ansehen", pt:"Ver Sero no bestiário"
   };
-  document.querySelector("[data-sero-bestiary]").textContent = labels[activeLanguage] || labels.ko;
+  const cardLabels = {
+    ko:"세로 카드 보기", en:"View Sero cards", zh:"查看塞罗卡牌", ja:"セロのカードを見る", vi:"Xem thẻ Sero",
+    id:"Lihat kartu Sero", es:"Ver cartas de Sero", fr:"Voir les cartes de Sero", de:"Seros Karten ansehen", pt:"Ver cartas de Sero"
+  };
+  document.querySelectorAll("[data-sero-bestiary]").forEach(link => { link.textContent = labels[activeLanguage] || labels.ko; });
+  document.querySelectorAll("[data-sero-card-link]").forEach(link => { link.textContent = cardLabels[activeLanguage] || cardLabels.ko; });
   const title = document.getElementById("episode-title-6").textContent;
   document.querySelectorAll("[data-sero-episode-title]").forEach(node => { node.textContent = title; });
   document.querySelectorAll("[data-sero-related-card]").forEach(slot => {
