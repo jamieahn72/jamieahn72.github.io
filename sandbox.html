@@ -834,6 +834,7 @@ section { padding:30px 20px; }
 .kmon-follow-tabs button,.kmon-follow-toggle{border:1px solid #cbd7e6;border-radius:8px;background:#fff;color:var(--navy);padding:8px 12px;font:inherit;font-size:13px;font-weight:700;cursor:pointer}
 .kmon-follow-tabs button[aria-pressed="true"],.kmon-follow-toggle[aria-pressed="true"]{background:var(--navy);color:#fff}
 .kmon-follow-toggle{margin-top:10px}
+.kmon-follow-toggle[aria-pressed="false"] .kmon-follow-heart{color:var(--orange)}
 #monster-index-grid[hidden],#monster-pagination[hidden],#kmon-followed-panel[hidden]{display:none}
 .kmon-followed-card{display:flex;align-items:center;gap:10px;padding:10px;background:#fff;border:1px solid #d5dce6;border-radius:10px;margin:8px 0;color:var(--navy);text-decoration:none}
 .kmon-followed-card img{flex:none;width:52px;height:52px;object-fit:cover;border-radius:6px}
@@ -5094,7 +5095,11 @@ function renderKmonFollows() {
   for (const {monster, index, key} of kmonFollowTargets) {
     const saved = kmonFollowed.has(key);
     const toggle = document.querySelector('[data-follow-character="' + key + '"]');
-    toggle.textContent = (saved ? "♥ " + unfollow : "♡ " + follow);
+    const heart = document.createElement("span");
+    heart.className = "kmon-follow-heart";
+    heart.setAttribute("aria-hidden", "true");
+    heart.textContent = saved ? "♥" : "♡";
+    toggle.replaceChildren(heart, " " + (saved ? unfollow : follow));
     toggle.setAttribute("aria-pressed", String(saved));
     if (!saved || !kmonShowingFollowed) continue;
     const row = document.createElement("a");
