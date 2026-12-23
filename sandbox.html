@@ -870,6 +870,9 @@ section { padding:30px 20px; }
 .kmon-collect-intro{text-align:center;grid-column:1/-1;margin:0 0 6px;padding:8px 4px}
 .kmon-collect-intro h3{margin:0 0 7px;color:var(--navy);font-size:18px;line-height:1.4;font-weight:800;word-break:keep-all}
 .kmon-collect-intro p{margin:0;color:#333333;font-size:13px;line-height:1.6;word-break:keep-all}
+.sero-related-card.kmon-collect-card{grid-template-rows:auto 1fr;align-content:stretch;align-items:start}
+.sero-related-card.kmon-collect-card .kmon-collect-cta{grid-column:1/-1;align-self:end;width:100%;box-sizing:border-box}
+@media(max-width:767px){.sero-related-card.kmon-collect-card{grid-template-rows:auto 1fr auto}}
 .sero-related-card .kmon-collect-cta{display:block;color:var(--orange);font-size:13px;font-weight:800;margin-top:5px;padding-top:7px;border-top:1px solid #e8e8e8;text-align:center}
 .sero-episode-poster{position:relative;display:block}
 .sero-episode-play{position:absolute;inset:50% auto auto 50%;transform:translate(-50%,-50%);display:grid;place-items:center;width:56px;height:56px;border-radius:50%;background:rgba(0,0,0,.72);color:#fff;border:2px solid #fff;font-size:24px;padding-inline-start:3px}
@@ -4991,9 +4994,10 @@ function renderRelatedPreviews(slot, cards) {
         const cta = document.createElement("span");
         cta.className = "kmon-collect-cta";
         cta.textContent = labels[2] + " ›";
-        copy.append(cta);
+        button.classList.add("kmon-collect-card");
+        button.append(cta);
       }
-      button.append(thumbnail, copy);
+      button.prepend(thumbnail, copy);
       return button;
     });
   if (isBestiary && previews.length) {
