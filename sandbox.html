@@ -4630,6 +4630,14 @@ function renderSeroRelated() {
   };
   seroCardNavigation.querySelector("[data-sero-card-bestiary]").textContent = bestiaryLabel;
   seroCardNavigation.querySelector("[data-sero-card-episode]").textContent = episodeLabels[activeLanguage] || episodeLabels.ko;
+  const cardGroup = document.getElementById("sero-card-group");
+  if (cardGroup) {
+    const navigation = seroCardNavigation.cloneNode(true);
+    navigation.id = "sero-collection-navigation";
+    navigation.hidden = false;
+    cardGroup.querySelector("#sero-collection-navigation")?.remove();
+    cardGroup.appendChild(navigation);
+  }
   document.querySelectorAll("[data-sero-bestiary]").forEach(link => {
     link.textContent = link.closest(".sero-episode-links") ? bestiaryLabel : labels[activeLanguage] || labels.ko;
   });
