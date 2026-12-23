@@ -150,6 +150,11 @@
   margin-bottom: 0;
 }
 
+.kmon-purchase-info{margin:16px 0 0;padding:14px;text-align:start;border:1px solid #d5dce6;border-radius:10px;background:#f5f7fa;color:#34405a}
+.kmon-purchase-info h4{margin:0 0 9px;color:var(--navy);font-size:15px}
+.kmon-purchase-info dl{margin:0;font-size:13px;line-height:1.5}
+.kmon-purchase-info dt{margin-top:8px;font-weight:700;color:var(--navy)}
+.kmon-purchase-info dd{margin:2px 0 0}
 .sero-modal-notice {
   margin-top: 18px !important;
   color: #9299a8 !important;
@@ -1437,6 +1442,14 @@ if (/Android/i.test(navigator.userAgent) &&
       </div>
 
       <p class="sero-modal-notice">카드 구매 및 정식 원본 다운로드 기능은 준비 중입니다.</p>
+      <section class="kmon-purchase-info" aria-labelledby="kmon-purchase-heading">
+        <h4 id="kmon-purchase-heading"></h4>
+        <dl>
+          <dt data-purchase-info="rarity"></dt><dd data-purchase-info="rarity-description"></dd>
+          <dt data-purchase-info="ownership"></dt><dd data-purchase-info="ownership-description"></dd>
+          <dt>KMON SIGNAL</dt><dd data-purchase-info="signal"></dd>
+        </dl>
+      </section>
       <button type="button" class="sero-buy-button" disabled>Pi로 구매하기 · 준비 중</button>
     </div>
   </div>
@@ -4459,6 +4472,88 @@ function kmonCardNode(card){
  const name=document.createElement("h3");name.textContent=card.character;article.appendChild(name);
  const info=document.createElement("p");const rarity=document.createElement("strong");rarity.className="kmon-rarity-"+card.rarity.toLowerCase();rarity.textContent=card.rarity;info.appendChild(rarity);info.appendChild(document.createTextNode(" · "+card.power));article.appendChild(info);return article;
 }
+const kmonPurchaseInfo = {
+  "ko": [
+    "구매 전 안내",
+    "카드 등급",
+    "등급은 디자인과 능력 설정을 구분해요. 한정 발행 수량을 뜻하지 않아요.",
+    "카드 소장",
+    "메인넷 구매 기록은 Pi 계정에 연결돼요. 다른 기기에서도 같은 계정으로 로그인해 원본 PNG를 다시 받을 수 있어요.",
+    "생년월일을 바탕으로 오늘·이번 주·이번 달의 시그널과 어울리는 카드를 추천해요. 구매 없이 이용할 수 있어요."
+  ],
+  "en": [
+    "Before you buy",
+    "Card rarity",
+    "Tiers distinguish artwork and themed abilities. They do not indicate a limited print run.",
+    "Card ownership",
+    "Mainnet purchases are linked to your Pi account. Sign in with the same account on another device to download the original PNG again.",
+    "Your date of birth is used to suggest a signal and matching card for today, this week, or this month. No purchase is required."
+  ],
+  "zh": [
+    "购买前须知",
+    "卡牌稀有度",
+    "等级用于区分卡牌图案和能力设定，不代表限量发行。",
+    "卡牌收藏",
+    "主网购买记录与 Pi 账户关联。在其他设备登录同一账户即可重新下载原始 PNG。",
+    "根据出生日期推荐今日、本周或本月的信号与相应卡牌，无需购买。"
+  ],
+  "ja": [
+    "購入前のご案内",
+    "カードのレアリティ",
+    "ランクは絵柄や能力設定の違いを表します。発行数の上限を示すものではありません。",
+    "カードの所持",
+    "メインネットでの購入は Pi アカウントに紐づきます。別の端末でも同じアカウントでオリジナルの PNG を再ダウンロードできます。",
+    "生年月日をもとに、今日・今週・今月のシグナルと相性のよいカードを提案します。購入せずに利用できます。"
+  ],
+  "vi": [
+    "Trước khi mua",
+    "Độ hiếm của thẻ",
+    "Cấp độ phân biệt hình minh họa và năng lực, không biểu thị số lượng phát hành giới hạn.",
+    "Sở hữu thẻ",
+    "Thẻ mua trên Mainnet gắn với tài khoản Pi của bạn. Đăng nhập bằng cùng tài khoản trên thiết bị khác để tải lại PNG gốc.",
+    "Dựa vào ngày sinh, tính năng này gợi ý tín hiệu và thẻ phù hợp cho hôm nay, tuần này hoặc tháng này. Không cần mua thẻ."
+  ],
+  "id": [
+    "Sebelum membeli",
+    "Kelangkaan kartu",
+    "Tingkat kelangkaan membedakan ilustrasi dan kemampuan, bukan menandakan edisi terbatas.",
+    "Kepemilikan kartu",
+    "Pembelian di Mainnet terhubung ke akun Pi Anda. Masuk dengan akun yang sama di perangkat lain untuk mengunduh ulang PNG asli.",
+    "Tanggal lahir digunakan untuk menyarankan sinyal dan kartu yang cocok untuk hari ini, minggu ini, atau bulan ini. Tidak perlu membeli."
+  ],
+  "es": [
+    "Antes de comprar",
+    "Rareza de la carta",
+    "Los niveles distinguen las ilustraciones y habilidades. No indican una tirada limitada.",
+    "Propiedad de la carta",
+    "Las compras en Mainnet se vinculan a tu cuenta de Pi. Inicia sesión con la misma cuenta en otro dispositivo para volver a descargar el PNG original.",
+    "Tu fecha de nacimiento sirve para sugerir una señal y una carta para hoy, esta semana o este mes. No hace falta comprar."
+  ],
+  "fr": [
+    "Avant l’achat",
+    "Rareté de la carte",
+    "Les niveaux distinguent les illustrations et les pouvoirs. Ils n’indiquent pas un tirage limité.",
+    "Possession de la carte",
+    "Les achats sur le Mainnet sont liés à ton compte Pi. Connecte-toi au même compte sur un autre appareil pour télécharger à nouveau le PNG original.",
+    "Ta date de naissance sert à suggérer un signal et une carte pour aujourd’hui, cette semaine ou ce mois-ci. Aucun achat n’est nécessaire."
+  ],
+  "de": [
+    "Vor dem Kauf",
+    "Seltenheit der Karte",
+    "Die Stufen unterscheiden Motive und Fähigkeiten. Sie geben keine begrenzte Auflage an.",
+    "Kartenbesitz",
+    "Mainnet-Käufe sind mit deinem Pi-Konto verknüpft. Melde dich auf einem anderen Gerät mit demselben Konto an, um die Original-PNG erneut herunterzuladen.",
+    "Anhand deines Geburtsdatums werden für heute, diese Woche oder diesen Monat ein Signal und eine passende Karte vorgeschlagen. Kein Kauf nötig."
+  ],
+  "pt": [
+    "Antes de comprar",
+    "Raridade da carta",
+    "Os níveis distinguem a arte e as habilidades. Eles não indicam uma edição limitada.",
+    "Posse da carta",
+    "As compras na Mainnet ficam vinculadas à sua conta Pi. Entre com a mesma conta em outro dispositivo para baixar novamente o PNG original.",
+    "Sua data de nascimento é usada para sugerir um sinal e uma carta para hoje, esta semana ou este mês. Não é preciso comprar."
+  ]
+};
 function openKmonCard(card){
  if(!kmonModal)return;
  kmonSelectedCard=kmonCards.find(c=>c.id===card.id)||card;
@@ -4472,6 +4567,14 @@ function openKmonCard(card){
  content.querySelector(".sero-modal-rarity").textContent=card.rarity;
  content.querySelector(".sero-modal-rarity").className="sero-modal-rarity kmon-rarity-"+card.rarity.toLowerCase();
  content.querySelector("h3").textContent=card.power;
+ const [heading, rarity, rarityDescription, ownership, ownershipDescription, signal] =
+   kmonPurchaseInfo[activeLanguage] || kmonPurchaseInfo.ko;
+ content.querySelector("#kmon-purchase-heading").textContent = heading;
+ content.querySelector('[data-purchase-info="rarity"]').textContent = rarity + " · " + card.rarity;
+ content.querySelector('[data-purchase-info="rarity-description"]').textContent = rarityDescription;
+ content.querySelector('[data-purchase-info="ownership"]').textContent = ownership;
+ content.querySelector('[data-purchase-info="ownership-description"]').textContent = ownershipDescription;
+ content.querySelector('[data-purchase-info="signal"]').textContent = signal;
  renderRelatedNavigation(content.querySelector("#sero-card-navigation"), card.id.split("-")[0]);
  const promise=content.querySelector(":scope > p:not(.sero-modal-rarity):not(.sero-modal-notice)");if(promise)promise.textContent=card.description;
  const guide=content.querySelector(".sero-modal-guide p");if(guide)guide.textContent=card.id==="sero-legend"?(pageTranslations[activeLanguage]||pageTranslations.ko).guide[0]:kmonCardUi[activeLanguage].guide;
