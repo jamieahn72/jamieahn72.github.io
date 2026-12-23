@@ -830,6 +830,18 @@ section { padding:30px 20px; }
 #episode-back-top-wrap { text-align:left; }
 .episode-grid .episode-video { width:100%; margin:0; }
 .episode-item { min-width:0; }
+.kmon-follow-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.kmon-follow-tabs button,.kmon-follow-toggle{border:1px solid #cbd7e6;border-radius:8px;background:#fff;color:var(--navy);padding:8px 12px;font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+.kmon-follow-tabs button[aria-pressed="true"],.kmon-follow-toggle[aria-pressed="true"]{background:var(--navy);color:#fff}
+.kmon-follow-toggle{margin-top:10px}
+#monster-index-grid[hidden],#monster-pagination[hidden],#kmon-followed-panel[hidden]{display:none}
+.kmon-followed-card{display:flex;align-items:center;gap:10px;padding:10px;background:#fff;border:1px solid #d5dce6;border-radius:10px;margin:8px 0}
+.kmon-followed-card img{width:52px;height:52px;object-fit:cover;border-radius:6px}
+.kmon-followed-card>div{min-width:0}
+.kmon-followed-card a{color:var(--navy);overflow-wrap:anywhere}
+.kmon-followed-card .kmon-followed-episode{display:block;margin-top:4px;font-size:13px}
+.kmon-new-story{display:inline-block;margin-inline-start:6px;color:#84450d;background:#fff0d9;border-radius:5px;padding:2px 5px;font-size:11px}
+
 
 .sero-video-panel-detail{width:min(100%,640px);margin:12px auto 0}
 .sero-video-panel .episode-title,.sero-video-panel .detail-heading{margin:0 0 7px}
@@ -1592,6 +1604,11 @@ if (/Android/i.test(navigator.userAgent) &&
     <h1>몬스터 도감</h1>
     <p class="detail-intro">Kmon의 존재들을 하나씩 만나 보세요.</p>
   </div>
+  <div class="kmon-follow-tabs">
+    <button type="button" id="kmon-bestiary-all" aria-pressed="true">전체</button>
+    <button type="button" id="kmon-bestiary-following" aria-pressed="false">찜한 캐릭터</button>
+  </div>
+  <div id="kmon-followed-panel" hidden></div>
   <div class="index-grid" id="monster-index-grid"></div>
   <div class="pagination" id="monster-pagination" aria-label="도감 페이지"></div>
 </main>
@@ -3550,6 +3567,7 @@ function applyPageTranslations(language) {
   if (window.kmonCardsReady) {
     renderKmonCards();
     renderSeroRelated();
+    renderKmonFollows();
   }
   if (typeof renderMonsterIndex === "function" && location.hash === "#monster-index") {
     renderMonsterIndex(monsterIndexPage);
@@ -4956,9 +4974,197 @@ function renderSeroRelated() {
     group.appendChild(navigation);
   }
 }
+const kmonFollowLabels = {
+  "ko": [
+    "전체",
+    "찜한 캐릭터",
+    "찜하기",
+    "찜 해제",
+    "새 이야기",
+    "찜한 캐릭터가 없습니다."
+  ],
+  "en": [
+    "All",
+    "Followed characters",
+    "Follow",
+    "Unfollow",
+    "New story",
+    "You haven’t followed any characters yet."
+  ],
+  "zh": [
+    "全部",
+    "已关注角色",
+    "关注",
+    "取消关注",
+    "新故事",
+    "还没有关注任何角色。"
+  ],
+  "ja": [
+    "すべて",
+    "フォロー中のキャラクター",
+    "フォロー",
+    "フォロー解除",
+    "新しい物語",
+    "フォロー中のキャラクターはいません。"
+  ],
+  "vi": [
+    "Tất cả",
+    "Nhân vật đang theo dõi",
+    "Theo dõi",
+    "Bỏ theo dõi",
+    "Chuyện mới",
+    "Bạn chưa theo dõi nhân vật nào."
+  ],
+  "id": [
+    "Semua",
+    "Karakter yang diikuti",
+    "Ikuti",
+    "Berhenti mengikuti",
+    "Cerita baru",
+    "Belum ada karakter yang diikuti."
+  ],
+  "es": [
+    "Todos",
+    "Personajes que sigues",
+    "Seguir",
+    "Dejar de seguir",
+    "Historia nueva",
+    "Todavía no sigues a ningún personaje."
+  ],
+  "fr": [
+    "Tous",
+    "Personnages suivis",
+    "Suivre",
+    "Ne plus suivre",
+    "Nouvelle histoire",
+    "Tu ne suis encore aucun personnage."
+  ],
+  "de": [
+    "Alle",
+    "Gefolgte Charaktere",
+    "Folgen",
+    "Entfolgen",
+    "Neue Geschichte",
+    "Du folgst noch keinem Charakter."
+  ],
+  "pt": [
+    "Todos",
+    "Personagens seguidos",
+    "Seguir",
+    "Deixar de seguir",
+    "Nova história",
+    "Você ainda não segue nenhum personagem."
+  ]
+};
+const kmonFollowStorageKey = "kmon-followed-characters";
+const kmonFollowed = new Map();
+try {
+  const savedFollows = JSON.parse(localStorage.getItem(kmonFollowStorageKey) || "[]");
+  if (Array.isArray(savedFollows)) {
+    for (const entry of savedFollows) {
+      if (Array.isArray(entry) && typeof entry[0] === "string" && typeof entry[1] === "number") {
+        kmonFollowed.set(entry[0], entry[1]);
+      }
+    }
+  }
+} catch {}
+const kmonFollowTargets = monsters.map((monster, index) => ({
+  monster, index, key: monster.hash?.slice(1)
+})).filter(({key, monster}) => key && !monster.placeholder && document.getElementById(key + "-gallery"));
+const kmonFollowPanel = document.getElementById("kmon-followed-panel");
+const kmonFollowAll = document.getElementById("kmon-bestiary-all");
+const kmonFollowTab = document.getElementById("kmon-bestiary-following");
+let kmonShowingFollowed = false;
+
+function saveKmonFollows() {
+  try { localStorage.setItem(kmonFollowStorageKey, JSON.stringify([...kmonFollowed])); } catch {}
+}
+
+function renderKmonFollows() {
+  const [all, following, follow, unfollow, newStory, empty] =
+    kmonFollowLabels[activeLanguage] || kmonFollowLabels.ko;
+  kmonFollowAll.textContent = all;
+  kmonFollowTab.textContent = following;
+  kmonFollowAll.setAttribute("aria-pressed", String(!kmonShowingFollowed));
+  kmonFollowTab.setAttribute("aria-pressed", String(kmonShowingFollowed));
+  document.getElementById("monster-index-grid").hidden = kmonShowingFollowed;
+  document.getElementById("monster-pagination").hidden = kmonShowingFollowed;
+  kmonFollowPanel.hidden = !kmonShowingFollowed;
+  const entries = [];
+  const localized = (pageTranslations[activeLanguage] || pageTranslations.ko).monsters;
+  for (const {monster, index, key} of kmonFollowTargets) {
+    const saved = kmonFollowed.has(key);
+    const toggle = document.querySelector('[data-follow-character="' + key + '"]');
+    toggle.textContent = (saved ? "♥ " + unfollow : "♡ " + follow);
+    toggle.setAttribute("aria-pressed", String(saved));
+    if (!saved || !kmonShowingFollowed) continue;
+    const row = document.createElement("article");
+    row.className = "kmon-followed-card";
+    const image = document.createElement("img");
+    image.src = monster.thumbnail;
+    image.alt = "";
+    image.loading = "lazy";
+    const links = document.createElement("div");
+    const bestiary = document.createElement("a");
+    bestiary.href = monster.hash;
+    bestiary.textContent = localized[index]?.[0] || monster.name;
+    links.append(bestiary);
+    const episode = relatedEpisodeRoutes[key];
+    if (episode) {
+      const latest = document.createElement("a");
+      latest.className = "kmon-followed-episode";
+      latest.href = "#episode-" + key;
+      latest.textContent = document.getElementById("episode-title-" + episode.number).textContent;
+      links.append(latest);
+      if (episode.number > kmonFollowed.get(key)) {
+        const badge = document.createElement("span");
+        badge.className = "kmon-new-story";
+        badge.textContent = newStory;
+        latest.append(badge);
+      }
+    }
+    row.append(image, links);
+    entries.push(row);
+  }
+  kmonFollowPanel.replaceChildren(...(entries.length ? entries : [empty]));
+}
+
+for (const {key} of kmonFollowTargets) {
+  const button = document.createElement("button");
+  button.type = "button";
+  button.className = "kmon-follow-toggle";
+  button.dataset.followCharacter = key;
+  document.querySelector("#" + key + "-detail .detail-heading").append(button);
+  button.addEventListener("click", () => {
+    if (kmonFollowed.has(key)) kmonFollowed.delete(key);
+    else kmonFollowed.set(key, relatedEpisodeRoutes[key]?.number || 0);
+    saveKmonFollows();
+    renderKmonFollows();
+  });
+}
+kmonFollowAll.addEventListener("click", () => {
+  kmonShowingFollowed = false;
+  renderKmonFollows();
+});
+kmonFollowTab.addEventListener("click", () => {
+  kmonShowingFollowed = true;
+  renderKmonFollows();
+});
+
+function markKmonStoryOpened() {
+  const key = location.hash.match(/^#episode-([\w]+)$/)?.[1];
+  const episode = relatedEpisodeRoutes[key];
+  if (!episode || !kmonFollowed.has(key) || kmonFollowed.get(key) >= episode.number) return;
+  kmonFollowed.set(key, episode.number);
+  saveKmonFollows();
+  renderKmonFollows();
+}
+window.addEventListener("hashchange", markKmonStoryOpened);
 window.kmonCardsReady=true;
 renderKmonCards();
 renderSeroRelated();
+renderKmonFollows();
+markKmonStoryOpened();
 </script>
 <script>
 /* Kmon 세계 상세페이지에서 돌아온 경우에만 메인 화면으로 직접 복귀 */
