@@ -1353,11 +1353,11 @@ if (/Android/i.test(navigator.userAgent) &&
         <div class="sero-episode-links">
       <a href="#sero">
         <img src="sero_thumbnail_1.webp" alt="" loading="lazy">
-        <span data-sero-bestiary>세로 도감 보기</span>
+        <span data-sero-bestiary>도감 보기</span>
       </a>
       <a href="#card-collection-sero">
         <img src="sero_normal_thumbnail_1.png" alt="" loading="lazy">
-        <span data-sero-card-link>세로 카드 보기</span>
+        <span data-sero-card-link>카드 보기</span>
       </a>
     </div>
       </article>
@@ -1458,11 +1458,11 @@ if (/Android/i.test(navigator.userAgent) &&
   <div class="sero-episode-links sero-episode-links-detail">
       <a href="#sero">
         <img src="sero_thumbnail_1.webp" alt="" loading="lazy">
-        <span data-sero-bestiary>세로 도감 보기</span>
+        <span data-sero-bestiary>도감 보기</span>
       </a>
       <a href="#card-collection-sero">
         <img src="sero_normal_thumbnail_1.png" alt="" loading="lazy">
-        <span data-sero-card-link>세로 카드 보기</span>
+        <span data-sero-card-link>카드 보기</span>
       </a>
     </div>
   <div class="sero-related"><div data-sero-related-card></div></div>
@@ -4614,12 +4614,12 @@ function renderSeroRelated() {
     ko:"세로 도감 보기", en:"View Sero’s bestiary entry", zh:"查看塞罗图鉴", ja:"セロの図鑑を見る", vi:"Xem mục về Sero trong bách khoa",
     id:"Lihat entri Sero", es:"Ver a Sero en el bestiario", fr:"Voir la fiche de Sero", de:"Seros Bestiarium-Eintrag ansehen", pt:"Ver Sero no bestiário"
   };
-  const cardLabels = {
-    ko:"세로 카드 보기", en:"View Sero cards", zh:"查看塞罗卡牌", ja:"セロのカードを見る", vi:"Xem thẻ Sero",
-    id:"Lihat kartu Sero", es:"Ver cartas de Sero", fr:"Voir les cartes de Sero", de:"Seros Karten ansehen", pt:"Ver cartas de Sero"
-  };
-  document.querySelectorAll("[data-sero-bestiary]").forEach(link => { link.textContent = labels[activeLanguage] || labels.ko; });
-  document.querySelectorAll("[data-sero-card-link]").forEach(link => { link.textContent = cardLabels[activeLanguage] || cardLabels.ko; });
+  const videoLinkLabels = {"ko":["도감 보기","카드 보기"],"en":["View bestiary","View cards"],"zh":["查看图鉴","查看卡牌"],"ja":["図鑑を見る","カードを見る"],"vi":["Xem bách khoa","Xem thẻ"],"id":["Lihat entri","Lihat kartu"],"es":["Ver bestiario","Ver cartas"],"fr":["Voir la fiche","Voir les cartes"],"de":["Eintrag ansehen","Karten ansehen"],"pt":["Ver bestiário","Ver cartas"]};
+  const [bestiaryLabel, cardLabel] = videoLinkLabels[activeLanguage] || videoLinkLabels.ko;
+  document.querySelectorAll("[data-sero-bestiary]").forEach(link => {
+    link.textContent = link.closest(".sero-episode-links") ? bestiaryLabel : labels[activeLanguage] || labels.ko;
+  });
+  document.querySelectorAll("[data-sero-card-link]").forEach(link => { link.textContent = cardLabel; });
   const title = document.getElementById("episode-title-6").textContent;
   document.querySelectorAll("[data-sero-episode-title]").forEach(node => { node.textContent = title; });
   document.querySelectorAll("[data-sero-related-card]").forEach(slot => {
