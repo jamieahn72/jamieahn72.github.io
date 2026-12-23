@@ -823,6 +823,17 @@ section { padding:30px 20px; }
 #episode-back-top-wrap { text-align:left; }
 .episode-grid .episode-video { width:100%; margin:0; }
 .episode-item { min-width:0; }
+
+.sero-related{width:min(100%,640px);margin:22px auto;display:grid;gap:18px}
+.sero-episode-link,.sero-related-card{border:1px solid #d5dce6;border-radius:12px;background:#fff;color:var(--navy);text-decoration:none}
+.sero-episode-link{display:grid;overflow:hidden}
+.sero-episode-link strong{padding:10px 14px}
+.sero-episode-link img{display:block;width:100%;aspect-ratio:20 / 11}
+.sero-related-card{display:grid;grid-template-columns:72px minmax(0,1fr);gap:12px;align-items:center;width:100%;padding:12px;font:inherit;text-align:start;cursor:pointer}
+.sero-related-card img{display:block;width:100%;border-radius:6px}
+.sero-related-card span{display:grid;gap:4px;overflow-wrap:anywhere}
+.sero-related-card small{font-size:.85em}
+
 .episode-title { margin:8px 0 0; font-size:14px; font-weight:700; color:#B75C12; }
 @media (max-width: 600px) { .episode-grid { grid-template-columns:1fr; } }
 
@@ -1412,6 +1423,16 @@ if (/Android/i.test(navigator.userAgent) &&
 <main id="water_ghost-detail" class="character-detail"><a class="detail-back" href="#monster-index">← 도감으로 돌아가기</a><div class="detail-heading"><div class="label">KMON CHARACTER</div><h1>물귀신(Water Ghost)</h1><p class="detail-intro">악귀 : 물귀신</p></div><div class="character-gallery" id="water_ghost-gallery"></div><div class="detail-bottom"><a class="detail-back" href="#monster-index">← 도감으로 돌아가기</a></div></main>
 <!-- 전체 몬스터 도감 -->
 <main id="episode-list-page" style="display:none; min-height:80vh;"></main>
+<main id="sero-episode-detail" class="character-detail" style="display:none">
+  <a class="detail-back" href="#sero" data-sero-bestiary>세로 도감 보기</a>
+  <div class="detail-heading"><h1 data-sero-episode-title>EP.06 세로</h1></div>
+  <div class="episode-video" style="aspect-ratio:20 / 11">
+    <video controls playsinline preload="none" poster="sero_vod_1_poster.webp">
+      <source src="sero_vod_1.mp4" type="video/mp4">
+    </video>
+  </div>
+  <div class="sero-related"><div data-sero-related-card></div></div>
+</main>
 
 <main id="monster-index-page">
   <a class="detail-back" href="#bestiary">← 메인으로 돌아가기</a>
@@ -1481,6 +1502,13 @@ if (/Android/i.test(navigator.userAgent) &&
     <p class="detail-intro">Kmon팀의 리더(저승사자)</p>
   </div>
   <div class="character-gallery" id="sero-gallery"></div>
+  <div class="sero-related">
+    <a class="sero-episode-link" href="#episode-sero">
+      <img src="sero_vod_1_poster.webp" alt="" loading="lazy">
+      <strong data-sero-episode-title>EP.06 세로</strong>
+    </a>
+    <div data-sero-related-card></div>
+  </div>
   <div class="detail-bottom"><a class="detail-back" href="#monster-index">← 도감으로 돌아가기</a></div>
 </main>
 
@@ -3331,7 +3359,10 @@ function applyPageTranslations(language) {
     if (notice) notice.textContent = t.notice;
     if (buy) buy.textContent = t.buy;
   }
-  if (window.kmonCardsReady) renderKmonCards();
+  if (window.kmonCardsReady) {
+    renderKmonCards();
+    renderSeroRelated();
+  }
   if (typeof renderMonsterIndex === "function" && location.hash === "#monster-index") {
     renderMonsterIndex(monsterIndexPage);
   }
@@ -3514,6 +3545,7 @@ function updatePage() {
   const hash = window.location.hash;
   const pages = {
     "#sero":"sero-detail",
+    "#episode-sero":"sero-episode-detail",
     "#chesy":"chesy-detail",
     "#chery":"chery-detail",
     "#chemi":"chemi-detail",
@@ -3538,6 +3570,7 @@ function updatePage() {
     document.getElementById("home-page").style.display = "none";
     document.getElementById("episode-list-page").style.display = "none";
     document.getElementById("sero-detail").style.display = "none";
+    document.getElementById("sero-episode-detail").style.display = "none";
     document.getElementById("chesy-detail").style.display = "none";
     document.getElementById("chery-detail").style.display = "none";
     document.getElementById("chemi-detail").style.display = "none";
@@ -3581,6 +3614,7 @@ function updatePage() {
   document.getElementById("monster-index-page").style.display = isIndexPage ? "block" : "none";
   document.getElementById("card-collection-page").style.display = isCardCollection ? "block" : "none";
   document.getElementById("sero-detail").style.display = selectedPage === "sero-detail" ? "block" : "none";
+  document.getElementById("sero-episode-detail").style.display = selectedPage === "sero-episode-detail" ? "block" : "none";
   document.getElementById("chesy-detail").style.display = selectedPage === "chesy-detail" ? "block" : "none";
   document.getElementById("chery-detail").style.display = selectedPage === "chery-detail" ? "block" : "none";
   document.getElementById("chemi-detail").style.display = selectedPage === "chemi-detail" ? "block" : "none";
@@ -4536,8 +4570,41 @@ function renderKmonCards(){
  sorted.forEach(card=>{if(!groups.has(card.character))groups.set(card.character,[]);groups.get(card.character).push(card);});
  collection.replaceChildren();groups.forEach((cards,name)=>{const section=document.createElement("section");section.className="kmon-collection-group";const h=document.createElement("h2");h.textContent=kmonTranslated(cards[0]).character;section.appendChild(h);const summary=document.createElement("p");summary.className="kmon-character-summary";summary.textContent=(kmonCharacterSummaries[activeLanguage]||kmonCharacterSummaries.ko)[cards[0].id.split("-")[0]]||"";if(summary.textContent)section.appendChild(summary);const rule=document.createElement("div");rule.className="kmon-character-divider";section.appendChild(rule);const grid=document.createElement("div");grid.className="kmon-card-grid";cards.forEach(card=>grid.appendChild(kmonCardNode(card)));section.appendChild(grid);collection.appendChild(section);});}
 }
+function renderSeroRelated() {
+  const card = kmonCards.find(({id}) => id === "sero-normal");
+  if (!card) return;
+  const {character, rarity, image, power, description} = kmonTranslated(card);
+  const labels = {
+    ko:"세로 도감 보기", en:"View Sero’s bestiary entry", zh:"查看塞罗图鉴", ja:"セロの図鑑を見る", vi:"Xem mục về Sero trong bách khoa",
+    id:"Lihat entri Sero", es:"Ver a Sero en el bestiario", fr:"Voir la fiche de Sero", de:"Seros Bestiarium-Eintrag ansehen", pt:"Ver Sero no bestiário"
+  };
+  document.querySelector("[data-sero-bestiary]").textContent = labels[activeLanguage] || labels.ko;
+  const title = document.getElementById("episode-title-6").textContent;
+  document.querySelectorAll("[data-sero-episode-title]").forEach(node => { node.textContent = title; });
+  document.querySelectorAll("[data-sero-related-card]").forEach(slot => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "sero-related-card";
+    button.addEventListener("click", () => openKmonCard(card));
+    const thumbnail = document.createElement("img");
+    thumbnail.src = image;
+    thumbnail.alt = "";
+    thumbnail.loading = "lazy";
+    const copy = document.createElement("span");
+    const name = document.createElement("strong");
+    name.textContent = character + " · " + rarity;
+    const ability = document.createElement("strong");
+    ability.textContent = power;
+    const summary = document.createElement("small");
+    summary.textContent = description;
+    copy.append(name, ability, summary);
+    button.append(thumbnail, copy);
+    slot.replaceChildren(button);
+  });
+}
 window.kmonCardsReady=true;
 renderKmonCards();
+renderSeroRelated();
 </script>
 <script>
 /* Kmon 세계 상세페이지에서 돌아온 경우에만 메인 화면으로 직접 복귀 */
