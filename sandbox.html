@@ -155,6 +155,7 @@
 .kmon-purchase-info dl{margin:0;font-size:13px;line-height:1.5}
 .kmon-purchase-info dt{margin-top:8px;font-weight:700;color:var(--navy)}
 .kmon-purchase-info dd{margin:2px 0 0}
+.kmon-purchase-info a{display:inline-block;margin-top:4px;color:var(--navy);font-weight:700;text-underline-offset:3px}
 .sero-modal-notice {
   margin-top: 18px !important;
   color: #9299a8 !important;
@@ -1447,7 +1448,9 @@ if (/Android/i.test(navigator.userAgent) &&
         <dl>
           <dt data-purchase-info="rarity"></dt><dd data-purchase-info="rarity-description"></dd>
           <dt data-purchase-info="ownership"></dt><dd data-purchase-info="ownership-description"></dd>
-          <dt>KMON SIGNAL</dt><dd data-purchase-info="signal"></dd>
+          <dt>KMON SIGNAL</dt>
+          <dd data-purchase-info="signal"></dd>
+          <dd><a id="kmon-purchase-signal-link" href="#signal">KMON SIGNAL 바로가기</a></dd>
         </dl>
       </section>
       <button type="button" class="sero-buy-button" disabled>Pi로 구매하기 · 준비 중</button>
@@ -3834,7 +3837,7 @@ function updatePage() {
   document.getElementById("page-footer").style.display = (isDetailPage || isIndexPage || isCardCollection) ? "none" : "block";
   document.getElementById("bottom-nav").style.display = (isDetailPage || isIndexPage || isCardCollection) ? "none" : "grid";
   if (isIndexPage) renderMonsterIndex(monsterIndexPage);
-  if (cardGroup || hash === "#bestiary" || hash === "#cards" || hash === "#videos") {
+  if (cardGroup || hash === "#bestiary" || hash === "#cards" || hash === "#videos" || hash === "#signal") {
     requestAnimationFrame(() => {
       const section = document.querySelector(cardGroup ? "#" + cardGroup + "-card-group" : hash);
       if (section) section.scrollIntoView({block:"start",behavior:"instant"});
@@ -4554,6 +4557,15 @@ const kmonPurchaseInfo = {
     "Sua data de nascimento é usada para sugerir um sinal e uma carta para hoje, esta semana ou este mês. Não é preciso comprar."
   ]
 };
+const kmonPurchaseSignalLabels = {"ko":"KMON SIGNAL 바로가기","en":"Try KMON SIGNAL","zh":"体验 KMON SIGNAL","ja":"KMON SIGNAL を試す","vi":"Thử KMON SIGNAL","id":"Coba KMON SIGNAL","es":"Probar KMON SIGNAL","fr":"Essayer KMON SIGNAL","de":"KMON SIGNAL ausprobieren","pt":"Experimentar o KMON SIGNAL"};
+document.getElementById("kmon-purchase-signal-link").addEventListener("click", () => {
+  if (location.hash === "#signal") {
+    closeKmonCard();
+    document.getElementById("signal").scrollIntoView({block:"start"});
+  } else {
+    closeKmonCard();
+  }
+});
 function openKmonCard(card){
  if(!kmonModal)return;
  kmonSelectedCard=kmonCards.find(c=>c.id===card.id)||card;
@@ -4575,6 +4587,8 @@ function openKmonCard(card){
  content.querySelector('[data-purchase-info="ownership"]').textContent = ownership;
  content.querySelector('[data-purchase-info="ownership-description"]').textContent = ownershipDescription;
  content.querySelector('[data-purchase-info="signal"]').textContent = signal;
+ content.querySelector("#kmon-purchase-signal-link").textContent =
+   kmonPurchaseSignalLabels[activeLanguage] || kmonPurchaseSignalLabels.ko;
  renderRelatedNavigation(content.querySelector("#sero-card-navigation"), card.id.split("-")[0]);
  const promise=content.querySelector(":scope > p:not(.sero-modal-rarity):not(.sero-modal-notice)");if(promise)promise.textContent=card.description;
  const guide=content.querySelector(".sero-modal-guide p");if(guide)guide.textContent=card.id==="sero-legend"?(pageTranslations[activeLanguage]||pageTranslations.ko).guide[0]:kmonCardUi[activeLanguage].guide;
