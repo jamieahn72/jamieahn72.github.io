@@ -1155,6 +1155,8 @@ if (/Android/i.test(navigator.userAgent) &&
   document.documentElement.classList.add("kmon-mobile-chrome");
 }
 </script>
+<link rel="preload" as="image" href="./kmon-auth-bg.png">
+<link rel="preload" as="image" href="./kmon-auth-logo.webp">
 </head>
 <body class="intro-active">
 
@@ -3960,8 +3962,7 @@ async function kmonAuthenticatePi(automatic) {
     try {
       await window.kmonPiReady;
       const pendingPayments = [];
-      await window.kmonPiReady;
-    const auth = await window.Pi.authenticate(["username", "payments"], payment => pendingPayments.push(payment));
+      const auth = await window.Pi.authenticate(["username", "payments"], payment => pendingPayments.push(payment));
       if (!auth?.accessToken || !auth?.user?.username) {
         throw new Error(kmonLocalizedNotice("인증 결과가 올바르지 않습니다."));
       }
@@ -4035,22 +4036,23 @@ async function verifyPiToken(token) {
     }
   }
 
-  if (/PiBrowser/i.test(navigator.userAgent) && !sessionStorage.getItem("kmon_pi_signed_out") && piLoginButton) {
-    await kmonAuthenticatePi(true);
-    return;
-  }
+  const isPiBrowser = /PiBrowser/i.test(navigator.userAgent);
   const savedAccessToken = sessionStorage.getItem("pi_access_token");
-
+  // A fresh document is a new visit; explicit logout stays effective on the current page.
+  sessionStorage.removeItem("kmon_pi_signed_out");
   if (savedAccessToken) {
     try {
       const user = await verifyPiToken(savedAccessToken);
-
       sessionStorage.setItem("pi_username", user.username);
       updatePiLoginButton(user.username);
+      return;
     } catch (error) {
       clearPiLogin();
       console.log("Pi 로그인이 만료되었습니다.");
     }
+  }
+  if (isPiBrowser && piLoginButton) {
+    await kmonAuthenticatePi(true);
   } else {
     updatePiLoginButton(null);
   }
