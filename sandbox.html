@@ -4628,8 +4628,8 @@ function renderSeroRelated() {
     ko:"영상 보기", en:"Watch video", zh:"观看视频", ja:"動画を見る", vi:"Xem video",
     id:"Tonton video", es:"Ver video", fr:"Voir la vidéo", de:"Video ansehen", pt:"Assistir ao vídeo"
   };
-  seroCardNavigation.querySelector("[data-sero-card-bestiary]").textContent = bestiaryLabel;
-  seroCardNavigation.querySelector("[data-sero-card-episode]").textContent = episodeLabels[activeLanguage] || episodeLabels.ko;
+  seroCardNavigation.querySelector("[data-sero-card-bestiary]").textContent = "📖 " + bestiaryLabel;
+  seroCardNavigation.querySelector("[data-sero-card-episode]").textContent = "▶️ " + (episodeLabels[activeLanguage] || episodeLabels.ko);
   const cardGroup = document.getElementById("sero-card-group");
   if (cardGroup) {
     const navigation = seroCardNavigation.cloneNode(true);
@@ -4639,9 +4639,9 @@ function renderSeroRelated() {
     cardGroup.appendChild(navigation);
   }
   document.querySelectorAll("[data-sero-bestiary]").forEach(link => {
-    link.textContent = link.closest(".sero-episode-links") ? bestiaryLabel : labels[activeLanguage] || labels.ko;
+    link.textContent = link.closest(".sero-episode-links") ? "📖 " + bestiaryLabel : labels[activeLanguage] || labels.ko;
   });
-  document.querySelectorAll("[data-sero-card-link]").forEach(link => { link.textContent = cardLabel; });
+  document.querySelectorAll("[data-sero-card-link]").forEach(link => { link.textContent = "🃏 " + cardLabel; });
   const title = document.getElementById("episode-title-6").textContent;
   document.querySelectorAll("[data-sero-episode-title]").forEach(node => { node.textContent = title; });
   document.querySelectorAll("[data-sero-related-card]").forEach(slot => {
