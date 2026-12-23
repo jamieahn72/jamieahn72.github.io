@@ -5098,7 +5098,7 @@ function renderKmonFollows() {
     const heart = document.createElement("span");
     heart.className = "kmon-follow-heart";
     heart.setAttribute("aria-hidden", "true");
-    heart.textContent = saved ? "♥" : "♡";
+    heart.textContent = "♥";
     toggle.replaceChildren(heart, " " + (saved ? unfollow : follow));
     toggle.setAttribute("aria-pressed", String(saved));
     if (!saved || !kmonShowingFollowed) continue;
