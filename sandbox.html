@@ -830,6 +830,7 @@ section { padding:30px 20px; }
 .sero-video-panel .episode-video{width:100%;margin:0;border-radius:9px}
 .sero-episode-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:6px}
 .sero-episode-links a{display:grid;place-items:center;min-height:36px;padding:6px;border:1px solid #d5dce6;border-radius:8px;background:#fff;color:var(--navy);text-decoration:none;text-align:center;font-size:13px;font-weight:700;line-height:1.3;overflow-wrap:anywhere}
+.sero-episode-links[hidden]{display:none}
 .sero-episode-links a:hover,.sero-episode-links a:focus-visible{border-color:#5276a5}
 .sero-related{width:min(100%,640px);margin:22px auto;display:grid;gap:18px}
 .sero-episode-link,.sero-related-card{border:1px solid #d5dce6;border-radius:12px;background:#fff;color:var(--navy);text-decoration:none}
@@ -1407,6 +1408,10 @@ if (/Android/i.test(navigator.userAgent) &&
       <p class="sero-modal-rarity">LEGEND</p>
       <h3>절대 소유물 수호</h3>
             <p>내가 가진 소중한 물건은 어떤 상황에서도 잃거나 빼앗기지 않도록 지켜준다.</p>
+      <div id="sero-card-navigation" class="sero-episode-links" hidden>
+        <a href="#sero" data-sero-card-bestiary>도감 보기</a>
+        <a href="#episode-sero" data-sero-card-episode>영상 보기</a>
+      </div>
 
       <div class="kmon-symbol-guide" aria-label="고유 심볼 안내"><div class="kmon-symbol-guide-title">고유 심볼 안내</div><p class="kmon-symbol-guide-description">세로의 고유 심볼은 ‘소유와 보호’를 의미하며, 소중한 것을 지키는 힘을 상징합니다.</p></div>
       <div class="sero-modal-guide">
@@ -4322,6 +4327,7 @@ function openKmonCard(card){
  content.querySelector(".sero-modal-rarity").textContent=card.rarity;
  content.querySelector(".sero-modal-rarity").className="sero-modal-rarity kmon-rarity-"+card.rarity.toLowerCase();
  content.querySelector("h3").textContent=card.power;
+ content.querySelector("#sero-card-navigation").hidden = !card.id.startsWith("sero-");
  const promise=content.querySelector(":scope > p:not(.sero-modal-rarity):not(.sero-modal-notice)");if(promise)promise.textContent=card.description;
  const guide=content.querySelector(".sero-modal-guide p");if(guide)guide.textContent=card.id==="sero-legend"?(pageTranslations[activeLanguage]||pageTranslations.ko).guide[0]:kmonCardUi[activeLanguage].guide;
  const cardLang=kmonExtraTranslations[activeLanguage]||kmonExtraTranslations.ko;
@@ -4607,6 +4613,9 @@ function renderKmonCards(){
  sorted.forEach(card=>{if(!groups.has(card.character))groups.set(card.character,[]);groups.get(card.character).push(card);});
  collection.replaceChildren();groups.forEach((cards,name)=>{const section=document.createElement("section");section.className="kmon-collection-group";if(cards.some(card=>card.id==="sero-normal"))section.id="sero-card-group";const h=document.createElement("h2");h.textContent=kmonTranslated(cards[0]).character;section.appendChild(h);const summary=document.createElement("p");summary.className="kmon-character-summary";summary.textContent=(kmonCharacterSummaries[activeLanguage]||kmonCharacterSummaries.ko)[cards[0].id.split("-")[0]]||"";if(summary.textContent)section.appendChild(summary);const rule=document.createElement("div");rule.className="kmon-character-divider";section.appendChild(rule);const grid=document.createElement("div");grid.className="kmon-card-grid";cards.forEach(card=>grid.appendChild(kmonCardNode(card)));section.appendChild(grid);collection.appendChild(section);});}
 }
+const seroCardNavigation = document.getElementById("sero-card-navigation");
+seroCardNavigation.querySelectorAll("a").forEach(link => link.addEventListener("click", () => closeKmonCard()));
+
 function renderSeroRelated() {
   const cards = kmonCards.filter(({id}) => id.startsWith("sero-"));
   const labels = {
@@ -4615,6 +4624,12 @@ function renderSeroRelated() {
   };
   const videoLinkLabels = {"ko":["도감 보기","카드 보기"],"en":["View bestiary","View cards"],"zh":["查看图鉴","查看卡牌"],"ja":["図鑑を見る","カードを見る"],"vi":["Xem bách khoa","Xem thẻ"],"id":["Lihat entri","Lihat kartu"],"es":["Ver bestiario","Ver cartas"],"fr":["Voir la fiche","Voir les cartes"],"de":["Eintrag ansehen","Karten ansehen"],"pt":["Ver bestiário","Ver cartas"]};
   const [bestiaryLabel, cardLabel] = videoLinkLabels[activeLanguage] || videoLinkLabels.ko;
+  const episodeLabels = {
+    ko:"영상 보기", en:"Watch video", zh:"观看视频", ja:"動画を見る", vi:"Xem video",
+    id:"Tonton video", es:"Ver video", fr:"Voir la vidéo", de:"Video ansehen", pt:"Assistir ao vídeo"
+  };
+  seroCardNavigation.querySelector("[data-sero-card-bestiary]").textContent = bestiaryLabel;
+  seroCardNavigation.querySelector("[data-sero-card-episode]").textContent = episodeLabels[activeLanguage] || episodeLabels.ko;
   document.querySelectorAll("[data-sero-bestiary]").forEach(link => {
     link.textContent = link.closest(".sero-episode-links") ? bestiaryLabel : labels[activeLanguage] || labels.ko;
   });
