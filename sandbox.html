@@ -4942,7 +4942,16 @@ function renderRelatedNavigation(container, cardKey, episodeKey) {
     link.href = href;
     link.textContent = label;
     link.dataset.relatedIcon = icon;
-    if (container === seroCardNavigation) link.addEventListener("click", closeKmonCard);
+    if (container === seroCardNavigation) link.addEventListener("click", (event) => {
+      closeKmonCard();
+      if (icon !== "bestiary") return;
+      event.preventDefault();
+      if (window.location.hash !== href) window.location.hash = href;
+      updatePage();
+      requestAnimationFrame(() => {
+        if (window.location.hash === href) window.scrollTo({top: 0, left: 0, behavior: "instant"});
+      });
+    });
     return link;
   }));
   container.hidden = !links.length;
