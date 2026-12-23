@@ -833,9 +833,9 @@ section { padding:30px 20px; }
 .sero-episode-links[hidden]{display:none}
 .sero-episode-links a{display:flex;justify-content:center;align-items:center;gap:6px}
 .sero-episode-links a::before{content:"";display:block;flex:0 0 15px;width:15px;height:15px;color:inherit;background:currentColor;mask:var(--sero-link-icon) center / contain no-repeat}
-.sero-episode-links a[href="#sero"]{--sero-link-icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 6C9 4 6 4 3 5v13c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1v13'/%3E%3C/svg%3E")}
-.sero-episode-links a[href="#episode-sero"]{--sero-link-icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='5' width='18' height='14' rx='3'/%3E%3Cpath d='m10 9 5 3-5 3z'/%3E%3C/svg%3E")}
-.sero-episode-links a[href="#card-collection-sero"]{--sero-link-icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='4' y='6' width='12' height='15' rx='2'/%3E%3Cpath d='M8 3h10a2 2 0 0 1 2 2v12'/%3E%3C/svg%3E")}
+.sero-episode-links a[data-related-icon="bestiary"],.sero-episode-links a[href="#sero"]{--sero-link-icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 6C9 4 6 4 3 5v13c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1v13'/%3E%3C/svg%3E")}
+.sero-episode-links a[data-related-icon="video"]{--sero-link-icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='5' width='18' height='14' rx='3'/%3E%3Cpath d='m10 9 5 3-5 3z'/%3E%3C/svg%3E")}
+.sero-episode-links a[data-related-icon="cards"]{--sero-link-icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='4' y='6' width='12' height='15' rx='2'/%3E%3Cpath d='M8 3h10a2 2 0 0 1 2 2v12'/%3E%3C/svg%3E")}
 .sero-episode-links a:hover,.sero-episode-links a:focus-visible{border-color:#5276a5}
 .sero-related{width:min(100%,640px);margin:22px auto;display:grid;gap:18px}
 .sero-episode-link,.sero-related-card{border:1px solid #d5dce6;border-radius:12px;background:#fff;color:var(--navy);text-decoration:none}
@@ -848,7 +848,7 @@ section { padding:30px 20px; }
 .sero-related-card small{font-size:.85em}
 .sero-episode-poster{position:relative;display:block}
 .sero-episode-play{position:absolute;inset:50% auto auto 50%;transform:translate(-50%,-50%);display:grid;place-items:center;width:56px;height:56px;border-radius:50%;background:rgba(0,0,0,.72);color:#fff;border:2px solid #fff;font-size:24px;padding-inline-start:3px}
-[data-sero-related-card]{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+[data-sero-related-card],[data-related-previews]{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .sero-related-card{align-content:start;min-width:0}
 @media(max-width:520px){
   .sero-related-card{grid-template-columns:1fr;justify-items:center;text-align:center;padding:9px;gap:8px}
@@ -1305,49 +1305,59 @@ if (/Android/i.test(navigator.userAgent) &&
     <h2 class="section-title">에피소드 영상</h2>
     <div class="episode-grid">
       <article class="episode-item">
-    <div class="episode-video" style="aspect-ratio: 20 / 11;">
+    <h3 class="episode-title" id="episode-title-1">EP.01 물귀신</h3>
+        <div class="episode-video" style="aspect-ratio: 20 / 11;">
       <video controls playsinline preload="metadata" poster="water-ghost-final-mix-poster.webp">
         <source src="water-ghost-final-mix.mp4" type="video/mp4">
         브라우저에서 영상을 재생할 수 없습니다.
       </video>
     </div>
-        <h3 class="episode-title" id="episode-title-1">EP.01 물귀신</h3>
+        
+        <div class="sero-episode-links" data-related-video="water_ghost"></div>
       </article>
       <article class="episode-item">
+        <h3 class="episode-title" id="episode-title-2">EP.02 달걀귀신</h3>
         <div class="episode-video">
           <video controls playsinline preload="metadata" poster="eggghost_vod_4-poster.webp">
             <source src="eggghost_vod_4.mp4" type="video/mp4">
             브라우저에서 영상을 재생할 수 없습니다.
           </video>
         </div>
-        <h3 class="episode-title" id="episode-title-2">EP.02 달걀귀신</h3>
+        
+        <div class="sero-episode-links" data-related-video="egg"></div>
       </article>
       <article class="episode-item" id="episode-extra-3" data-episode-extra hidden>
-    <div class="episode-video">
+    <h3 class="episode-title" id="episode-title-3">EP.03 뚱보아귀</h3>
+        <div class="episode-video">
       <video controls playsinline preload="metadata" poster="ddboaq_vod_1-poster.webp">
         <source src="ddboaq_vod_2.mp4" type="video/mp4">
         브라우저에서 영상을 재생할 수 없습니다.
       </video>
     </div>
-        <h3 class="episode-title" id="episode-title-3">EP.03 뚱보아귀</h3>
+        
+        <div class="sero-episode-links" data-related-video="ddboaq"></div>
       </article>
       <article class="episode-item" id="episode-extra-4" data-episode-extra hidden>
+        <h3 class="episode-title" id="episode-title-4">EP.04 체리</h3>
         <div class="episode-video">
           <video controls playsinline preload="metadata" poster="chery_vod_1_poster.webp">
             <source src="chery_vod_1.mp4" type="video/mp4">
             브라우저에서 영상을 재생할 수 없습니다.
           </video>
         </div>
-        <h3 class="episode-title" id="episode-title-4">EP.04 체리</h3>
+        
+        <div class="sero-episode-links" data-related-video="chery"></div>
       </article>
       <article class="episode-item" id="episode-extra-5" data-episode-extra hidden>
+        <h3 class="episode-title" id="episode-title-5">EP.05 강시</h3>
         <div class="episode-video" style="aspect-ratio: 20 / 11;">
           <video controls playsinline preload="metadata" poster="jiangshi_vod_1_poster.webp">
             <source src="jiangshi_vod_1.mp4" type="video/mp4">
             브라우저에서 영상을 재생할 수 없습니다.
           </video>
         </div>
-        <h3 class="episode-title" id="episode-title-5">EP.05 강시</h3>
+        
+        <div class="sero-episode-links" data-related-video="jiangshi"></div>
       </article>
       <article class="episode-item sero-video-panel" id="episode-extra-6" data-episode-extra hidden>
         <h3 class="episode-title" id="episode-title-6">EP.06 세로</h3>
@@ -1447,17 +1457,98 @@ if (/Android/i.test(navigator.userAgent) &&
 </main>
 
 <!-- 동자 상세 -->
-<main id="dong_boy-detail" class="character-detail"><a class="detail-back" href="#monster-index">← 도감으로 돌아가기</a><div class="detail-heading"><div class="label">KMON CHARACTER</div><h1>동자(Ghost of a Little Boy)</h1><p class="detail-intro">요괴 : 동자</p></div><div class="character-gallery" id="dong_boy-gallery"></div><div class="detail-bottom"><a class="detail-back" href="#monster-index">← 도감으로 돌아가기</a></div></main>
+<main id="dong_boy-detail" class="character-detail"><a class="detail-back" href="#monster-index">← 도감으로 돌아가기</a><div class="detail-heading"><div class="label">KMON CHARACTER</div><h1>동자(Ghost of a Little Boy)</h1><p class="detail-intro">요괴 : 동자</p></div><div class="character-gallery" id="dong_boy-gallery"></div>
+  <div class="sero-related"><div data-related-previews="dongja"></div></div><div class="detail-bottom"><a class="detail-back" href="#monster-index">← 도감으로 돌아가기</a></div></main>
 <!-- 빼빼아귀 상세 -->
-<main id="bbeaq-detail" class="character-detail"><a class="detail-back" href="#monster-index">← 도감으로 돌아가기</a><div class="detail-heading"><div class="label">KMON CHARACTER</div><h1>빼빼아귀(Skinny Hungry Monster)</h1><p class="detail-intro">악귀 : 빼빼아귀</p></div><div class="character-gallery" id="bbeaq-gallery"></div><div class="detail-bottom"><a class="detail-back" href="#monster-index">← 도감으로 돌아가기</a></div></main>
+<main id="bbeaq-detail" class="character-detail"><a class="detail-back" href="#monster-index">← 도감으로 돌아가기</a><div class="detail-heading"><div class="label">KMON CHARACTER</div><h1>빼빼아귀(Skinny Hungry Monster)</h1><p class="detail-intro">악귀 : 빼빼아귀</p></div><div class="character-gallery" id="bbeaq-gallery"></div>
+  <div class="sero-related"><div data-related-previews="bbebbe"></div></div><div class="detail-bottom"><a class="detail-back" href="#monster-index">← 도감으로 돌아가기</a></div></main>
 <!-- 동녀 상세 -->
-<main id="dong_girl-detail" class="character-detail"><a class="detail-back" href="#monster-index">← 도감으로 돌아가기</a><div class="detail-heading"><div class="label">KMON CHARACTER</div><h1>동녀(Ghost of a Little Girl)</h1><p class="detail-intro">요괴 : 동녀</p></div><div class="character-gallery" id="dong_girl-gallery"></div><div class="detail-bottom"><a class="detail-back" href="#monster-index">← 도감으로 돌아가기</a></div></main>
+<main id="dong_girl-detail" class="character-detail"><a class="detail-back" href="#monster-index">← 도감으로 돌아가기</a><div class="detail-heading"><div class="label">KMON CHARACTER</div><h1>동녀(Ghost of a Little Girl)</h1><p class="detail-intro">요괴 : 동녀</p></div><div class="character-gallery" id="dong_girl-gallery"></div>
+  <div class="sero-related"><div data-related-previews="dongnyeo"></div></div><div class="detail-bottom"><a class="detail-back" href="#monster-index">← 도감으로 돌아가기</a></div></main>
 <!-- 물귀신 상세 -->
-<main id="water_ghost-detail" class="character-detail"><a class="detail-back" href="#monster-index">← 도감으로 돌아가기</a><div class="detail-heading"><div class="label">KMON CHARACTER</div><h1>물귀신(Water Ghost)</h1><p class="detail-intro">악귀 : 물귀신</p></div><div class="character-gallery" id="water_ghost-gallery"></div><div class="detail-bottom"><a class="detail-back" href="#monster-index">← 도감으로 돌아가기</a></div></main>
+<main id="water_ghost-detail" class="character-detail"><a class="detail-back" href="#monster-index">← 도감으로 돌아가기</a><div class="detail-heading"><div class="label">KMON CHARACTER</div><h1>물귀신(Water Ghost)</h1><p class="detail-intro">악귀 : 물귀신</p></div><div class="character-gallery" id="water_ghost-gallery"></div>
+  <div class="sero-related">
+    <a class="sero-episode-link" href="#episode-water_ghost">
+      <span class="sero-episode-poster"><img src="water-ghost-final-mix-poster.webp" alt="" loading="lazy"><span class="sero-episode-play" aria-hidden="true">▶</span></span>
+      <strong data-related-title="1"></strong>
+    </a>
+    <div data-related-previews="water"></div>
+  </div><div class="detail-bottom"><a class="detail-back" href="#monster-index">← 도감으로 돌아가기</a></div></main>
 <!-- 전체 몬스터 도감 -->
 <main id="episode-list-page" style="display:none; min-height:80vh;"></main>
+
+<main id="water_ghost-episode-detail" class="character-detail" style="display:none">
+  <div class="sero-video-panel sero-video-panel-detail">
+    <div class="detail-heading"><h1 data-related-title="1"></h1></div>
+    <div class="episode-video" style="aspect-ratio: 20 / 11;">
+      <video controls playsinline preload="none" poster="water-ghost-final-mix-poster.webp">
+        <source src="water-ghost-final-mix.mp4" type="video/mp4">
+        브라우저에서 영상을 재생할 수 없습니다.
+      </video>
+    </div>
+    <div class="sero-episode-links" data-related-video="water_ghost"></div>
+  </div>
+  <div class="sero-related"><div data-related-previews="water"></div></div>
+</main>
+
+<main id="egg-episode-detail" class="character-detail" style="display:none">
+  <div class="sero-video-panel sero-video-panel-detail">
+    <div class="detail-heading"><h1 data-related-title="2"></h1></div>
+    <div class="episode-video">
+          <video controls playsinline preload="none" poster="eggghost_vod_4-poster.webp">
+            <source src="eggghost_vod_4.mp4" type="video/mp4">
+            브라우저에서 영상을 재생할 수 없습니다.
+          </video>
+        </div>
+    <div class="sero-episode-links" data-related-video="egg"></div>
+  </div>
+  <div class="sero-related"><div data-related-previews="egg"></div></div>
+</main>
+
+<main id="ddboaq-episode-detail" class="character-detail" style="display:none">
+  <div class="sero-video-panel sero-video-panel-detail">
+    <div class="detail-heading"><h1 data-related-title="3"></h1></div>
+    <div class="episode-video">
+      <video controls playsinline preload="none" poster="ddboaq_vod_1-poster.webp">
+        <source src="ddboaq_vod_2.mp4" type="video/mp4">
+        브라우저에서 영상을 재생할 수 없습니다.
+      </video>
+    </div>
+    <div class="sero-episode-links" data-related-video="ddboaq"></div>
+  </div>
+  <div class="sero-related"><div data-related-previews="ddbo"></div></div>
+</main>
+
+<main id="chery-episode-detail" class="character-detail" style="display:none">
+  <div class="sero-video-panel sero-video-panel-detail">
+    <div class="detail-heading"><h1 data-related-title="4"></h1></div>
+    <div class="episode-video">
+          <video controls playsinline preload="none" poster="chery_vod_1_poster.webp">
+            <source src="chery_vod_1.mp4" type="video/mp4">
+            브라우저에서 영상을 재생할 수 없습니다.
+          </video>
+        </div>
+    <div class="sero-episode-links" data-related-video="chery"></div>
+  </div>
+  <div class="sero-related"><div data-related-previews="chery"></div></div>
+</main>
+
+<main id="jiangshi-episode-detail" class="character-detail" style="display:none">
+  <div class="sero-video-panel sero-video-panel-detail">
+    <div class="detail-heading"><h1 data-related-title="5"></h1></div>
+    <div class="episode-video" style="aspect-ratio: 20 / 11;">
+          <video controls playsinline preload="none" poster="jiangshi_vod_1_poster.webp">
+            <source src="jiangshi_vod_1.mp4" type="video/mp4">
+            브라우저에서 영상을 재생할 수 없습니다.
+          </video>
+        </div>
+    <div class="sero-episode-links" data-related-video="jiangshi"></div>
+  </div>
+  
+</main>
+
 <main id="sero-episode-detail" class="character-detail" style="display:none">
-  <a class="detail-back" href="#sero" data-sero-bestiary>세로 도감 보기</a>
+  <a class="detail-back" href="#sero" data-sero-episode-back>도감 보기</a>
   <div class="sero-video-panel sero-video-panel-detail">
     <div class="detail-heading"><h1 data-sero-episode-title>EP.06 세로</h1></div>
     <div class="episode-video" style="aspect-ratio:20 / 11">
@@ -1497,6 +1588,13 @@ if (/Android/i.test(navigator.userAgent) &&
     <p class="detail-intro">악귀 : 달걀귀신</p>
   </div>
   <div class="character-gallery" id="egg-gallery"></div>
+  <div class="sero-related">
+    <a class="sero-episode-link" href="#episode-egg">
+      <span class="sero-episode-poster"><img src="eggghost_vod_4-poster.webp" alt="" loading="lazy"><span class="sero-episode-play" aria-hidden="true">▶</span></span>
+      <strong data-related-title="2"></strong>
+    </a>
+    <div data-related-previews="egg"></div>
+  </div>
   <div class="detail-bottom"><a class="detail-back" href="#monster-index">← 도감으로 돌아가기</a></div>
 </main>
 
@@ -1509,6 +1607,7 @@ if (/Android/i.test(navigator.userAgent) &&
     <p class="detail-intro">Kmon팀소속, 세자매의 막내(처녀귀신)</p>
   </div>
   <div class="character-gallery" id="chemi-gallery"></div>
+  <div class="sero-related"><div data-related-previews="chemi"></div></div>
   <div class="detail-bottom"><a class="detail-back" href="#monster-index">← 도감으로 돌아가기</a></div>
 </main>
 
@@ -1521,6 +1620,7 @@ if (/Android/i.test(navigator.userAgent) &&
     <p class="detail-intro">Kmon팀소속, 몽달귀신(총각귀신)</p>
   </div>
   <div class="character-gallery" id="dumboo-gallery"></div>
+  <div class="sero-related"><div data-related-previews="dumboo"></div></div>
   <div class="detail-bottom"><a class="detail-back" href="#monster-index">← 도감으로 돌아가기</a></div>
 </main>
 
@@ -1533,6 +1633,13 @@ if (/Android/i.test(navigator.userAgent) &&
     <p class="detail-intro">악귀 : 뚱보아귀</p>
   </div>
   <div class="character-gallery" id="ddboaq-gallery"></div>
+  <div class="sero-related">
+    <a class="sero-episode-link" href="#episode-ddboaq">
+      <span class="sero-episode-poster"><img src="ddboaq_vod_1-poster.webp" alt="" loading="lazy"><span class="sero-episode-play" aria-hidden="true">▶</span></span>
+      <strong data-related-title="3"></strong>
+    </a>
+    <div data-related-previews="ddbo"></div>
+  </div>
   <div class="detail-bottom"><a class="detail-back" href="#monster-index">← 도감으로 돌아가기</a></div>
 </main>
 
@@ -1567,6 +1674,13 @@ if (/Android/i.test(navigator.userAgent) &&
 <p class="detail-intro" data-i18n="chery_intro">처녀귀신 세자매의 둘째인 체리는 귀여운 외모와 공주병 기질을 가진 사랑스러운 귀신이다. 언제나 자신이 가장 예쁘고 특별하다고 생각하며 관심과 칭찬을 즐긴다. Kmon의 팀원으로서 다른 네 명의 팀원 사이를 이어주는 가교 역할을 하며, 팀의 조화와 화합에 중요한 역할을 한다.</p>
 </div>
   <div class="character-gallery" id="chery-gallery"></div>
+  <div class="sero-related">
+    <a class="sero-episode-link" href="#episode-chery">
+      <span class="sero-episode-poster"><img src="chery_vod_1_poster.webp" alt="" loading="lazy"><span class="sero-episode-play" aria-hidden="true">▶</span></span>
+      <strong data-related-title="4"></strong>
+    </a>
+    <div data-related-previews="chery"></div>
+  </div>
   <div class="detail-bottom"><a class="detail-back" href="#monster-index">← 도감으로 돌아가기</a></div>
 </main>
 
@@ -1579,6 +1693,7 @@ if (/Android/i.test(navigator.userAgent) &&
     <p class="detail-intro">Kmon팀소속, 세자매의 맏언니(처녀귀신)</p>
   </div>
   <div class="character-gallery" id="chesy-gallery"></div>
+  <div class="sero-related"><div data-related-previews="chesy"></div></div>
   <div class="detail-bottom"><a class="detail-back" href="#monster-index">← 도감으로 돌아가기</a></div>
 </main>
 
@@ -1586,6 +1701,7 @@ if (/Android/i.test(navigator.userAgent) &&
   <a class="detail-back" href="#monster-index">← 도감으로 돌아가기</a>
   <div class="detail-heading"><div class="label">KMON CHARACTER</div><h1>그슨대 (Geusundae)</h1><p class="detail-intro">악귀 : 그슨대</p></div>
   <div class="character-gallery" id="geuseundae-gallery"></div>
+  <div class="sero-related"><div data-related-previews="geuseundae"></div></div>
   <div class="detail-bottom"><a class="detail-back" href="#monster-index">← 도감으로 돌아가기</a></div>
 </main>
 
@@ -1597,6 +1713,7 @@ if (/Android/i.test(navigator.userAgent) &&
     <p class="detail-intro">선귀 : 도깨비</p>
   </div>
   <div class="character-gallery" id="dokkaebi-gallery"></div>
+  <div class="sero-related"><div data-related-previews="dokkaebi"></div></div>
   <div class="detail-bottom"><a class="detail-back" href="#monster-index">← 도감으로 돌아가기</a></div>
 </main>
 
@@ -1608,6 +1725,7 @@ if (/Android/i.test(navigator.userAgent) &&
     <p class="detail-intro">요괴 : 구미호</p>
   </div>
   <div class="character-gallery" id="gumiho-gallery"></div>
+  <div class="sero-related"><div data-related-previews="gumiho"></div></div>
   <div class="detail-bottom"><a class="detail-back" href="#monster-index">← 도감으로 돌아가기</a></div>
 </main>
 
@@ -1619,6 +1737,13 @@ if (/Android/i.test(navigator.userAgent) &&
     <p class="detail-intro">중국 요괴 : 강시</p>
   </div>
   <div class="character-gallery" id="jiangshi-gallery"></div>
+  <div class="sero-related">
+    <a class="sero-episode-link" href="#episode-jiangshi">
+      <span class="sero-episode-poster"><img src="jiangshi_vod_1_poster.webp" alt="" loading="lazy"><span class="sero-episode-play" aria-hidden="true">▶</span></span>
+      <strong data-related-title="5"></strong>
+    </a>
+    
+  </div>
   <div class="detail-bottom"><a class="detail-back" href="#monster-index">← 도감으로 돌아가기</a></div>
 </main>
 
@@ -3591,6 +3716,11 @@ function updatePage() {
   const hash = window.location.hash;
   const pages = {
     "#sero":"sero-detail",
+    "#episode-water_ghost":"water_ghost-episode-detail",
+    "#episode-egg":"egg-episode-detail",
+    "#episode-ddboaq":"ddboaq-episode-detail",
+    "#episode-chery":"chery-episode-detail",
+    "#episode-jiangshi":"jiangshi-episode-detail",
     "#episode-sero":"sero-episode-detail",
     "#chesy":"chesy-detail",
     "#chery":"chery-detail",
@@ -3616,6 +3746,11 @@ function updatePage() {
     document.getElementById("home-page").style.display = "none";
     document.getElementById("episode-list-page").style.display = "none";
     document.getElementById("sero-detail").style.display = "none";
+    document.getElementById("water_ghost-episode-detail").style.display = "none";
+    document.getElementById("egg-episode-detail").style.display = "none";
+    document.getElementById("ddboaq-episode-detail").style.display = "none";
+    document.getElementById("chery-episode-detail").style.display = "none";
+    document.getElementById("jiangshi-episode-detail").style.display = "none";
     document.getElementById("sero-episode-detail").style.display = "none";
     document.getElementById("chesy-detail").style.display = "none";
     document.getElementById("chery-detail").style.display = "none";
@@ -3641,8 +3776,8 @@ function updatePage() {
   }
 
   const isIndexPage = hash === "#monster-index";
-  const isSeroCollection = hash === "#card-collection-sero";
-  const isCardCollection = hash === "#card-collection" || isSeroCollection;
+  const cardGroup = hash.match(/^#card-collection-([a-z]+)$/)?.[1];
+  const isCardCollection = hash === "#card-collection" || Boolean(cardGroup);
   const isEpisodeList = hash === "#episodes";
   const episodes = document.getElementById("videos");
   const episodeList = document.getElementById("episode-list-page");
@@ -3661,6 +3796,11 @@ function updatePage() {
   document.getElementById("monster-index-page").style.display = isIndexPage ? "block" : "none";
   document.getElementById("card-collection-page").style.display = isCardCollection ? "block" : "none";
   document.getElementById("sero-detail").style.display = selectedPage === "sero-detail" ? "block" : "none";
+  document.getElementById("water_ghost-episode-detail").style.display = selectedPage === "water_ghost-episode-detail" ? "block" : "none";
+  document.getElementById("egg-episode-detail").style.display = selectedPage === "egg-episode-detail" ? "block" : "none";
+  document.getElementById("ddboaq-episode-detail").style.display = selectedPage === "ddboaq-episode-detail" ? "block" : "none";
+  document.getElementById("chery-episode-detail").style.display = selectedPage === "chery-episode-detail" ? "block" : "none";
+  document.getElementById("jiangshi-episode-detail").style.display = selectedPage === "jiangshi-episode-detail" ? "block" : "none";
   document.getElementById("sero-episode-detail").style.display = selectedPage === "sero-episode-detail" ? "block" : "none";
   document.getElementById("chesy-detail").style.display = selectedPage === "chesy-detail" ? "block" : "none";
   document.getElementById("chery-detail").style.display = selectedPage === "chery-detail" ? "block" : "none";
@@ -3681,9 +3821,9 @@ function updatePage() {
   document.getElementById("page-footer").style.display = (isDetailPage || isIndexPage || isCardCollection) ? "none" : "block";
   document.getElementById("bottom-nav").style.display = (isDetailPage || isIndexPage || isCardCollection) ? "none" : "grid";
   if (isIndexPage) renderMonsterIndex(monsterIndexPage);
-  if (isSeroCollection || hash === "#bestiary" || hash === "#cards" || hash === "#videos") {
+  if (cardGroup || hash === "#bestiary" || hash === "#cards" || hash === "#videos") {
     requestAnimationFrame(() => {
-      const section = document.querySelector(isSeroCollection ? "#sero-card-group" : hash);
+      const section = document.querySelector(cardGroup ? "#" + cardGroup + "-card-group" : hash);
       if (section) section.scrollIntoView({block:"start",behavior:"instant"});
     });
   } else {
@@ -4332,7 +4472,7 @@ function openKmonCard(card){
  content.querySelector(".sero-modal-rarity").textContent=card.rarity;
  content.querySelector(".sero-modal-rarity").className="sero-modal-rarity kmon-rarity-"+card.rarity.toLowerCase();
  content.querySelector("h3").textContent=card.power;
- content.querySelector("#sero-card-navigation").hidden = !card.id.startsWith("sero-");
+ renderRelatedNavigation(content.querySelector("#sero-card-navigation"), card.id.split("-")[0]);
  const promise=content.querySelector(":scope > p:not(.sero-modal-rarity):not(.sero-modal-notice)");if(promise)promise.textContent=card.description;
  const guide=content.querySelector(".sero-modal-guide p");if(guide)guide.textContent=card.id==="sero-legend"?(pageTranslations[activeLanguage]||pageTranslations.ko).guide[0]:kmonCardUi[activeLanguage].guide;
  const cardLang=kmonExtraTranslations[activeLanguage]||kmonExtraTranslations.ko;
@@ -4616,41 +4756,40 @@ function renderKmonCards(){
  if(home){const byCharacter=new Map();kmonCards.filter(card=>!card.collectionOnly).forEach(card=>{if(!byCharacter.has(card.character))byCharacter.set(card.character,[]);byCharacter.get(card.character).push(card);});const characters=[...byCharacter.keys()];for(let i=characters.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[characters[i],characters[j]]=[characters[j],characters[i]];}const chosen=characters.slice(0,4).map(character=>{const cards=byCharacter.get(character);return cards[Math.floor(Math.random()*cards.length)];});home.replaceChildren(...chosen.map(kmonCardNode));}
  if(collection){const groups=new Map();const sorted=[...kmonCards].sort((a,b)=>(kmonCharacterOrder.indexOf(a.character)-kmonCharacterOrder.indexOf(b.character))||(kmonRarityOrder[a.rarity]-kmonRarityOrder[b.rarity]));
  sorted.forEach(card=>{if(!groups.has(card.character))groups.set(card.character,[]);groups.get(card.character).push(card);});
- collection.replaceChildren();groups.forEach((cards,name)=>{const section=document.createElement("section");section.className="kmon-collection-group";if(cards.some(card=>card.id==="sero-normal"))section.id="sero-card-group";const h=document.createElement("h2");h.textContent=kmonTranslated(cards[0]).character;section.appendChild(h);const summary=document.createElement("p");summary.className="kmon-character-summary";summary.textContent=(kmonCharacterSummaries[activeLanguage]||kmonCharacterSummaries.ko)[cards[0].id.split("-")[0]]||"";if(summary.textContent)section.appendChild(summary);const rule=document.createElement("div");rule.className="kmon-character-divider";section.appendChild(rule);const grid=document.createElement("div");grid.className="kmon-card-grid";cards.forEach(card=>grid.appendChild(kmonCardNode(card)));section.appendChild(grid);collection.appendChild(section);});}
+ collection.replaceChildren();groups.forEach((cards,name)=>{const section=document.createElement("section");section.className="kmon-collection-group";section.id=cards[0].id.split("-")[0]+"-card-group";const h=document.createElement("h2");h.textContent=kmonTranslated(cards[0]).character;section.appendChild(h);const summary=document.createElement("p");summary.className="kmon-character-summary";summary.textContent=(kmonCharacterSummaries[activeLanguage]||kmonCharacterSummaries.ko)[cards[0].id.split("-")[0]]||"";if(summary.textContent)section.appendChild(summary);const rule=document.createElement("div");rule.className="kmon-character-divider";section.appendChild(rule);const grid=document.createElement("div");grid.className="kmon-card-grid";cards.forEach(card=>grid.appendChild(kmonCardNode(card)));section.appendChild(grid);collection.appendChild(section);});}
 }
 const seroCardNavigation = document.getElementById("sero-card-navigation");
-seroCardNavigation.querySelectorAll("a").forEach(link => link.addEventListener("click", () => closeKmonCard()));
 
-function renderSeroRelated() {
-  const cards = kmonCards.filter(({id}) => id.startsWith("sero-"));
-  const labels = {
-    ko:"세로 도감 보기", en:"View Sero’s bestiary entry", zh:"查看塞罗图鉴", ja:"セロの図鑑を見る", vi:"Xem mục về Sero trong bách khoa",
-    id:"Lihat entri Sero", es:"Ver a Sero en el bestiario", fr:"Voir la fiche de Sero", de:"Seros Bestiarium-Eintrag ansehen", pt:"Ver Sero no bestiário"
-  };
-  const videoLinkLabels = {"ko":["도감 보기","카드 보기"],"en":["View bestiary","View cards"],"zh":["查看图鉴","查看卡牌"],"ja":["図鑑を見る","カードを見る"],"vi":["Xem bách khoa","Xem thẻ"],"id":["Lihat entri","Lihat kartu"],"es":["Ver bestiario","Ver cartas"],"fr":["Voir la fiche","Voir les cartes"],"de":["Eintrag ansehen","Karten ansehen"],"pt":["Ver bestiário","Ver cartas"]};
-  const [bestiaryLabel, cardLabel] = videoLinkLabels[activeLanguage] || videoLinkLabels.ko;
-  const episodeLabels = {
+
+const relatedCardRoutes = {"sero":"sero","chery":"chery","chemi":"chemi","egg":"egg","dumboo":"dumboo","water":"water_ghost","ddbo":"ddboaq","dongja":"dong_boy","dongnyeo":"dong_girl","bbebbe":"bbeaq","chesy":"chesy","geuseundae":"geuseundae","dokkaebi":"dokkaebi","gumiho":"gumiho"};
+const relatedEpisodeRoutes = {"water_ghost":{"card":"water","number":1},"egg":{"card":"egg","number":2},"ddboaq":{"card":"ddbo","number":3},"chery":{"card":"chery","number":4},"jiangshi":{"card":"","number":5},"sero":{"card":"sero","number":6}};
+const relatedLinkLabels = {"ko":["도감 보기","카드 보기"],"en":["View bestiary","View cards"],"zh":["查看图鉴","查看卡牌"],"ja":["図鑑を見る","カードを見る"],"vi":["Xem bách khoa","Xem thẻ"],"id":["Lihat entri","Lihat kartu"],"es":["Ver bestiario","Ver cartas"],"fr":["Voir la fiche","Voir les cartes"],"de":["Eintrag ansehen","Karten ansehen"],"pt":["Ver bestiário","Ver cartas"]};
+const relatedWatchLabels = {
     ko:"영상 보기", en:"Watch video", zh:"观看视频", ja:"動画を見る", vi:"Xem video",
     id:"Tonton video", es:"Ver video", fr:"Voir la vidéo", de:"Video ansehen", pt:"Assistir ao vídeo"
   };
-  seroCardNavigation.querySelector("[data-sero-card-bestiary]").textContent = bestiaryLabel;
-  seroCardNavigation.querySelector("[data-sero-card-episode]").textContent = episodeLabels[activeLanguage] || episodeLabels.ko;
-  const cardGroup = document.getElementById("sero-card-group");
-  if (cardGroup) {
-    const navigation = seroCardNavigation.cloneNode(true);
-    navigation.id = "sero-collection-navigation";
-    navigation.hidden = false;
-    cardGroup.querySelector("#sero-collection-navigation")?.remove();
-    cardGroup.appendChild(navigation);
-  }
-  document.querySelectorAll("[data-sero-bestiary]").forEach(link => {
-    link.textContent = link.closest(".sero-episode-links") ? bestiaryLabel : labels[activeLanguage] || labels.ko;
-  });
-  document.querySelectorAll("[data-sero-card-link]").forEach(link => { link.textContent = cardLabel; });
-  const title = document.getElementById("episode-title-6").textContent;
-  document.querySelectorAll("[data-sero-episode-title]").forEach(node => { node.textContent = title; });
-  document.querySelectorAll("[data-sero-related-card]").forEach(slot => {
-    const previews = cards.map(card => {
+
+function renderRelatedNavigation(container, cardKey, episodeKey) {
+  const [bestiary, collection] = relatedLinkLabels[activeLanguage] || relatedLinkLabels.ko;
+  const watch = relatedWatchLabels[activeLanguage] || relatedWatchLabels.ko;
+  const character = episodeKey || relatedCardRoutes[cardKey];
+  const links = [];
+  if (character) links.push(["#" + character, bestiary, "bestiary"]);
+  if (episodeKey && cardKey) links.push(["#card-collection-" + cardKey, collection, "cards"]);
+  if (!episodeKey && relatedEpisodeRoutes[character]) links.push(["#episode-" + character, watch, "video"]);
+  container.replaceChildren(...links.map(([href, label, icon]) => {
+    const link = document.createElement("a");
+    link.href = href;
+    link.textContent = label;
+    link.dataset.relatedIcon = icon;
+    if (container === seroCardNavigation) link.addEventListener("click", closeKmonCard);
+    return link;
+  }));
+  container.hidden = !links.length;
+}
+
+function renderRelatedPreviews(slot, cards) {
+  const previews = cards.map(card => {
       const {character, rarity, image, power, description} = kmonTranslated(card);
       const button = document.createElement("button");
       button.type = "button";
@@ -4671,8 +4810,33 @@ function renderSeroRelated() {
       button.append(thumbnail, copy);
       return button;
     });
-    slot.replaceChildren(...previews);
+  slot.replaceChildren(...previews);
+
+}
+
+function renderSeroRelated() {
+  document.querySelector("[data-sero-episode-back]").textContent = (relatedLinkLabels[activeLanguage] || relatedLinkLabels.ko)[0];
+  document.querySelectorAll("[data-related-title], [data-sero-episode-title]").forEach(node => {
+    node.textContent = document.getElementById("episode-title-" + (node.dataset.relatedTitle || "6")).textContent;
   });
+  document.querySelectorAll("[data-related-video], .sero-episode-links:has([data-sero-card-link])")
+    .forEach(slot => {
+      const character = slot.dataset.relatedVideo || "sero";
+      slot.dataset.relatedVideo = character;
+      renderRelatedNavigation(slot, relatedEpisodeRoutes[character].card, character);
+    });
+  document.querySelectorAll("[data-related-previews], [data-sero-related-card]").forEach(slot => {
+    const prefix = slot.dataset.relatedPreviews || "sero";
+    renderRelatedPreviews(slot, kmonCards.filter(({id}) => id.startsWith(prefix + "-")));
+  });
+  for (const cardKey of Object.keys(relatedCardRoutes)) {
+    const group = document.getElementById(cardKey + "-card-group");
+    if (!group) continue;
+    const navigation = document.createElement("div");
+    navigation.className = "sero-episode-links";
+    renderRelatedNavigation(navigation, cardKey);
+    group.appendChild(navigation);
+  }
 }
 window.kmonCardsReady=true;
 renderKmonCards();
