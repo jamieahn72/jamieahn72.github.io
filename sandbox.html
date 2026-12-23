@@ -865,7 +865,8 @@ section { padding:30px 20px; }
 .sero-related-card{display:grid;grid-template-columns:72px minmax(0,1fr);gap:12px;align-items:center;width:100%;padding:12px;font:inherit;text-align:start;cursor:pointer}
 .sero-related-card img{display:block;width:100%;border-radius:6px}
 .sero-related-card span{display:grid;gap:4px;overflow-wrap:anywhere}
-.sero-related-card small{font-size:.85em}
+.sero-related-card small{font-size:.85em;color:#333333}
+.sero-related-card .related-rarity{display:inline}
 .sero-episode-poster{position:relative;display:block}
 .sero-episode-play{position:absolute;inset:50% auto auto 50%;transform:translate(-50%,-50%);display:grid;place-items:center;width:56px;height:56px;border-radius:50%;background:rgba(0,0,0,.72);color:#fff;border:2px solid #fff;font-size:24px;padding-inline-start:3px}
 [data-sero-related-card],[data-related-previews]{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
@@ -4970,7 +4971,10 @@ function renderRelatedPreviews(slot, cards) {
       thumbnail.loading = "lazy";
       const copy = document.createElement("span");
       const name = document.createElement("strong");
-      name.textContent = character + " · " + rarity;
+      const tier = document.createElement("span");
+      tier.className = "related-rarity kmon-rarity-" + card.id.split("-").pop().toLowerCase();
+      tier.textContent = rarity;
+      name.append(document.createTextNode(character + " · "), tier);
       const ability = document.createElement("strong");
       ability.textContent = power;
       const summary = document.createElement("small");
