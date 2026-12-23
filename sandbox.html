@@ -867,6 +867,10 @@ section { padding:30px 20px; }
 .sero-related-card span{display:grid;gap:4px;overflow-wrap:anywhere}
 .sero-related-card small{font-size:.85em;color:#333333}
 .sero-related-card .related-rarity{display:inline}
+.kmon-collect-intro{text-align:center;grid-column:1/-1;margin:0 0 6px;padding:8px 4px}
+.kmon-collect-intro h3{margin:0 0 7px;color:var(--navy);font-size:18px;line-height:1.4;font-weight:800;word-break:keep-all}
+.kmon-collect-intro p{margin:0;color:#333333;font-size:13px;line-height:1.6;word-break:keep-all}
+.sero-related-card .kmon-collect-cta{display:block;color:var(--orange);font-size:13px;font-weight:800;margin-top:5px;padding-top:7px;border-top:1px solid #e8e8e8;text-align:center}
 .sero-episode-poster{position:relative;display:block}
 .sero-episode-play{position:absolute;inset:50% auto auto 50%;transform:translate(-50%,-50%);display:grid;place-items:center;width:56px;height:56px;border-radius:50%;background:rgba(0,0,0,.72);color:#fff;border:2px solid #fff;font-size:24px;padding-inline-start:3px}
 [data-sero-related-card],[data-related-previews]{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
@@ -4958,7 +4962,10 @@ function renderRelatedNavigation(container, cardKey, episodeKey) {
   container.hidden = !links.length;
 }
 
+const kmonCollectLabels = {"ko":["좋아하는 캐릭터를 나만의 카드로 소장하세요!","등급마다 다른 고유 능력을 가진 4종의 디지털 카드를 만나보세요.","카드 소장하기"],"en":["Collect your favorite characters!","Discover four digital cards, each with a unique ability.","Collect this card"],"zh":["收藏你喜爱的角色！","探索四种拥有独特能力的数字卡牌。","收藏卡牌"],"ja":["お気に入りのキャラクターをカードでコレクション！","異なる固有能力を持つ4種類のデジタルカードを見つけよう。","カードをコレクション"],"vi":["Sưu tầm nhân vật yêu thích của bạn!","Khám phá 4 thẻ kỹ thuật số với những năng lực riêng.","Sưu tầm thẻ"],"id":["Koleksi karakter favoritmu!","Temukan empat kartu digital dengan kemampuan unik.","Koleksi kartu"],"es":["¡Colecciona tus personajes favoritos!","Descubre cuatro cartas digitales con habilidades únicas.","Coleccionar carta"],"fr":["Collectionnez vos personnages préférés !","Découvrez quatre cartes numériques aux capacités uniques.","Collectionner la carte"],"de":["Sammle deine Lieblingscharaktere!","Entdecke vier digitale Karten mit einzigartigen Fähigkeiten.","Karte sammeln"],"pt":["Colecione seus personagens favoritos!","Descubra quatro cartas digitais com habilidades únicas.","Colecionar carta"]};
 function renderRelatedPreviews(slot, cards) {
+  const isBestiary = !!slot.closest('main.character-detail:not([id$="-episode-detail"])');
+  const labels = kmonCollectLabels[activeLanguage] || kmonCollectLabels.ko;
   const previews = cards.map(card => {
       const {character, rarity, image, power, description} = kmonTranslated(card);
       const button = document.createElement("button");
@@ -4980,10 +4987,27 @@ function renderRelatedPreviews(slot, cards) {
       const summary = document.createElement("small");
       summary.textContent = description;
       copy.append(name, ability, summary);
+      if (isBestiary) {
+        const cta = document.createElement("span");
+        cta.className = "kmon-collect-cta";
+        cta.textContent = labels[2] + " ›";
+        copy.append(cta);
+      }
       button.append(thumbnail, copy);
       return button;
     });
-  slot.replaceChildren(...previews);
+  if (isBestiary && previews.length) {
+    const intro = document.createElement("div");
+    intro.className = "kmon-collect-intro";
+    const heading = document.createElement("h3");
+    heading.textContent = labels[0];
+    const subtitle = document.createElement("p");
+    subtitle.textContent = labels[1];
+    intro.append(heading, subtitle);
+    slot.replaceChildren(intro, ...previews);
+  } else {
+    slot.replaceChildren(...previews);
+  }
 
 }
 
