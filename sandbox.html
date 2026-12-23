@@ -5023,6 +5023,10 @@ function renderSeroRelated() {
   document.querySelector("[data-sero-episode-back]").textContent = (relatedLinkLabels[activeLanguage] || relatedLinkLabels.ko)[0];
   document.querySelectorAll("[data-related-title], [data-sero-episode-title]").forEach(node => {
     node.textContent = document.getElementById("episode-title-" + (node.dataset.relatedTitle || "6")).textContent;
+    if (node.closest(".sero-episode-link")) {
+      const videoLabels = {ko:"에피소드 영상",en:"Episode Video",zh:"剧集视频",ja:"エピソード動画",vi:"Video tập phim",id:"Video Episode",es:"Vídeo del episodio",fr:"Vidéo de l’épisode",de:"Episodenvideo",pt:"Vídeo do episódio"};
+      node.textContent += " · " + (videoLabels[activeLanguage] || videoLabels.ko);
+    }
   });
   document.querySelectorAll("[data-related-video], .sero-episode-links:has([data-sero-card-link])")
     .forEach(slot => {
