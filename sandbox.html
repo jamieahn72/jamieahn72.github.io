@@ -3955,7 +3955,7 @@ async function kmonAuthenticatePi(automatic) {
     overlay.style.cssText = "position:fixed;inset:0;z-index:2147483647;background:#b9e2fa;display:flex;align-items:center;justify-content:center;overflow:hidden";
     overlay.setAttribute("role","status");
     overlay.setAttribute("aria-label","Pi Network Authentication. Logging in...");
-    overlay.innerHTML = '<img src="./kmon-auth-screen.webp" alt="Pi Network Authentication — Logging in..." style="width:100%;height:100%;object-fit:contain;display:block">';
+    overlay.innerHTML = '<img src="./kmon-auth-screen.webp" alt="Pi Network Authentication — Logging in..." style="width:100%;height:100%;object-fit:cover;object-position:center;display:block">';
     document.body.appendChild(overlay);
     try {
       await window.kmonPiReady;
