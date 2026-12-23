@@ -824,9 +824,12 @@ section { padding:30px 20px; }
 .episode-grid .episode-video { width:100%; margin:0; }
 .episode-item { min-width:0; }
 
-.sero-episode-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.sero-episode-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px;padding:8px;border:1px solid #cbd7e6;border-radius:12px;background:#edf3f9}
 .sero-episode-links-detail{width:min(100%,640px);margin-inline:auto}
-.sero-episode-links .detail-back{margin:0}
+.sero-episode-links a{display:flex;align-items:center;gap:8px;min-width:0;padding:7px;border-radius:8px;background:#fff;color:var(--navy);text-decoration:none;font-size:13px;font-weight:700;line-height:1.3;overflow-wrap:anywhere}
+.sero-episode-links a:hover,.sero-episode-links a:focus-visible{box-shadow:inset 0 0 0 2px #5276a5}
+.sero-episode-links img{flex:none;width:42px;height:50px;object-fit:contain;border-radius:5px}
+@media(max-width:380px){.sero-episode-links a{gap:5px;padding:5px;font-size:12px}.sero-episode-links img{width:32px;height:43px}}
 .sero-related{width:min(100%,640px);margin:22px auto;display:grid;gap:18px}
 .sero-episode-link,.sero-related-card{border:1px solid #d5dce6;border-radius:12px;background:#fff;color:var(--navy);text-decoration:none}
 .sero-episode-link{display:grid;overflow:hidden}
@@ -1348,8 +1351,14 @@ if (/Android/i.test(navigator.userAgent) &&
         </div>
         <h3 class="episode-title" id="episode-title-6">EP.06 세로</h3>
         <div class="sero-episode-links">
-      <a class="detail-back" href="#sero" data-sero-bestiary>세로 도감 보기</a>
-      <a class="detail-back" href="#card-collection-sero" data-sero-card-link>세로 카드 보기</a>
+      <a href="#sero">
+        <img src="sero_thumbnail_1.webp" alt="" loading="lazy">
+        <span data-sero-bestiary>세로 도감 보기</span>
+      </a>
+      <a href="#card-collection-sero">
+        <img src="sero_normal_thumbnail_1.png" alt="" loading="lazy">
+        <span data-sero-card-link>세로 카드 보기</span>
+      </a>
     </div>
       </article>
     </div>
@@ -1447,8 +1456,14 @@ if (/Android/i.test(navigator.userAgent) &&
     </video>
   </div>
   <div class="sero-episode-links sero-episode-links-detail">
-      <a class="detail-back" href="#sero" data-sero-bestiary>세로 도감 보기</a>
-      <a class="detail-back" href="#card-collection-sero" data-sero-card-link>세로 카드 보기</a>
+      <a href="#sero">
+        <img src="sero_thumbnail_1.webp" alt="" loading="lazy">
+        <span data-sero-bestiary>세로 도감 보기</span>
+      </a>
+      <a href="#card-collection-sero">
+        <img src="sero_normal_thumbnail_1.png" alt="" loading="lazy">
+        <span data-sero-card-link>세로 카드 보기</span>
+      </a>
     </div>
   <div class="sero-related"><div data-sero-related-card></div></div>
 </main>
