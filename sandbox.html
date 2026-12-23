@@ -7,7 +7,8 @@
 <title>KMON - Korean Monster Universe</title>
   <script src="https://sdk.minepi.com/pi-sdk.js"></script>
   <script>
-  Pi.init({ version: "2.0", sandbox: true });
+  window.kmonPiReady = Promise.resolve().then(() => window.Pi.init({ version: "2.0", sandbox: true }));
+  window.kmonPiReady.catch(() => {});
 </script>
 <style>
 * { box-sizing: border-box; }
@@ -3885,6 +3886,7 @@ function updatePiLoginButton(username) {
 }
 
 function clearPiLogin() {
+  sessionStorage.setItem("kmon_pi_signed_out", "1");
   sessionStorage.removeItem("pi_access_token");
   sessionStorage.removeItem("pi_username");
   sessionStorage.removeItem("pi_login_state");
@@ -3941,10 +3943,23 @@ if (piLoginButton) {
       return;
     }
 
+    await kmonAuthenticatePi(false);
+  });
+}
+
+async function kmonAuthenticatePi(automatic) {
+    if (piLoginButton.disabled) return;
     piLoginButton.disabled = true;
+    const overlay = document.createElement("div");
+    overlay.setAttribute("role", "status");
+    overlay.style.cssText = "position:fixed;inset:0;z-index:2147483647;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;color:#583B82;text-align:center;padding:24px";
+    overlay.innerHTML = '<strong style="font-size:22px">Pi Network Authentication</strong><span>Logging in...</span>';
+    document.body.appendChild(overlay);
     try {
+      await window.kmonPiReady;
       const pendingPayments = [];
-      const auth = await window.Pi.authenticate(["username", "payments"], payment => pendingPayments.push(payment));
+      await window.kmonPiReady;
+    const auth = await window.Pi.authenticate(["username", "payments"], payment => pendingPayments.push(payment));
       if (!auth?.accessToken || !auth?.user?.username) {
         throw new Error(kmonLocalizedNotice("인증 결과가 올바르지 않습니다."));
       }
@@ -3952,7 +3967,8 @@ if (piLoginButton) {
       sessionStorage.setItem("pi_access_token", auth.accessToken);
       sessionStorage.setItem("pi_username", user.username);
       updatePiLoginButton(user.username);
-      alert((pageTranslations[activeLanguage] || pageTranslations.ko).loginSuccess);
+      sessionStorage.removeItem("kmon_pi_signed_out");
+      if (!automatic) alert((pageTranslations[activeLanguage] || pageTranslations.ko).loginSuccess);
       try {
         await kmonCompletePendingPiPayments(pendingPayments, auth.accessToken);
       } catch {
@@ -3964,9 +3980,9 @@ if (piLoginButton) {
       console.error("Pi 로그인 오류:", error);
       alert(kmonLocalizedNotice("Pi 로그인에 실패했습니다. ") + (error?.message || kmonLocalizedNotice("Pi Browser와 앱 등록 설정을 확인해 주세요.")));
     } finally {
+      overlay.remove();
       piLoginButton.disabled = false;
     }
-  });
 }
 
 async function verifyPiToken(token) {
@@ -4017,6 +4033,10 @@ async function verifyPiToken(token) {
     }
   }
 
+  if (/PiBrowser/i.test(navigator.userAgent) && !sessionStorage.getItem("kmon_pi_signed_out") && piLoginButton) {
+    await kmonAuthenticatePi(true);
+    return;
+  }
   const savedAccessToken = sessionStorage.getItem("pi_access_token");
 
   if (savedAccessToken) {
