@@ -833,6 +833,14 @@ section { padding:30px 20px; }
 .sero-related-card img{display:block;width:100%;border-radius:6px}
 .sero-related-card span{display:grid;gap:4px;overflow-wrap:anywhere}
 .sero-related-card small{font-size:.85em}
+.sero-episode-poster{position:relative;display:block}
+.sero-episode-play{position:absolute;inset:50% auto auto 50%;transform:translate(-50%,-50%);display:grid;place-items:center;width:56px;height:56px;border-radius:50%;background:rgba(0,0,0,.72);color:#fff;border:2px solid #fff;font-size:24px;padding-inline-start:3px}
+[data-sero-related-card]{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.sero-related-card{align-content:start;min-width:0}
+@media(max-width:520px){
+  .sero-related-card{grid-template-columns:1fr;justify-items:center;text-align:center;padding:9px;gap:8px}
+  .sero-related-card img{width:min(100%,96px)}
+}
 
 .episode-title { margin:8px 0 0; font-size:14px; font-weight:700; color:#B75C12; }
 @media (max-width: 600px) { .episode-grid { grid-template-columns:1fr; } }
@@ -1504,7 +1512,10 @@ if (/Android/i.test(navigator.userAgent) &&
   <div class="character-gallery" id="sero-gallery"></div>
   <div class="sero-related">
     <a class="sero-episode-link" href="#episode-sero">
-      <img src="sero_vod_1_poster.webp" alt="" loading="lazy">
+      <span class="sero-episode-poster">
+        <img src="sero_vod_1_poster.webp" alt="" loading="lazy">
+        <span class="sero-episode-play" aria-hidden="true">▶</span>
+      </span>
       <strong data-sero-episode-title>EP.06 세로</strong>
     </a>
     <div data-sero-related-card></div>
@@ -4571,9 +4582,7 @@ function renderKmonCards(){
  collection.replaceChildren();groups.forEach((cards,name)=>{const section=document.createElement("section");section.className="kmon-collection-group";const h=document.createElement("h2");h.textContent=kmonTranslated(cards[0]).character;section.appendChild(h);const summary=document.createElement("p");summary.className="kmon-character-summary";summary.textContent=(kmonCharacterSummaries[activeLanguage]||kmonCharacterSummaries.ko)[cards[0].id.split("-")[0]]||"";if(summary.textContent)section.appendChild(summary);const rule=document.createElement("div");rule.className="kmon-character-divider";section.appendChild(rule);const grid=document.createElement("div");grid.className="kmon-card-grid";cards.forEach(card=>grid.appendChild(kmonCardNode(card)));section.appendChild(grid);collection.appendChild(section);});}
 }
 function renderSeroRelated() {
-  const card = kmonCards.find(({id}) => id === "sero-normal");
-  if (!card) return;
-  const {character, rarity, image, power, description} = kmonTranslated(card);
+  const cards = kmonCards.filter(({id}) => id.startsWith("sero-"));
   const labels = {
     ko:"세로 도감 보기", en:"View Sero’s bestiary entry", zh:"查看塞罗图鉴", ja:"セロの図鑑を見る", vi:"Xem mục về Sero trong bách khoa",
     id:"Lihat entri Sero", es:"Ver a Sero en el bestiario", fr:"Voir la fiche de Sero", de:"Seros Bestiarium-Eintrag ansehen", pt:"Ver Sero no bestiário"
@@ -4582,24 +4591,28 @@ function renderSeroRelated() {
   const title = document.getElementById("episode-title-6").textContent;
   document.querySelectorAll("[data-sero-episode-title]").forEach(node => { node.textContent = title; });
   document.querySelectorAll("[data-sero-related-card]").forEach(slot => {
-    const button = document.createElement("button");
-    button.type = "button";
-    button.className = "sero-related-card";
-    button.addEventListener("click", () => openKmonCard(card));
-    const thumbnail = document.createElement("img");
-    thumbnail.src = image;
-    thumbnail.alt = "";
-    thumbnail.loading = "lazy";
-    const copy = document.createElement("span");
-    const name = document.createElement("strong");
-    name.textContent = character + " · " + rarity;
-    const ability = document.createElement("strong");
-    ability.textContent = power;
-    const summary = document.createElement("small");
-    summary.textContent = description;
-    copy.append(name, ability, summary);
-    button.append(thumbnail, copy);
-    slot.replaceChildren(button);
+    const previews = cards.map(card => {
+      const {character, rarity, image, power, description} = kmonTranslated(card);
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "sero-related-card";
+      button.addEventListener("click", () => openKmonCard(card));
+      const thumbnail = document.createElement("img");
+      thumbnail.src = image;
+      thumbnail.alt = "";
+      thumbnail.loading = "lazy";
+      const copy = document.createElement("span");
+      const name = document.createElement("strong");
+      name.textContent = character + " · " + rarity;
+      const ability = document.createElement("strong");
+      ability.textContent = power;
+      const summary = document.createElement("small");
+      summary.textContent = description;
+      copy.append(name, ability, summary);
+      button.append(thumbnail, copy);
+      return button;
+    });
+    slot.replaceChildren(...previews);
   });
 }
 window.kmonCardsReady=true;
