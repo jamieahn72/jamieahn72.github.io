@@ -1410,6 +1410,17 @@ if (/Android/i.test(navigator.userAgent) &&
       </a>
     </div>
       </article>
+      <article class="episode-item" id="episode-extra-7" data-episode-extra hidden>
+        <h3 class="episode-title" id="episode-title-7">EP.07 드라큘라</h3>
+        <div class="episode-video" style="aspect-ratio: 20 / 11;">
+          <video controls playsinline preload="metadata" poster="dracula_vod_1_poster.webp">
+            <source src="dracula_vod_1.mp4" type="video/mp4">
+            브라우저에서 영상을 재생할 수 없습니다.
+          </video>
+        </div>
+        
+        <div class="sero-episode-links" data-related-video="dracula"></div>
+      </article>
     </div>
     <div class="more-monsters-wrap" id="episode-more-wrap"><a class="more-monsters-button" id="episode-more" href="#episodes">영상 더보기</a></div>
     <div class="detail-bottom" id="episode-back-wrap" hidden><a class="detail-back" id="episode-back" href="#videos">← 메인으로 돌아가기</a></div>
@@ -1587,6 +1598,20 @@ if (/Android/i.test(navigator.userAgent) &&
           </video>
         </div>
     <div class="sero-episode-links" data-related-video="jiangshi"></div>
+  </div>
+  
+</main>
+
+<main id="dracula-episode-detail" class="character-detail" style="display:none">
+  <div class="sero-video-panel sero-video-panel-detail">
+    <div class="detail-heading"><h1 data-related-title="7"></h1></div>
+    <div class="episode-video" style="aspect-ratio: 20 / 11;">
+          <video controls playsinline preload="none" poster="dracula_vod_1_poster.webp">
+            <source src="dracula_vod_1.mp4" type="video/mp4">
+            브라우저에서 영상을 재생할 수 없습니다.
+          </video>
+        </div>
+    <div class="sero-episode-links" data-related-video="dracula"></div>
   </div>
   
 </main>
@@ -1804,6 +1829,7 @@ if (/Android/i.test(navigator.userAgent) &&
     <p class="detail-intro">루마니아 흡혈귀 : 드라큘라</p>
   </div>
   <div class="character-gallery" id="dracula-gallery"></div>
+  <div class="sero-related"><a class="sero-episode-link" href="#episode-dracula"><strong data-related-title="7">EP.07 드라큘라 · 에피소드 영상</strong><span class="sero-episode-poster"><img src="dracula_vod_1_poster.webp" alt="" loading="lazy"><span class="sero-episode-play" aria-hidden="true">▶</span></span></a></div>
   <div class="detail-bottom"><a class="detail-back" href="#monster-index">← 도감으로 돌아가기</a></div>
 </main>
 
@@ -2404,7 +2430,7 @@ function applyTranslations(language) {
     pt: ["Fantasma da água", "Fantasma do ovo", "Monstro guloso"],
   };
   const names = episodeNames[language] || episodeNames.ko;
-  [...names, ...(language === "ko" ? ["체리", "강시", "세로"] : ["Chery", "Jiangshi", "Sero"])].forEach((name, index) => {
+  [...names, ...(language === "ko" ? ["체리", "강시", "세로", "드라큘라"] : ["Chery", "Jiangshi", "Sero", ({zh:"德古拉",ja:"ドラキュラ"})[language] || "Dracula"])].forEach((name, index) => {
     document.getElementById("episode-title-" + (index + 1)).textContent = "EP.0" + (index + 1) + " " + name;
   });
   const episodeMoreLabels = {"ko":"영상 더보기","en":"More Videos","zh":"查看更多视频","ja":"動画をもっと見る","vi":"Xem thêm video","id":"Lihat Video Lainnya","es":"Ver más videos","fr":"Voir plus de vidéos","de":"Weitere Videos","pt":"Ver mais vídeos"};
@@ -3772,6 +3798,7 @@ function updatePage() {
     "#episode-chery":"chery-episode-detail",
     "#episode-jiangshi":"jiangshi-episode-detail",
     "#episode-sero":"sero-episode-detail",
+    "#episode-dracula":"dracula-episode-detail",
     "#chesy":"chesy-detail",
     "#chery":"chery-detail",
     "#chemi":"chemi-detail",
@@ -3802,6 +3829,7 @@ function updatePage() {
     document.getElementById("chery-episode-detail").style.display = "none";
     document.getElementById("jiangshi-episode-detail").style.display = "none";
     document.getElementById("sero-episode-detail").style.display = "none";
+    document.getElementById("dracula-episode-detail").style.display = "none";
     document.getElementById("chesy-detail").style.display = "none";
     document.getElementById("chery-detail").style.display = "none";
     document.getElementById("chemi-detail").style.display = "none";
@@ -3852,6 +3880,7 @@ function updatePage() {
   document.getElementById("chery-episode-detail").style.display = selectedPage === "chery-episode-detail" ? "block" : "none";
   document.getElementById("jiangshi-episode-detail").style.display = selectedPage === "jiangshi-episode-detail" ? "block" : "none";
   document.getElementById("sero-episode-detail").style.display = selectedPage === "sero-episode-detail" ? "block" : "none";
+    document.getElementById("dracula-episode-detail").style.display = selectedPage === "dracula-episode-detail" ? "block" : "none";
   document.getElementById("chesy-detail").style.display = selectedPage === "chesy-detail" ? "block" : "none";
   document.getElementById("chery-detail").style.display = selectedPage === "chery-detail" ? "block" : "none";
   document.getElementById("chemi-detail").style.display = selectedPage === "chemi-detail" ? "block" : "none";
@@ -4934,7 +4963,7 @@ const seroCardNavigation = document.getElementById("sero-card-navigation");
 
 
 const relatedCardRoutes = {"sero":"sero","chery":"chery","chemi":"chemi","egg":"egg","dumboo":"dumboo","water":"water_ghost","ddbo":"ddboaq","dongja":"dong_boy","dongnyeo":"dong_girl","bbebbe":"bbeaq","chesy":"chesy","geuseundae":"geuseundae","dokkaebi":"dokkaebi","gumiho":"gumiho"};
-const relatedEpisodeRoutes = {"water_ghost":{"card":"water","number":1},"egg":{"card":"egg","number":2},"ddboaq":{"card":"ddbo","number":3},"chery":{"card":"chery","number":4},"jiangshi":{"card":"","number":5},"sero":{"card":"sero","number":6}};
+const relatedEpisodeRoutes = {"water_ghost":{"card":"water","number":1},"egg":{"card":"egg","number":2},"ddboaq":{"card":"ddbo","number":3},"chery":{"card":"chery","number":4},"jiangshi":{"card":"","number":5},"sero":{"card":"sero","number":6},"dracula":{"card":"","number":7}};
 const relatedLinkLabels = {"ko":["도감 보기","카드 보기"],"en":["View bestiary","View cards"],"zh":["查看图鉴","查看卡牌"],"ja":["図鑑を見る","カードを見る"],"vi":["Xem bách khoa","Xem thẻ"],"id":["Lihat entri","Lihat kartu"],"es":["Ver bestiario","Ver cartas"],"fr":["Voir la fiche","Voir les cartes"],"de":["Eintrag ansehen","Karten ansehen"],"pt":["Ver bestiário","Ver cartas"]};
 const relatedWatchLabels = {
     ko:"영상 보기", en:"Watch video", zh:"观看视频", ja:"動画を見る", vi:"Xem video",
