@@ -1182,6 +1182,37 @@ if (/Android/i.test(navigator.userAgent) &&
 </script>
 <link rel="preload" as="image" href="./kmon-auth-bg.png">
 <link rel="preload" as="image" href="./kmon-auth-logo.webp">
+<style>
+@media(max-width:600px){
+ .bottom-nav a{min-width:0;text-align:center;overflow-wrap:anywhere;padding-inline:2px}
+ .bottom-nav a span:last-child{max-width:100%;line-height:1.25}
+ .detail-back,.kmon-collection-back,.more-monsters-button,.sero-buy-button{max-width:100%;white-space:normal;overflow-wrap:anywhere;text-align:center}
+ .bestiary-toolbar-actions{flex-wrap:wrap}
+ .bestiary-toolbar .pi-login-button{min-width:0;max-width:100%;overflow-wrap:anywhere;white-space:normal}
+ .bestiary-title .title-text{white-space:normal;overflow-wrap:anywhere}
+}
+.kmon-media-retry{display:block;margin:8px auto;padding:7px 12px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--navy);font:inherit;font-size:12px;cursor:pointer;max-width:100%;white-space:normal}
+</style>
+<script>
+(function(){
+ const labels={ko:"다시 불러오기",en:"Retry loading",zh:"重新加载",ja:"再読み込み",vi:"Tải lại",id:"Muat ulang",es:"Volver a cargar",fr:"Recharger",de:"Erneut laden",pt:"Carregar novamente"};
+ document.addEventListener("error",function(e){
+   const media=e.target;
+   if (!(media instanceof HTMLImageElement || media instanceof HTMLVideoElement) || !media.parentElement || media.closest("#intro-screen,[role=status]")) return;
+   if (media.nextElementSibling?.classList.contains("kmon-media-retry")) return;
+   const button=document.createElement("button");
+   button.type="button";button.className="kmon-media-retry";
+   button.textContent=labels[document.documentElement.lang]||labels.en;
+   button.addEventListener("click",function(event){
+     event.preventDefault();event.stopPropagation();button.remove();
+     if(media instanceof HTMLVideoElement){media.load();return;}
+     const src=media.getAttribute("src");if(!src)return;
+     media.removeAttribute("src");media.setAttribute("src",src);
+   });
+   media.after(button);
+ },true);
+})();
+</script>
 </head>
 <body class="intro-active">
 
@@ -1300,42 +1331,42 @@ if (/Android/i.test(navigator.userAgent) &&
     <div class="cards">
       <article class="card">
         <a class="card-link" href="#sero">
-          <div class="card-art"><img src="sero_thumbnail_1.webp" alt="세로(Sero)"></div>
+          <div class="card-art"><img loading="lazy" decoding="async" src="sero_thumbnail_1.webp" alt="세로(Sero)"></div>
           <h3>세로(Sero)</h3>
           <p>Kmon팀의 리더(저승사자)</p>
         </a>
       </article>
       <article class="card">
         <a class="card-link" href="#chesy">
-          <div class="card-art"><img src="chesy_thumbnail_1.webp" alt="체시(Chesy)"></div>
+          <div class="card-art"><img loading="lazy" decoding="async" src="chesy_thumbnail_1.webp" alt="체시(Chesy)"></div>
           <h3>체시(Chesy)</h3>
           <p>Kmon팀소속, 세자매의 맏언니(처녀귀신)</p>
         </a>
       </article>
       <article class="card">
         <a class="card-link" href="#chery">
-          <div class="card-art"><img src="chery_thumbnail_1.webp" alt="체리(Chery)"></div>
+          <div class="card-art"><img loading="lazy" decoding="async" src="chery_thumbnail_1.webp" alt="체리(Chery)"></div>
           <h3>체리(Chery)</h3>
           <p>Kmon 캐릭터</p>
         </a>
       </article>
       <article class="card">
         <a class="card-link" href="#chemi">
-          <div class="card-art"><img src="chemi_thumbnail_1.webp" alt="체미(Chemi)"></div>
+          <div class="card-art"><img loading="lazy" decoding="async" src="chemi_thumbnail_1.webp" alt="체미(Chemi)"></div>
           <h3>체미(Chemi)</h3>
           <p>Kmon팀소속, 세자매의 막내(처녀귀신)</p>
         </a>
       </article>
       <article class="card">
         <a class="card-link" href="#dumboo">
-          <div class="card-art"><img src="dumboo_thumbnail_1.webp" alt="덤부(Dumboo)"></div>
+          <div class="card-art"><img loading="lazy" decoding="async" src="dumboo_thumbnail_1.webp" alt="덤부(Dumboo)"></div>
           <h3>덤부(Dumboo)</h3>
           <p>Kmon팀소속, 몽달귀신(총각귀신)</p>
         </a>
       </article>
       <article class="card">
         <a class="card-link" href="#ddboaq">
-          <div class="card-art"><img src="ddboaq_thumbnail_1.webp" alt="뚱보아귀(Hungry Monster)"></div>
+          <div class="card-art"><img loading="lazy" decoding="async" src="ddboaq_thumbnail_1.webp" alt="뚱보아귀(Hungry Monster)"></div>
           <h3>뚱보아귀(Hungry Monster)</h3>
           <p>악귀 : 뚱보아귀</p>
         </a>
@@ -1354,7 +1385,7 @@ if (/Android/i.test(navigator.userAgent) &&
       <article class="episode-item">
     <h3 class="episode-title" id="episode-title-1">EP.01 물귀신</h3>
         <div class="episode-video" style="aspect-ratio: 20 / 11;">
-      <video controls playsinline preload="metadata" poster="water-ghost-final-mix-poster.webp">
+      <video controls playsinline preload="none" poster="water-ghost-final-mix-poster.webp">
         <source src="water-ghost-final-mix.mp4" type="video/mp4">
         브라우저에서 영상을 재생할 수 없습니다.
       </video>
@@ -1365,7 +1396,7 @@ if (/Android/i.test(navigator.userAgent) &&
       <article class="episode-item">
         <h3 class="episode-title" id="episode-title-2">EP.02 달걀귀신</h3>
         <div class="episode-video">
-          <video controls playsinline preload="metadata" poster="eggghost_vod_4-poster.webp">
+          <video controls playsinline preload="none" poster="eggghost_vod_4-poster.webp">
             <source src="eggghost_vod_4.mp4" type="video/mp4">
             브라우저에서 영상을 재생할 수 없습니다.
           </video>
@@ -1376,7 +1407,7 @@ if (/Android/i.test(navigator.userAgent) &&
       <article class="episode-item" id="episode-extra-3" data-episode-extra hidden>
     <h3 class="episode-title" id="episode-title-3">EP.03 뚱보아귀</h3>
         <div class="episode-video">
-      <video controls playsinline preload="metadata" poster="ddboaq_vod_1-poster.webp">
+      <video controls playsinline preload="none" poster="ddboaq_vod_1-poster.webp">
         <source src="ddboaq_vod_2.mp4" type="video/mp4">
         브라우저에서 영상을 재생할 수 없습니다.
       </video>
@@ -1387,7 +1418,7 @@ if (/Android/i.test(navigator.userAgent) &&
       <article class="episode-item" id="episode-extra-4" data-episode-extra hidden>
         <h3 class="episode-title" id="episode-title-4">EP.04 체리</h3>
         <div class="episode-video">
-          <video controls playsinline preload="metadata" poster="chery_vod_1_poster.webp">
+          <video controls playsinline preload="none" poster="chery_vod_1_poster.webp">
             <source src="chery_vod_1.mp4" type="video/mp4">
             브라우저에서 영상을 재생할 수 없습니다.
           </video>
@@ -1398,7 +1429,7 @@ if (/Android/i.test(navigator.userAgent) &&
       <article class="episode-item" id="episode-extra-5" data-episode-extra hidden>
         <h3 class="episode-title" id="episode-title-5">EP.05 강시</h3>
         <div class="episode-video" style="aspect-ratio: 20 / 11;">
-          <video controls playsinline preload="metadata" poster="jiangshi_vod_1_poster.webp">
+          <video controls playsinline preload="none" poster="jiangshi_vod_1_poster.webp">
             <source src="jiangshi_vod_1.mp4" type="video/mp4">
             브라우저에서 영상을 재생할 수 없습니다.
           </video>
@@ -1409,7 +1440,7 @@ if (/Android/i.test(navigator.userAgent) &&
       <article class="episode-item sero-video-panel" id="episode-extra-6" data-episode-extra hidden>
         <h3 class="episode-title" id="episode-title-6">EP.06 세로</h3>
         <div class="episode-video" style="aspect-ratio: 20 / 11;">
-          <video controls playsinline preload="metadata" poster="sero_vod_1_poster.webp">
+          <video controls playsinline preload="none" poster="sero_vod_1_poster.webp">
             <source src="sero_vod_1.mp4" type="video/mp4">
             브라우저에서 영상을 재생할 수 없습니다.
           </video>
@@ -1426,7 +1457,7 @@ if (/Android/i.test(navigator.userAgent) &&
       <article class="episode-item" id="episode-extra-7" data-episode-extra hidden>
         <h3 class="episode-title" id="episode-title-7">EP.07 드라큘라</h3>
         <div class="episode-video" style="aspect-ratio: 20 / 11;">
-          <video controls playsinline preload="metadata" poster="dracula_vod_1_poster.webp">
+          <video controls playsinline preload="none" poster="dracula_vod_1_poster.webp">
             <source src="dracula_vod_1.mp4" type="video/mp4">
             브라우저에서 영상을 재생할 수 없습니다.
           </video>
@@ -1476,7 +1507,7 @@ if (/Android/i.test(navigator.userAgent) &&
   <div id="sero-card-modal" class="sero-modal">
     <div class="sero-modal-content">
       <button type="button" id="sero-card-close" class="sero-modal-close">×</button>
-      <div class="sero-modal-card-art"><img src="sero_legend_thumbnail_1.webp" alt="세로 LEGEND 카드 미리보기"><p class="sero-card-preview-note">※ 카드 이미지는 미리보기용입니다.</p></div>
+      <div class="sero-modal-card-art"><img loading="lazy" decoding="async" src="sero_legend_thumbnail_1.webp" alt="세로 LEGEND 카드 미리보기"><p class="sero-card-preview-note">※ 카드 이미지는 미리보기용입니다.</p></div>
       <h2>세로 (Sero)</h2>
       <p class="sero-modal-rarity">LEGEND</p>
       <h3>절대 소유물 수호</h3>
@@ -1962,7 +1993,7 @@ async function createGallery(galleryId, images, description, loadManifest = true
     const image = document.createElement("img");
     image.src = fileName;
     image.alt = "캐릭터 이미지 " + (index + 1);
-    image.loading = "lazy";
+    image.loading = "lazy"; image.decoding = "async";
     gallery.appendChild(image);
 
     if (index === 0 && description) {
@@ -2046,7 +2077,7 @@ function renderMonsterIndex(page=1) {
     const image = document.createElement("img");
     image.src = monster.thumbnail;
     image.alt = localizedMonster[0];
-    image.loading = "lazy";
+    image.loading = "lazy"; image.decoding = "async";
     art.appendChild(image);
     const title = document.createElement("h3");
     title.textContent = localizedMonster[0];
@@ -3802,8 +3833,27 @@ if (hasEnteredKmon || returningFromWorld || (existingPageHash && existingPageHas
 }
 
 /* 페이지 전환 */
+// Remember list positions within this document, without changing shared URLs.
+const kmonListScroll = new Map();
+let kmonRenderedHash = null;
+let kmonLastScroll = 0;
+let kmonRestoreFrame = 0;
+const kmonIsList = hash => /^(#monster-index|#episodes|#bestiary|#videos|#cards|#card-collection(?:-[a-z]+)?)$/.test(hash || "");
+if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+window.addEventListener("scroll", () => {
+  if (kmonRenderedHash === location.hash) kmonLastScroll = window.scrollY;
+}, {passive:true});
+document.addEventListener("click", event => {
+  const link = event.target.closest?.('a[href^="#"]');
+  if (link && kmonIsList(kmonRenderedHash)) kmonLastScroll = window.scrollY;
+}, true);
 function updatePage() {
   const hash = window.location.hash;
+  const previousHash = kmonRenderedHash;
+  const changed = previousHash !== hash;
+  if (changed && kmonIsList(previousHash)) kmonListScroll.set(previousHash, kmonLastScroll);
+  kmonRenderedHash = hash;
+  if (kmonRestoreFrame) cancelAnimationFrame(kmonRestoreFrame);
   const pages = {
     "#sero":"sero-detail",
     "#episode-water_ghost":"water_ghost-episode-detail",
@@ -3914,7 +3964,16 @@ function updatePage() {
   document.getElementById("page-footer").style.display = (isDetailPage || isIndexPage || isCardCollection) ? "none" : "block";
   document.getElementById("bottom-nav").style.display = (isDetailPage || isIndexPage || isCardCollection) ? "none" : "grid";
   if (isIndexPage) renderMonsterIndex(monsterIndexPage);
-  if (cardGroup || hash === "#bestiary" || hash === "#cards" || hash === "#videos" || hash === "#signal") {
+  if (changed && kmonIsList(hash) && kmonListScroll.has(hash)) {
+    const position = kmonListScroll.get(hash);
+    kmonRestoreFrame = requestAnimationFrame(() => {
+      if (location.hash !== hash) return;
+      window.scrollTo({top:position,left:0,behavior:"instant"});
+      kmonLastScroll = window.scrollY;
+    });
+  } else if (!changed) {
+    return;
+  } else if (cardGroup || hash === "#bestiary" || hash === "#cards" || hash === "#videos" || hash === "#signal") {
     requestAnimationFrame(() => {
       const section = document.querySelector(cardGroup ? "#" + cardGroup + "-card-group" : hash);
       if (section) section.scrollIntoView({block:"start",behavior:"instant"});
@@ -5236,7 +5295,7 @@ function renderKmonFollows() {
     const image = document.createElement("img");
     image.src = monster.thumbnail;
     image.alt = "";
-    image.loading = "lazy";
+    image.loading = "lazy"; image.decoding = "async";
     const name = document.createElement("span");
     name.textContent = localized[index]?.[0] || monster.name;
     const episode = relatedEpisodeRoutes[key];
