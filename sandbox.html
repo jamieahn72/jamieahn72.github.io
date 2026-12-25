@@ -1213,7 +1213,9 @@ if (/Android/i.test(navigator.userAgent) &&
  },true);
 })();
 </script>
-</head>
+<style>
+#my-kmon-page{padding:24px 20px 40px;color:var(--text)}#my-kmon-page h1{color:var(--navy);font-size:30px;margin:24px 0 16px}#my-user{font-size:20px;overflow-wrap:anywhere}.my-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:18px 0 24px}.my-stats>a,.my-stats>button,#my-kmon-page details,.my-menu{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px;color:var(--text);font:inherit}.my-stats>a,.my-stats>button{text-align:center;min-width:0;overflow-wrap:anywhere;cursor:pointer}.my-stats span{display:block;font-size:12px;color:var(--muted)}.my-stats strong{display:block;color:var(--navy);font-size:22px;margin-top:6px}#my-kp{color:var(--orange)}#my-kmon-page details,.my-menu{margin:10px 0;display:block}#my-kmon-page summary{font-weight:800;color:var(--navy);cursor:pointer;overflow-wrap:anywhere}#my-collection{background:transparent;border:0;padding:0}#my-cards details{padding:12px}#my-controls{display:flex;gap:8px;margin:12px 0}#my-controls>*{font:inherit;color:var(--navy);background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:8px;min-width:0}.my-card-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:12px}.my-card-grid button{border:0;background:none;padding:0;min-width:0;cursor:pointer;font:inherit}.my-card-grid img{width:100%;display:block;border-radius:5px;aspect-ratio:5/7;object-fit:cover}.my-card-grid small{display:block;font-size:clamp(8px,2.4vw,12px);font-weight:800;overflow-wrap:anywhere;margin-top:5px}.my-card-grid .unowned img{filter:grayscale(1);opacity:.25}.my-menu{font-weight:700;color:var(--navy)}#my-logout{display:block;margin:24px auto;background:var(--panel);cursor:pointer}#my-status{font-size:13px;color:var(--muted)}#my-favorites-list a{display:flex;align-items:center;gap:10px;margin-top:10px}#my-favorites-list img{width:48px;border-radius:8px}
+</style></head>
 <body class="intro-active">
 
 <!-- 인트로 -->
@@ -1542,6 +1544,17 @@ if (/Android/i.test(navigator.userAgent) &&
 
 </main>
 
+<main id="my-kmon-page" style="display:none">
+<a class="kmon-collection-back" href="#world" id="my-back">← 메인으로 돌아가기</a>
+<h1>MY <span style="color:var(--orange)">KMON</span></h1>
+<h2 id="my-user"></h2>
+<div class="my-stats"><a href="./attendance-test.html?v=20261114-session"><span id="my-kp-label"></span><strong id="my-kp">—</strong></a><button id="my-count-link"><span id="my-count-label"></span><strong id="my-count">—</strong></button><button id="my-fav-link"><span id="my-fav-label"></span><strong id="my-fav-count">—</strong></button></div>
+<details id="my-collection" open><summary id="my-collection-title"></summary><div id="my-controls"><select id="my-sort"><option value="character"></option><option value="rarity"></option></select><button id="my-refresh"></button></div><p id="my-status" role="status"></p><div id="my-cards"></div><a class="kmon-collection-back" href="#card-collection" id="my-all"></a></details>
+<details id="my-favorites"><summary id="my-favorites-title"></summary><div id="my-favorites-list"></div></details>
+<a class="my-menu" href="#signal">✦ <span id="my-signal">KMON SIGNAL</span> ›</a>
+<a class="my-menu" href="./attendance-test.html?v=20261114-session">▣ <span id="my-attendance"></span> ›</a>
+<button id="my-logout" class="kmon-collection-back"></button>
+</main>
 <!-- KMON 전체 디지털 카드 컬렉션 -->
 <main id="card-collection-page">
   <a class="kmon-collection-back" href="#world">← 메인으로 돌아가기</a>
@@ -3884,6 +3897,7 @@ function updatePage() {
   const isDetailPage = selectedPage !== null;
 
   if (document.body.classList.contains("intro-active")) {
+    document.getElementById("my-kmon-page").style.display = "none";
     document.getElementById("home-page").style.display = "none";
     document.getElementById("episode-list-page").style.display = "none";
     document.getElementById("sero-detail").style.display = "none";
@@ -3933,7 +3947,10 @@ function updatePage() {
   document.getElementById("episode-more-wrap").hidden = isEpisodeList;
   document.getElementById("episode-back-top-wrap").hidden = !isEpisodeList;
   document.getElementById("episode-back-wrap").hidden = !isEpisodeList;
-  const showHome = !isDetailPage && !isIndexPage && !isCardCollection && !isEpisodeList;
+  const isMyKmon = hash === "#my-kmon" && !!sessionStorage.getItem("pi_access_token");
+  document.getElementById("my-kmon-page").style.display = isMyKmon ? "block" : "none";
+  if (isMyKmon && changed) window.dispatchEvent(new Event("kmon-my-open"));
+  const showHome = !isDetailPage && !isIndexPage && !isCardCollection && !isEpisodeList && !isMyKmon;
   document.getElementById("home-page").style.display = showHome ? "block" : "none";
   document.getElementById("monster-index-page").style.display = isIndexPage ? "block" : "none";
   document.getElementById("card-collection-page").style.display = isCardCollection ? "block" : "none";
@@ -3997,7 +4014,7 @@ function updatePiLoginButton(username) {
   const t = pageTranslations[activeLanguage] || pageTranslations.ko;
   piLoginButton.textContent = username ? "@" + username : t.piLogin;
   piLoginButton.title = username
-    ? "@" + username + " · " + t.logoutConfirm
+    ? "@" + username + " · MY KMON"
     : t.piLoginTitle;
 }
 
@@ -4013,10 +4030,7 @@ if (piLoginButton) {
   piLoginButton.addEventListener("click", async () => {
     const savedToken = sessionStorage.getItem("pi_access_token");
     if (savedToken) {
-      if (confirm((pageTranslations[activeLanguage] || pageTranslations.ko).logoutConfirm)) {
-        clearPiLogin();
-        alert((pageTranslations[activeLanguage] || pageTranslations.ko).logoutAlert);
-      }
+      location.hash = "#my-kmon";
       return;
     }
 
@@ -5482,5 +5496,30 @@ copy.appendChild(detail);wrap.append(thumb,copy);box.appendChild(wrap)}box.hidde
  new MutationObserver(refresh).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});refresh();
 })();
 </script>
-</body>
+<script>
+(function(){
+const $=id=>document.getElementById(id);
+const labels={
+ko:["보유 KP","소장 카드","찜한 캐릭터","나의 카드 컬렉션","캐릭터별","등급별","다시 확인","전체 카드 보기","출석 및 KP","로그아웃","확인 중…","일부 정보를 확인하지 못했습니다.","소장한 카드가 없습니다."],
+en:["KP balance","Owned cards","Favorites","My card collection","By character","By rarity","Refresh","View all cards","Attendance & KP","Log out","Loading…","Some information could not be verified.","No owned cards."],
+zh:["KP余额","已收藏卡牌","收藏角色","我的卡牌收藏","按角色","按等级","刷新","查看全部卡牌","签到与KP","退出登录","加载中…","部分信息无法验证。","暂无卡牌。"],
+ja:["保有KP","所持カード","お気に入り","マイカードコレクション","キャラクター別","レア度別","更新","全カードを見る","出席とKP","ログアウト","確認中…","一部の情報を確認できません。","所持カードはありません。"],
+vi:["Số dư KP","Thẻ sở hữu","Yêu thích","Bộ sưu tập của tôi","Theo nhân vật","Theo độ hiếm","Làm mới","Xem tất cả thẻ","Điểm danh & KP","Đăng xuất","Đang tải…","Không thể xác minh một số thông tin.","Chưa có thẻ."],
+id:["Saldo KP","Kartu dimiliki","Favorit","Koleksi kartu saya","Menurut karakter","Menurut kelangkaan","Muat ulang","Lihat semua kartu","Kehadiran & KP","Keluar","Memuat…","Sebagian informasi tidak dapat diverifikasi.","Belum ada kartu."],
+es:["Saldo KP","Cartas propias","Favoritos","Mi colección","Por personaje","Por rareza","Actualizar","Ver todas las cartas","Asistencia y KP","Cerrar sesión","Cargando…","No se pudo verificar parte de la información.","Sin cartas."],
+fr:["Solde KP","Cartes détenues","Favoris","Ma collection","Par personnage","Par rareté","Actualiser","Voir toutes les cartes","Présence et KP","Déconnexion","Chargement…","Certaines informations sont indisponibles.","Aucune carte."],
+de:["KP-Guthaben","Eigene Karten","Favoriten","Meine Sammlung","Nach Figur","Nach Seltenheit","Aktualisieren","Alle Karten ansehen","Anwesenheit & KP","Abmelden","Laden…","Einige Angaben konnten nicht geprüft werden.","Keine Karten."],
+pt:["Saldo KP","Cartas próprias","Favoritos","Minha coleção","Por personagem","Por raridade","Atualizar","Ver todas as cartas","Presença e KP","Sair","Carregando…","Não foi possível verificar algumas informações.","Nenhuma carta."]};
+let owned=new Set(), verified=false, serial=0;
+const t=()=>labels[activeLanguage]||labels.en;
+function render(){
+const l=t();["my-kp-label","my-count-label","my-fav-label","my-collection-title"].forEach((id,i)=>$(id).textContent=l[i]);$("my-sort").options[0].textContent=l[4];$("my-sort").options[1].textContent=l[5];["my-refresh","my-all","my-attendance","my-logout"].forEach((id,i)=>$(id).textContent=l[i+6]);$("my-favorites-title").textContent=l[2];$("my-user").textContent="@"+(sessionStorage.getItem("pi_username")||"");$("my-back").textContent=document.querySelector("#card-collection-page .kmon-collection-back").textContent;
+$("my-fav-count").textContent=kmonFollowed.size;const fav=$("my-favorites-list");fav.replaceChildren();for(const {monster,index,key} of kmonFollowTargets){if(!kmonFollowed.has(key))continue;const a=document.createElement("a");a.href=monster.hash;const img=document.createElement("img");img.src=monster.thumbnail;img.alt="";img.loading="lazy";a.append(img,(pageTranslations[activeLanguage]||pageTranslations.ko).monsters[index]?.[0]||monster.name);fav.append(a);}
+const root=$("my-cards");const open=new Set([...root.querySelectorAll("details[open]")].map(d=>d.dataset.key));root.replaceChildren();const groups=new Map();const byRarity=$("my-sort").value==="rarity";for(const c of kmonCards){const key=byRarity?c.rarity:c.character;if(!groups.has(key))groups.set(key,[]);groups.get(key).push(c);}for(const [key,cards] of groups){const count=cards.filter(c=>owned.has(c.id)).length;if(!count)continue;const d=document.createElement("details");d.dataset.key=key;d.open=open.has(key);d.ontoggle=()=>{try{sessionStorage.setItem("my-kmon-open-"+key,d.open?"1":"0")}catch{}};if(sessionStorage.getItem("my-kmon-open-"+key)==="1")d.open=true;const sum=document.createElement("summary");sum.textContent=(byRarity?key:kmonTranslated(cards[0]).character)+" · "+count+" / "+cards.length;const grid=document.createElement("div");grid.className="my-card-grid";for(const c of cards){const b=document.createElement("button");b.type="button";if(!owned.has(c.id))b.className="unowned";const img=document.createElement("img");img.src=c.image;img.loading="lazy";img.alt=kmonTranslated(c).character+" "+c.rarity;const label=document.createElement("small");label.className="kmon-rarity-"+c.rarity.toLowerCase();label.textContent=byRarity?kmonTranslated(c).character:c.rarity;b.append(img,label);b.onclick=()=>openKmonCard(c);grid.append(b);}d.append(sum,grid);root.append(d);}
+$("my-count").textContent=verified?owned.size:"—";if(verified&&!owned.size)root.textContent=l[12];
+}
+async function load(){const token=sessionStorage.getItem("pi_access_token");if(!token)return;const n=++serial;owned=new Set();verified=false;$("my-kp").textContent="—";render();$("my-status").textContent=t()[10];const read=async url=>{const r=await fetch(url,{headers:{Authorization:"Bearer "+token},cache:"no-store",signal:AbortSignal.timeout(12000)});if(!r.ok)throw Error();return r.json()};const [kp,pi,balance]=await Promise.allSettled([read(KMON_POINTS_SERVER+"/cards"),read(KMON_PAYMENT_SERVER+"/api/my-cards"),read(KMON_POINTS_SERVER+"/checkin")]);if(n!==serial||token!==sessionStorage.getItem("pi_access_token"))return;const a=kp.value?.cards,b=pi.value?.cards;verified=Array.isArray(a)&&pi.value?.success===true&&Array.isArray(b);if(Array.isArray(a))a.forEach(c=>owned.add(c.card_id));if(pi.value?.success&&Array.isArray(b))b.forEach(id=>owned.add(id));const bal=balance.value;if(bal?.username===sessionStorage.getItem("pi_username")&&bal.network==="testnet"&&Number.isSafeInteger(bal.balance))$("my-kp").textContent=bal.balance.toLocaleString();$("my-status").textContent=verified&&$("my-kp").textContent!=="—"?"":t()[11];render();}
+$("my-sort").onchange=render;$("my-refresh").onclick=load;$("my-count-link").onclick=()=>{$("my-collection").open=true;$("my-collection").scrollIntoView()};$("my-fav-link").onclick=()=>{$("my-favorites").open=true;$("my-favorites").scrollIntoView()};$("my-logout").onclick=()=>{const l=pageTranslations[activeLanguage]||pageTranslations.ko;if(confirm(l.logoutConfirm)){serial++;owned.clear();clearPiLogin();location.hash="#world";alert(l.logoutAlert);}};window.addEventListener("kmon-my-open",load);new MutationObserver(()=>{if(location.hash==="#my-kmon")render()}).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});if(location.hash==="#my-kmon")load();
+})();
+</script></body>
 </html>
