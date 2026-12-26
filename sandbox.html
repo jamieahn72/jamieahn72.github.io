@@ -3688,7 +3688,7 @@ function applyPageTranslations(language) {
   activeLanguage = pageTranslations[language] ? language : "ko";
   const attendance = document.querySelector(".kmon-attendance-link");
   if (attendance) {
-    const labels = {ko:"출석체크",en:"Check-in",zh:"签到",ja:"出席確認",vi:"Điểm danh",id:"Presensi",es:"Registro diario",fr:"Pointage",de:"Check-in",pt:"Registro diário"};
+    const labels = {"ko":"출석 체크","en":"Check-in","id":"Presensi","es":"Registro diario","fr":"Présence","de":"Check-in","pt":"Check-in","zh":"每日签到","ja":"出席チェック","vi":"Điểm danh"};
     attendance.textContent = labels[activeLanguage];
     attendance.setAttribute("aria-label", labels[activeLanguage]);
   }
@@ -5574,16 +5574,16 @@ copy.appendChild(detail);wrap.append(thumb,copy);box.appendChild(wrap)}box.hidde
 (function(){
 const $=id=>document.getElementById(id);
 const labels={
-ko:["보유 KP","소장 카드","찜한 캐릭터","나의 카드 컬렉션","캐릭터별","등급별","다시 확인","전체 카드 보기","출석 및 KP","로그아웃","확인 중…","일부 정보를 확인하지 못했습니다.","소장한 카드가 없습니다."],
-en:["KP balance","Owned cards","Favorites","My card collection","By character","By rarity","Refresh","View all cards","Attendance & KP","Log out","Loading…","Some information could not be verified.","No owned cards."],
-zh:["KP余额","已收藏卡牌","收藏角色","我的卡牌收藏","按角色","按等级","刷新","查看全部卡牌","签到与KP","退出登录","加载中…","部分信息无法验证。","暂无卡牌。"],
-ja:["保有KP","所持カード","お気に入り","マイカードコレクション","キャラクター別","レア度別","更新","全カードを見る","出席とKP","ログアウト","確認中…","一部の情報を確認できません。","所持カードはありません。"],
+ko:["보유 KP","소장 카드","찜한 캐릭터","나의 카드 컬렉션","캐릭터별","등급별","다시 확인","전체 카드 보기","출석 체크 및 KP","로그아웃","확인 중…","일부 정보를 확인하지 못했습니다.","소장한 카드가 없습니다."],
+en:["KP balance","Owned cards","Favorites","My card collection","By character","By rarity","Refresh","View all cards","Check-in & KP","Log out","Loading…","Some information could not be verified.","No owned cards."],
+zh:["KP余额","已收藏卡牌","收藏角色","我的卡牌收藏","按角色","按等级","刷新","查看全部卡牌","每日签到与KP","退出登录","加载中…","部分信息无法验证。","暂无卡牌。"],
+ja:["保有KP","所持カード","お気に入り","マイカードコレクション","キャラクター別","レア度別","更新","全カードを見る","出席チェックとKP","ログアウト","確認中…","一部の情報を確認できません。","所持カードはありません。"],
 vi:["Số dư KP","Thẻ sở hữu","Yêu thích","Bộ sưu tập của tôi","Theo nhân vật","Theo độ hiếm","Làm mới","Xem tất cả thẻ","Điểm danh & KP","Đăng xuất","Đang tải…","Không thể xác minh một số thông tin.","Chưa có thẻ."],
-id:["Saldo KP","Kartu dimiliki","Favorit","Koleksi kartu saya","Menurut karakter","Menurut kelangkaan","Muat ulang","Lihat semua kartu","Kehadiran & KP","Keluar","Memuat…","Sebagian informasi tidak dapat diverifikasi.","Belum ada kartu."],
-es:["Saldo KP","Cartas propias","Favoritos","Mi colección","Por personaje","Por rareza","Actualizar","Ver todas las cartas","Asistencia y KP","Cerrar sesión","Cargando…","No se pudo verificar parte de la información.","Sin cartas."],
+id:["Saldo KP","Kartu dimiliki","Favorit","Koleksi kartu saya","Menurut karakter","Menurut kelangkaan","Muat ulang","Lihat semua kartu","Presensi & KP","Keluar","Memuat…","Sebagian informasi tidak dapat diverifikasi.","Belum ada kartu."],
+es:["Saldo KP","Cartas propias","Favoritos","Mi colección","Por personaje","Por rareza","Actualizar","Ver todas las cartas","Registro diario y KP","Cerrar sesión","Cargando…","No se pudo verificar parte de la información.","Sin cartas."],
 fr:["Solde KP","Cartes détenues","Favoris","Ma collection","Par personnage","Par rareté","Actualiser","Voir toutes les cartes","Présence et KP","Déconnexion","Chargement…","Certaines informations sont indisponibles.","Aucune carte."],
-de:["KP-Guthaben","Eigene Karten","Favoriten","Meine Sammlung","Nach Figur","Nach Seltenheit","Aktualisieren","Alle Karten ansehen","Anwesenheit & KP","Abmelden","Laden…","Einige Angaben konnten nicht geprüft werden.","Keine Karten."],
-pt:["Saldo KP","Cartas próprias","Favoritos","Minha coleção","Por personagem","Por raridade","Atualizar","Ver todas as cartas","Presença e KP","Sair","Carregando…","Não foi possível verificar algumas informações.","Nenhuma carta."]};
+de:["KP-Guthaben","Eigene Karten","Favoriten","Meine Sammlung","Nach Figur","Nach Seltenheit","Aktualisieren","Alle Karten ansehen","Check-in & KP","Abmelden","Laden…","Einige Angaben konnten nicht geprüft werden.","Keine Karten."],
+pt:["Saldo KP","Cartas próprias","Favoritos","Minha coleção","Por personagem","Por raridade","Atualizar","Ver todas as cartas","Check-in e KP","Sair","Carregando…","Não foi possível verificar algumas informações.","Nenhuma carta."]};
 let owned=new Set(), verified=false, serial=0;
 const avatarLabels={ko:["프로필 캐릭터 선택","기본","선택 완료","다시 시도"],en:["Choose profile character","Default","Done","Retry"],zh:["选择头像角色","默认","完成","重试"],ja:["プロフィールキャラクター選択","基本","完了","再試行"],vi:["Chọn nhân vật hồ sơ","Mặc định","Xong","Thử lại"],id:["Pilih karakter profil","Default","Selesai","Coba lagi"],es:["Elegir personaje de perfil","Predeterminado","Listo","Reintentar"],fr:["Choisir un personnage de profil","Par défaut","Terminé","Réessayer"],de:["Profilfigur wählen","Standard","Fertig","Erneut versuchen"],pt:["Escolher personagem de perfil","Padrão","Concluir","Tentar novamente"]};
 const avatarIcon='<svg width="100%" height="100%" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="myBlob" cx=".32" cy=".22" r=".85"><stop stop-color="#719bc1"/><stop offset=".5" stop-color="#294e79"/><stop offset="1" stop-color="#14263f"/></radialGradient></defs><g transform="translate(0 -2.4)"><ellipse cx="32" cy="55" rx="19" ry="3" fill="#c9c5bb" opacity=".45"/><path d="M10 45C10 30 17 8 32 8S54 30 54 45Q54 57 32 57T10 45Z" fill="url(#myBlob)"/><ellipse cx="25" cy="29" rx="6" ry="7" fill="#fff"/><ellipse cx="38" cy="29" rx="6" ry="7" fill="#fff"/><circle cx="26" cy="30" r="3" fill="#15263e"/><circle cx="37" cy="30" r="3" fill="#15263e"/><path d="M29 40Q32 42 35 40" fill="none" stroke="#14263f" stroke-width="1.5" stroke-linecap="round"/></g></svg>';
