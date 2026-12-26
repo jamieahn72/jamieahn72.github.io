@@ -6,7 +6,7 @@
 <div class="card"><h2>Pi 계정</h2><p id="user" class="status">로그인이 필요합니다.</p><button id="login">Pi 로그인</button></div>
 <div class="card points"><h2>내 포인트</h2><div id="balance" class="score">— KP</div><p id="local-preview" class="muted"></p><p id="streak" class="muted">연속 출석 0일</p><p id="checkin-rewards" class="muted">매일 +20 KP · 연속 7일 +100 · 14일 +300 · 21일 +500 · 30일 +1,000 (달성일 보상)</p></div>
 <div class="card"><h2 id="month">30일 출석부</h2><div id="calendar" class="grid"></div><p id="next-bonus" class="muted"></p><p id="message" class="muted">로그인 후 오늘 출석할 수 있습니다.</p></div>
-<div class="card"><h2>광고 보상</h2><p class="muted">광고 시청 완료 시 +50 KP · 하루 최대 5회</p><button disabled>광고 보고 50 KP 받기</button><p class="muted">Pi Ads SDK 및 서버 검증 전까지 비활성화</p></div><div class="card"><h2>NORMAL 카드 <span class="price" style="float:right;font-size:14px">10,000 KP</span></h2><p class="muted">RARE · EPIC · LEGEND 등급은 KP 교환 불가</p><p>디지털 카드 컬렉션에서 카드 교환</p><p class="muted">디지털 카드 컬렉션에서 NORMAL 카드를 선택하여 10,000 KP로 교환할 수 있습니다.</p></div><div class="card"><h2>테스트 안내</h2><small>출석 기록과 KP는 Pi 계정에 연결되어 서버에 저장됩니다. 테스트넷 KP는 테스트용이며 메인넷 KP 및 실제 Pi와 별개입니다.</small></div></div>
+<div class="card"><h2>광고 보상</h2><p id="ad-note" class="muted"></p><button id="ad-test" disabled></button><p id="ad-result" class="muted" role="status"></p></div><div class="card"><h2>NORMAL 카드 <span class="price" style="float:right;font-size:14px">10,000 KP</span></h2><p class="muted">RARE · EPIC · LEGEND 등급은 KP 교환 불가</p><p>디지털 카드 컬렉션에서 카드 교환</p><p class="muted">디지털 카드 컬렉션에서 NORMAL 카드를 선택하여 10,000 KP로 교환할 수 있습니다.</p></div><div class="card"><h2>테스트 안내</h2><small>출석 기록과 KP는 Pi 계정에 연결되어 서버에 저장됩니다. 테스트넷 KP는 테스트용이며 메인넷 KP 및 실제 Pi와 별개입니다.</small></div></div>
 <script>
 
 const attendanceLanguage=localStorage.getItem("kmon-language")||"en";
@@ -71,6 +71,22 @@ async function verify(token){const response=await fetch("https://api.minepi.com/
 $("login").onclick=async()=>{const btn=$("login");btn.disabled=true;try{if(!window.Pi?.authenticate)throw Error(tr(34));const auth=await Pi.authenticate(["username"],payment=>console.info("미완료 결제:",payment?.identifier));if(!auth?.accessToken)throw Error(tr(35));const name=await verify(auth.accessToken);sessionStorage.setItem("pi_access_token",auth.accessToken);sessionStorage.setItem("pi_username",name);setUser(name)}catch(e){$("message").textContent=tr(36)+(e.message||tr(37));btn.disabled=false}};
 async function restorePiLogin(){const token=sessionStorage.getItem("pi_access_token");if(!token)return;$("user").textContent=tr(38);$("login").disabled=true;try{const name=await verify(token);setUser(name)}catch(e){$("user").textContent=tr(3);$("login").disabled=false;$("message").textContent=tr(39);console.warn("KMON 출석 로그인 복원 실패:",e?.message)}}
 function checkInToday(){if(username&&ready&&!busy)refreshBalance("POST");}
+const adKo=attendanceLanguage==="ko";
+$("ad-note").textContent=adKo?"광고 호출 테스트 · KP 지급 없음":"Ad playback test · No KP awarded";
+$("ad-test").textContent=adKo?"광고 시청 테스트":"Test rewarded ad";
+$("ad-test").disabled=false;
+$("ad-test").onclick=async()=>{
+ const b=$("ad-test"),out=$("ad-result");
+ if(!username){out.textContent=tr(28);return;}
+ if(!window.Pi?.Ads?.showAd){out.textContent=tr(34);return;}
+ b.disabled=true;out.textContent=adKo?"광고 확인 중…":"Checking ad…";
+ try{
+ const a=await Pi.Ads.isAdReady("rewarded");
+ if(!a.ready){const q=await Pi.Ads.requestAd("rewarded");if(q.result!=="AD_LOADED"){out.textContent=q.result;return;}}
+ const v=await Pi.Ads.showAd("rewarded");
+ out.textContent=v.result==="AD_REWARDED"?(adKo?"시청 완료 · ":"Completed · ")+(v.adId?(adKo?"광고 ID 수신":"Ad ID received"):(adKo?"광고 ID 없음":"No ad ID"))+(adKo?" · KP 미지급":" · No KP awarded"):String(v.result);
+ }catch(e){out.textContent=adKo?"광고 호출 실패":"Ad request failed";}finally{b.disabled=false;}
+};
 render();
 restorePiLogin();
 </script></body></html>
