@@ -1268,6 +1268,19 @@ if (/Android/i.test(navigator.userAgent) &&
 #my-kmon-page #my-avatar-options button .my-avatar-name{height:auto;min-height:2.6em;overflow:visible}
 #my-kmon-page #my-avatar-options button .my-avatar-name.frankenstein{white-space:normal;overflow-wrap:anywhere}
 </style>
+<style id="kmon-responsive-guard">
+.bestiary-toolbar{flex-wrap:wrap;min-width:0}
+.bestiary-toolbar-actions{max-width:100%;flex:0 1 auto;margin-left:auto}
+.bestiary-toolbar-actions>*{min-width:0;max-width:100%}
+.bestiary-toolbar .kmon-attendance-link,.bestiary-toolbar .language-button,.bestiary-toolbar .pi-login-button{box-sizing:border-box;white-space:normal;overflow-wrap:anywhere;line-height:1.3;text-align:center}
+.bestiary-toolbar .language-button svg{flex-shrink:0}
+.language-menu{box-sizing:border-box;max-width:calc(100vw - 24px)}
+.bottom-nav{box-sizing:border-box;grid-template-columns:repeat(4,minmax(0,1fr))}
+.bottom-nav a{min-width:0;height:auto;overflow-wrap:anywhere}
+#signal .signal-card-copy strong{display:block;overflow:visible;-webkit-line-clamp:unset}
+#signal .signal-card-copy button{max-width:100%;white-space:normal;overflow-wrap:anywhere;height:auto}
+.kmon-support button{box-sizing:border-box;white-space:normal;overflow-wrap:anywhere;height:auto}
+</style>
 </head>
 <body class="intro-active">
 
