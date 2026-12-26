@@ -1281,6 +1281,14 @@ if (/Android/i.test(navigator.userAgent) &&
 #signal .signal-card-copy button{max-width:100%;white-space:normal;overflow-wrap:anywhere;height:auto}
 .kmon-support button{box-sizing:border-box;white-space:normal;overflow-wrap:anywhere;height:auto}
 </style>
+<style id="kmon-banner-responsive">
+.world-banner{display:grid;grid-template-columns:minmax(0,60.8fr) minmax(0,35.2fr) 4%;grid-template-rows:minmax(0,1fr) auto auto minmax(0,1fr);row-gap:clamp(6px,1.2cqw,12px);aspect-ratio:auto;min-height:40cqw;isolation:isolate}
+.world-banner img{position:absolute;inset:0;z-index:-1;pointer-events:none}
+.world-banner .world-banner-copy{position:relative;inset:auto;grid-column:2;grid-row:2;min-width:0}
+.world-banner .world-detail-button{position:relative;inset:auto;grid-column:2;grid-row:3;min-width:0;max-width:100%;white-space:normal;overflow-wrap:anywhere;margin:0}
+.world-banner::before{content:"";grid-column:1;grid-row:1/5;aspect-ratio:1.52;pointer-events:none}
+@media(max-width:600px){.world-banner{grid-template-columns:minmax(0,55fr) minmax(0,41fr) 4%}.world-banner::before{aspect-ratio:1.375}}
+</style>
 </head>
 <body class="intro-active">
 
