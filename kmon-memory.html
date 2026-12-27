@@ -23,6 +23,10 @@
 .level:focus-visible{outline:2px solid var(--level);outline-offset:3px}
 @media(min-width:520px){.board[data-level="HARD"]{grid-template-columns:repeat(6,minmax(0,1fr))}.board[data-level="MASTER"]{grid-template-columns:repeat(7,minmax(0,1fr))}.board[data-level="HARD"] .back-face .crest,.board[data-level="MASTER"] .back-face .crest{font-size:clamp(13px,3vw,22px)}}
 @media(max-width:340px){.levels{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.level{min-height:46px}.level strong{font-size:12px}}
+
+/* Keep the full HARD and MASTER board within the available viewport where possible. */
+.board[data-level="HARD"],.board[data-level="MASTER"]{--fit-cols:4;width:min(100%,var(--fit-width,100%));margin-inline:auto;gap:6px}
+@media(min-width:520px){.board[data-level="HARD"]{--fit-cols:6}.board[data-level="MASTER"]{--fit-cols:7}}
 </style>
 </head>
 <body><main class="wrap">
@@ -63,13 +67,34 @@ function makeTile(card,i){const tile=document.createElement("button"); tile.type
 const inner=document.createElement("span");inner.className="tile-inner";
 const back=document.createElement("span");back.className="face back-face";back.setAttribute("aria-hidden","true");const crest=document.createElement("span");crest.className="crest";crest.textContent="K";back.append(crest);
 const front=document.createElement("span");front.className="face front-face";front.setAttribute("aria-hidden","true");const img=document.createElement("img");img.src=card.image;img.alt="";img.decoding="async";img.draggable=false;const fallback=document.createElement("span");fallback.className="fallback";fallback.textContent=card.name;fallback.hidden=true;img.addEventListener("error",()=>{img.hidden=true;fallback.hidden=false});const badge=document.createElement("span");badge.className="matched-badge";badge.innerHTML='<svg viewBox="15 15 70 70" width="19" height="19" aria-hidden="true" focusable="false"><path d="M35 50 L45 60 L65 40" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg>';front.append(img,fallback,badge);inner.append(back,front);tile.append(inner);tile.addEventListener("click",()=>reveal(i));return tile}
-function newGame(){round++;stopTimer();if(flipTimer!==null)clearTimeout(flipTimer);flipTimer=null;started=null;elapsed=0;first=null;locked=false;finished=false;moves=0;pairs=0;const chosen=shuffled(cards).slice(0,pairCount);deck=shuffled([...chosen,...chosen]).map(card=>({card,open:false,matched:false}));$("board").replaceChildren(...deck.map((entry,i)=>makeTile(entry.card,i)));$("result").hidden=true;$("new").textContent=t[8];updateDifficulty();readBest();updateStats();showBest()}
+function newGame(){round++;stopTimer();if(flipTimer!==null)clearTimeout(flipTimer);flipTimer=null;started=null;elapsed=0;first=null;locked=false;finished=false;moves=0;pairs=0;const chosen=shuffled(cards).slice(0,pairCount);deck=shuffled([...chosen,...chosen]).map(card=>({card,open:false,matched:false}));$("board").replaceChildren(...deck.map((entry,i)=>makeTile(entry.card,i)));$("result").hidden=true;$("new").textContent=t[8];updateDifficulty();readBest();updateStats();showBest();scheduleBoardFit()}
 function tileAt(i){return $("board").children[i]}
 function show(i){const entry=deck[i];entry.open=true;tileAt(i).classList.add("is-open");label(tileAt(i),i,t[14],entry.card)}
 function hide(i){const entry=deck[i];entry.open=false;tileAt(i).classList.remove("is-open");label(tileAt(i),i,"",entry.card)}
 function mark(i){const entry=deck[i];entry.matched=true;tileAt(i).classList.add("is-matched");tileAt(i).disabled=true;label(tileAt(i),i,t[13],entry.card)}
 function finish(){finished=true;locked=true;stopTimer();updateStats();const previous=best;const isBest=!previous||elapsed<previous.time||(Math.floor(elapsed/1000)===Math.floor(previous.time/1000)&&elapsed<=previous.time&&moves<previous.moves);if(isBest){best={time:Math.round(elapsed),moves};try{localStorage.setItem(recordKey(),JSON.stringify(best))}catch(_){}}showBest();$("result-title").textContent=t[10];$("result-detail").textContent=format(elapsed)+" · "+moves+" "+t[5]+(isBest?" · "+t[11]:"");$("result").hidden=false;$("new").textContent=t[17];}
 function reveal(i){const entry=deck[i];if(!entry||locked||finished||entry.open||entry.matched)return;startTimer();show(i);if(first===null){first=i;return}const a=first;first=null;moves++;if(deck[a].card.id===entry.card.id){mark(a);mark(i);pairs++;updateStats();if(pairs===pairCount)finish();}else{locked=true;updateStats();const current=round;flipTimer=setTimeout(()=>{if(current!==round)return;hide(a);hide(i);locked=false;flipTimer=null},800)}}
+function fittedBoardWidth(available,columns,rows,gap){
+ const maxCardWidth=(available-(rows-1)*gap)/rows*5/7;
+ return Math.floor(Math.max(44,maxCardWidth)*columns+(columns-1)*gap);
+}
+let fitFrame=0;
+function scheduleBoardFit(){if(fitFrame)cancelAnimationFrame(fitFrame);fitFrame=requestAnimationFrame(()=>{fitFrame=0;fitBoard()})}
+function fitBoard(){
+ const board=$("board");
+ if(pairCount<12){board.style.removeProperty("--fit-width");return;}
+ const viewport=window.visualViewport?.height||window.innerHeight;
+ const style=getComputedStyle(board);
+ const columns=Number(style.getPropertyValue("--fit-cols"))||4;
+ const gap=parseFloat(style.rowGap)||0,rows=Math.ceil(pairCount*2/columns);
+ const top=board.getBoundingClientRect().top+window.scrollY;
+ // Reserve a small bottom inset, while keeping at least a 44px wide touch target.
+ const available=Math.max(0,viewport-top-12);
+ board.style.setProperty("--fit-width",fittedBoardWidth(available,columns,rows,gap)+"px");
+}
+window.addEventListener("resize",scheduleBoardFit,{passive:true});
+window.visualViewport?.addEventListener("resize",scheduleBoardFit,{passive:true});
+if(document.fonts?.ready)document.fonts.ready.then(scheduleBoardFit);
 $("new").addEventListener("click",newGame);newGame();
 </script>
 </body></html>
