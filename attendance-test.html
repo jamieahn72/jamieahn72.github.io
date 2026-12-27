@@ -62,7 +62,7 @@ function render(){
  const d=prefix+"-"+String(i).padStart(2,"0"),done=records[d]===true;
  const bonus=done?Object.hasOwn(bonuses,streakAt(d)):username&&futureBonuses.some(b=>b.day===i);
  const node=document.createElement("button");node.type="button";node.className="day"+(done?" done":"")+(d===now?" today":"")+(bonus?" bonus":"");
- const label=document.createElement("span");label.className="mark";label.textContent=bonus?"K":done?"✓":String(i);node.append(label);
+ const label=document.createElement("span");label.className="mark";if(done&&!bonus){label.innerHTML='<svg viewBox="27 27 46 46" aria-hidden="true" focusable="false"><path d="M35 50 L45 60 L65 40" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg>';}else{label.textContent=bonus?"K":String(i);}node.append(label);
  if(done||bonus){const kp=document.createElement("span");kp.className="kp";const milestone=done?streakAt(d):futureBonuses.find(x=>x.day===i)?.n;kp.textContent=(20+(bonuses[milestone]||0)).toLocaleString()+" KP";node.append(kp);}
  if(done){if(!records[dateBefore(d)]||((firstWeekday+i-1)%7===0)||i===1)node.classList.add("start");const next=prefix+"-"+String(i+1).padStart(2,"0");if(!records[next]||((firstWeekday+i-1)%7===6)||i===days)node.classList.add("end");}
  if(i===1)node.style.gridColumnStart=firstWeekday+1;
