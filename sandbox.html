@@ -1571,7 +1571,7 @@ if (/Android/i.test(navigator.userAgent) &&
         <div class="play-card play-card-back"><span>K</span></div>
       </div>
       <div class="play-copy"><h2 id="play-title">KMON PLAY</h2><h3 id="play-game-title">몬스터 카드 짝 맞추기</h3>
-        <p id="play-desc">같은 KMON 카드 6쌍을 찾아보세요.</p>
+        <p id="play-desc">같은 KMON 카드를 찾아보세요.</p>
         <a class="play-start" id="play-start" href="./kmon-memory.html">게임 시작</a>
       </div>
     </div>
@@ -3871,7 +3871,7 @@ function setLanguage(language) {
 
   // 홈페이지 언어 설정
   document.documentElement.lang = language;
-  const playCopy = {"ko":["몬스터 카드 짝 맞추기","같은 KMON 카드 6쌍을 찾아보세요.","게임 시작"],"en":["Monster Card Match","Find six pairs of matching KMON cards.","Play game"],"zh":["怪兽卡牌配对","找出六对相同的 KMON 卡牌。","开始游戏"],"ja":["モンスターカード合わせ","同じKMONカードを6組見つけましょう。","ゲーム開始"],"vi":["Ghép thẻ quái vật","Tìm sáu cặp thẻ KMON giống nhau.","Chơi ngay"],"id":["Cocokkan kartu monster","Temukan enam pasang kartu KMON yang sama.","Mulai bermain"],"es":["Parejas de cartas monstruo","Encuentra seis parejas de cartas KMON iguales.","Jugar"],"fr":["Paires de cartes monstres","Trouvez six paires de cartes KMON identiques.","Jouer"],"de":["Monsterkarten-Memory","Finde sechs gleiche KMON-Kartenpaare.","Spielen"],"pt":["Pares de cartas de monstros","Encontre seis pares de cartas KMON iguais.","Jogar"]};
+  const playCopy = {"ko":["몬스터 카드 짝 맞추기","같은 KMON 카드를 찾아보세요.","게임 시작"],"en":["Monster Card Match","Find matching KMON cards.","Play game"],"zh":["怪兽卡牌配对","找出相同的 KMON 卡牌。","开始游戏"],"ja":["モンスターカード合わせ","同じKMONカードを見つけましょう。","ゲーム開始"],"vi":["Ghép thẻ quái vật","Tìm các cặp thẻ KMON giống nhau.","Chơi ngay"],"id":["Cocokkan kartu monster","Temukan pasangan kartu KMON yang sama.","Mulai bermain"],"es":["Parejas de cartas monstruo","Encuentra parejas de cartas KMON iguales.","Jugar"],"fr":["Paires de cartes monstres","Trouvez les paires de cartes KMON identiques.","Jouer"],"de":["Monsterkarten-Memory","Finde gleiche KMON-Kartenpaare.","Spielen"],"pt":["Pares de cartas de monstros","Encontre pares de cartas KMON iguais.","Jogar"]};
   const playLabels = playCopy[language] || playCopy.en;
   ["play-game-title","play-desc","play-start"].forEach((id,i)=>{const el=document.getElementById(id);if(el)el.textContent=playLabels[i];});
 
