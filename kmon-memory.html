@@ -21,19 +21,19 @@
 .level[aria-pressed="false"]{filter:saturate(.88)}
 .level:hover{filter:brightness(1.05)}.level:active{transform:scale(.98)}
 .level:focus-visible{outline:2px solid var(--level);outline-offset:3px}
-@media(min-width:520px){.board[data-level="HARD"]{grid-template-columns:repeat(6,minmax(0,1fr))}.board[data-level="MASTER"]{grid-template-columns:repeat(7,minmax(0,1fr))}.board[data-level="HARD"] .back-face .crest,.board[data-level="MASTER"] .back-face .crest{font-size:clamp(13px,3vw,22px)}}
+ .board[data-level="HARD"] .back-face .crest,.board[data-level="MASTER"] .back-face .crest{font-size:clamp(13px,3vw,22px)}
 @media(max-width:340px){.levels{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.level{min-height:46px}.level strong{font-size:12px}}
 
 /* Keep the full HARD and MASTER board within the available viewport where possible. */
-.board[data-level="HARD"],.board[data-level="MASTER"]{--fit-cols:4;width:min(100%,var(--fit-width,100%));margin-inline:auto;gap:6px}
-@media(min-width:520px){.board[data-level="HARD"]{--fit-cols:6}.board[data-level="MASTER"]{--fit-cols:7}}
+.board[data-level="HARD"],.board[data-level="MASTER"]{--fit-cols:5;grid-template-columns:repeat(5,minmax(0,1fr));width:min(100%,var(--fit-width,100%));margin-inline:auto;gap:6px}
+.front-face.joker-face{background:#fff}.joker-face img{width:94%;height:94%;object-fit:contain}
 </style>
 </head>
 <body><main class="wrap">
 <div class="top"><a class="back" href="./sandbox.html?from=world#play">← <span id="back">Back to main</span></a><span class="brand">KMON PLAY</span></div>
 <header class="hero"><h1>KMON MEMORY</h1><h2 id="title">Monster Card Match</h2><p id="instructions">Flip two cards at a time to find matching pairs.</p></header>
 <section class="panel" aria-labelledby="title">
-<div id="levels" class="levels" role="group"><button class="level" type="button" data-level="EASY" style="--level:#7A8493" aria-pressed="true"><strong>EASY</strong><small>12 cards</small></button><button class="level" type="button" data-level="NORMAL" style="--level:#2378C5" aria-pressed="false"><strong>NORMAL</strong><small>16 cards</small></button><button class="level" type="button" data-level="HARD" style="--level:#8B42CB" aria-pressed="false"><strong>HARD</strong><small>24 cards</small></button><button class="level" type="button" data-level="MASTER" style="--level:#B58A35" aria-pressed="false"><strong>MASTER</strong><small>28 cards</small></button></div>
+<div id="levels" class="levels" role="group"><button class="level" type="button" data-level="EASY" style="--level:#7A8493" aria-pressed="true"><strong>EASY</strong><small>12 cards</small></button><button class="level" type="button" data-level="NORMAL" style="--level:#2378C5" aria-pressed="false"><strong>NORMAL</strong><small>16 cards</small></button><button class="level" type="button" data-level="HARD" style="--level:#8B42CB" aria-pressed="false"><strong>HARD</strong><small>25 cards</small></button><button class="level" type="button" data-level="MASTER" style="--level:#B58A35" aria-pressed="false"><strong>MASTER</strong><small>30 cards</small></button></div>
 <div class="stats"><div class="stat"><span id="time-label">Time</span><strong id="time">00:00</strong></div><div class="stat"><span id="moves-label">Moves</span><strong id="moves">0</strong></div><div class="stat"><span id="pairs-label">Pairs</span><strong id="pairs">0 / 6</strong></div></div>
 <div id="board" class="board"></div>
 <div class="progress" aria-hidden="true"><span id="progress"></span></div>
@@ -50,11 +50,27 @@ let language="en";try{language=localStorage.getItem("kmon-language")||"en"}catch
 const $=id=>document.getElementById(id);
 const labels={"back":3,"title":0,"instructions":9,"time-label":4,"moves-label":5,"pairs-label":6,"best-label":7,"new":8,"note":16};for(const [id,i] of Object.entries(labels))$(id).textContent=t[i];
 const difficultyCopy={"ko":["난이도","{n}장","같은 KMON 카드를 찾아보세요."],"en":["Difficulty","{n} cards","Find matching KMON cards."],"zh":["难度","{n} 张","找出相同的 KMON 卡牌。"],"ja":["難易度","{n}枚","同じKMONカードを見つけましょう。"],"vi":["Độ khó","{n} thẻ","Tìm các cặp thẻ KMON giống nhau."],"id":["Tingkat kesulitan","{n} kartu","Temukan pasangan kartu KMON yang sama."],"es":["Dificultad","{n} cartas","Encuentra parejas de cartas KMON iguales."],"fr":["Difficulté","{n} cartes","Trouvez les paires de cartes KMON identiques."],"de":["Schwierigkeit","{n} Karten","Finde gleiche KMON-Kartenpaare."],"pt":["Dificuldade","{n} cartas","Encontre pares de cartas KMON iguais."]};const dt=difficultyCopy[language]||difficultyCopy.en;
-const levels={EASY:6,NORMAL:8,HARD:12,MASTER:14};let selectedLevel="EASY",pairCount=6,best=null;
-const recordKey=()=> "kmon-memory-testnet-"+pairCount+"pairs-v1";
+const levels={EASY:6,NORMAL:8,HARD:12,MASTER:15};
+const totalCards={EASY:12,NORMAL:16,HARD:25,MASTER:30};
+const jokerCopy={
+ko:["장난카드","장난카드는 한 번 공개하면 그대로 남아요. 몬스터 카드 12쌍을 맞추세요.","장난카드 2장도 한 쌍으로 맞추세요."],
+en:["Joker","The joker stays face up. Match all 12 monster pairs.","Match the two jokers as a pair, too."],
+zh:["小丑牌","小丑牌翻开后保持正面朝上。配对全部12组怪兽卡。","两张小丑牌也要配成一对。"],
+ja:["ジョーカー","ジョーカーは表向きのまま。モンスターカード12組を揃えましょう。","ジョーカー2枚もペアにしましょう。"],
+vi:["Thẻ joker","Thẻ joker sẽ luôn ngửa sau khi lật. Hãy ghép đủ 12 cặp quái vật.","Ghép cả hai thẻ joker thành một cặp."],
+id:["Kartu joker","Kartu joker tetap terbuka. Cocokkan semua 12 pasang kartu monster.","Cocokkan juga kedua kartu joker sebagai satu pasangan."],
+es:["Comodín","El comodín queda boca arriba. Encuentra las 12 parejas de monstruos.","Empareja también los dos comodines."],
+fr:["Joker","Le joker reste face visible. Trouvez les 12 paires de monstres.","Formez aussi une paire avec les deux jokers."],
+de:["Joker","Der Joker bleibt aufgedeckt. Finde alle 12 Monsterpaare.","Bilde auch mit den beiden Jokern ein Paar."],
+pt:["Coringa","O coringa permanece virado para cima. Encontre os 12 pares de monstros.","Combine também os dois coringas."]
+};
+const jc=jokerCopy[language]||jokerCopy.en;
+const joker={id:"kmon-joker",name:jc[0],image:"./kmon-memory-joker.webp",joker:true};
+let selectedLevel="EASY",pairCount=6,best=null;
+const recordKey=()=> "kmon-memory-testnet-"+pairCount+"pairs-"+(["HARD","MASTER"].includes(selectedLevel)?"joker-v2":"v1");
 function readBest(){best=null;try{const value=JSON.parse(localStorage.getItem(recordKey()));if(value&&Number.isFinite(value.time)&&value.time>=0&&Number.isInteger(value.moves)&&value.moves>=pairCount)best=value;}catch(_){}}
-$("levels").setAttribute("aria-label",dt[0]);for(const button of $("levels").querySelectorAll(".level")){const level=button.dataset.level;button.querySelector("small").textContent=dt[1].replace("{n}",String(levels[level]*2));button.addEventListener("click",()=>{if(level===selectedLevel)return;selectedLevel=level;pairCount=levels[level];newGame()})}
-function updateDifficulty(){for(const button of $("levels").querySelectorAll(".level"))button.setAttribute("aria-pressed",String(button.dataset.level===selectedLevel));$("board").dataset.level=selectedLevel;}
+$("levels").setAttribute("aria-label",dt[0]);for(const button of $("levels").querySelectorAll(".level")){const level=button.dataset.level;button.querySelector("small").textContent=dt[1].replace("{n}",String(totalCards[level]));button.addEventListener("click",()=>{if(level===selectedLevel)return;selectedLevel=level;pairCount=levels[level];newGame()})}
+function updateDifficulty(){for(const button of $("levels").querySelectorAll(".level"))button.setAttribute("aria-pressed",String(button.dataset.level===selectedLevel));$("board").dataset.level=selectedLevel;$("instructions").textContent=selectedLevel==="HARD"?jc[1]:selectedLevel==="MASTER"?jc[2]:t[9];}
 const format=ms=>{const seconds=Math.floor(ms/1000);return String(Math.floor(seconds/60)).padStart(2,"0")+":"+String(seconds%60).padStart(2,"0")};
 function shuffled(values){const a=values.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 let deck=[],first=null,locked=false,moves=0,pairs=0,started=null,elapsed=0,timer=null,flipTimer=null,round=0,finished=false;
@@ -66,14 +82,14 @@ function label(tile,i,status,card){tile.setAttribute("aria-label",t[12]+" "+(i+1
 function makeTile(card,i){const tile=document.createElement("button"); tile.type="button";tile.className="tile";label(tile,i,"",card);
 const inner=document.createElement("span");inner.className="tile-inner";
 const back=document.createElement("span");back.className="face back-face";back.setAttribute("aria-hidden","true");const crest=document.createElement("span");crest.className="crest";crest.textContent="K";back.append(crest);
-const front=document.createElement("span");front.className="face front-face";front.setAttribute("aria-hidden","true");const img=document.createElement("img");img.src=card.image;img.alt="";img.decoding="async";img.draggable=false;const fallback=document.createElement("span");fallback.className="fallback";fallback.textContent=card.name;fallback.hidden=true;img.addEventListener("error",()=>{img.hidden=true;fallback.hidden=false});const badge=document.createElement("span");badge.className="matched-badge";badge.innerHTML='<svg viewBox="15 15 70 70" width="19" height="19" aria-hidden="true" focusable="false"><path d="M35 50 L45 60 L65 40" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg>';front.append(img,fallback,badge);inner.append(back,front);tile.append(inner);tile.addEventListener("click",()=>reveal(i));return tile}
-function newGame(){round++;stopTimer();if(flipTimer!==null)clearTimeout(flipTimer);flipTimer=null;started=null;elapsed=0;first=null;locked=false;finished=false;moves=0;pairs=0;const chosen=shuffled(cards).slice(0,pairCount);deck=shuffled([...chosen,...chosen]).map(card=>({card,open:false,matched:false}));$("board").replaceChildren(...deck.map((entry,i)=>makeTile(entry.card,i)));$("result").hidden=true;$("new").textContent=t[8];updateDifficulty();readBest();updateStats();showBest();scheduleBoardFit()}
+const front=document.createElement("span");front.className="face front-face"+(card.joker?" joker-face":"");front.setAttribute("aria-hidden","true");const img=document.createElement("img");img.src=card.image;img.alt="";img.decoding="async";img.draggable=false;const fallback=document.createElement("span");fallback.className="fallback";fallback.textContent=card.name;fallback.hidden=true;img.addEventListener("error",()=>{img.hidden=true;fallback.hidden=false});const badge=document.createElement("span");badge.className="matched-badge";badge.innerHTML='<svg viewBox="15 15 70 70" width="19" height="19" aria-hidden="true" focusable="false"><path d="M35 50 L45 60 L65 40" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg>';front.append(img,fallback,badge);inner.append(back,front);tile.append(inner);tile.addEventListener("click",()=>reveal(i));return tile}
+function newGame(){round++;stopTimer();if(flipTimer!==null)clearTimeout(flipTimer);flipTimer=null;started=null;elapsed=0;first=null;locked=false;finished=false;moves=0;pairs=0;const chosen=shuffled(cards).slice(0,selectedLevel==="MASTER"?pairCount-1:pairCount);const playing=[...chosen,...chosen];if(selectedLevel==="HARD")playing.push(joker);if(selectedLevel==="MASTER")playing.push(joker,joker);deck=shuffled(playing).map(card=>({card,open:false,matched:false}));$("board").replaceChildren(...deck.map((entry,i)=>makeTile(entry.card,i)));$("result").hidden=true;$("new").textContent=t[8];updateDifficulty();readBest();updateStats();showBest();scheduleBoardFit()}
 function tileAt(i){return $("board").children[i]}
 function show(i){const entry=deck[i];entry.open=true;tileAt(i).classList.add("is-open");label(tileAt(i),i,t[14],entry.card)}
 function hide(i){const entry=deck[i];entry.open=false;tileAt(i).classList.remove("is-open");label(tileAt(i),i,"",entry.card)}
 function mark(i){const entry=deck[i];entry.matched=true;tileAt(i).classList.add("is-matched");tileAt(i).disabled=true;label(tileAt(i),i,t[13],entry.card)}
 function finish(){finished=true;locked=true;stopTimer();updateStats();const previous=best;const isBest=!previous||elapsed<previous.time||(Math.floor(elapsed/1000)===Math.floor(previous.time/1000)&&elapsed<=previous.time&&moves<previous.moves);if(isBest){best={time:Math.round(elapsed),moves};try{localStorage.setItem(recordKey(),JSON.stringify(best))}catch(_){}}showBest();$("result-title").textContent=t[10];$("result-detail").textContent=format(elapsed)+" · "+moves+" "+t[5]+(isBest?" · "+t[11]:"");$("result").hidden=false;$("new").textContent=t[17];}
-function reveal(i){const entry=deck[i];if(!entry||locked||finished||entry.open||entry.matched)return;startTimer();show(i);if(first===null){first=i;return}const a=first;first=null;moves++;if(deck[a].card.id===entry.card.id){mark(a);mark(i);pairs++;updateStats();if(pairs===pairCount)finish();}else{locked=true;updateStats();const current=round;flipTimer=setTimeout(()=>{if(current!==round)return;hide(a);hide(i);locked=false;flipTimer=null},800)}}
+function reveal(i){const entry=deck[i];if(!entry||locked||finished||entry.open||entry.matched)return;startTimer();show(i);if(selectedLevel==="HARD"&&entry.card.joker){tileAt(i).disabled=true;return;}if(first===null){first=i;return}const a=first;first=null;moves++;if(deck[a].card.id===entry.card.id){mark(a);mark(i);pairs++;updateStats();if(pairs===pairCount)finish();}else{locked=true;updateStats();const current=round;flipTimer=setTimeout(()=>{if(current!==round)return;hide(a);hide(i);locked=false;flipTimer=null},800)}}
 function fittedBoardWidth(available,columns,rows,gap){
  const maxCardWidth=(available-(rows-1)*gap)/rows*5/7;
  return Math.floor(Math.max(44,maxCardWidth)*columns+(columns-1)*gap);
@@ -86,7 +102,7 @@ function fitBoard(){
  const viewport=window.visualViewport?.height||window.innerHeight;
  const style=getComputedStyle(board);
  const columns=Number(style.getPropertyValue("--fit-cols"))||4;
- const gap=parseFloat(style.rowGap)||0,rows=Math.ceil(pairCount*2/columns);
+ const gap=parseFloat(style.rowGap)||0,rows=Math.ceil(deck.length/columns);
  const top=board.getBoundingClientRect().top+window.scrollY;
  // Reserve a small bottom inset, while keeping at least a 44px wide touch target.
  const available=Math.max(0,viewport-top-12);
