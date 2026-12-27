@@ -1290,6 +1290,21 @@ if (/Android/i.test(navigator.userAgent) &&
 @media(max-width:600px){.world-banner{grid-template-columns:minmax(0,55fr) minmax(0,41fr) 4%}.world-banner::before{aspect-ratio:1.375}}
 </style>
 <style id="kmon-language-font">.language-option[data-lang="ko"]{font-family:"Noto Sans KR","Noto Sans CJK KR","Malgun Gothic","Apple SD Gothic Neo",sans-serif}</style>
+<style id="kmon-play-style">
+#play{margin:0;padding:16px 20px 12px;width:100%;max-width:100%;scroll-margin-top:12px}
+#play .play-panel{display:grid;grid-template-columns:38% minmax(0,1fr);align-items:center;gap:24px;padding:20px 24px;border:1px solid #e5dccd;border-radius:16px;background:#fff;overflow:hidden}
+#play .play-art{position:relative;width:100%;height:170px;max-width:270px;justify-self:center}
+#play .play-card{position:absolute;top:50%;left:50%;width:36%;aspect-ratio:5/7;object-fit:contain;display:block;border-radius:9px;box-shadow:0 4px 9px #243d6530}
+#play .play-card-left{transform:translate(-121%,-50%) rotate(-15deg)}
+#play .play-card-right{transform:translate(21%,-50%) rotate(15deg)}
+#play .play-card-back{transform:translate(-50%,-50%);display:grid;place-items:center;background:linear-gradient(145deg,#668ab4,#3b5c89);border:1px solid #385b86;box-shadow:inset 0 0 0 4px #ffffff15,0 5px 12px #243d6540}
+#play .play-card-back:before{content:"";position:absolute;inset:6px;border:1px solid #d9bb82a0;border-radius:5px}
+#play .play-card-back span{color:#fcebd0;font-size:clamp(18px,4vw,36px);font-weight:800;width:60%;aspect-ratio:1;display:grid;place-items:center;border-radius:50%;border:1px solid #e5ca9d}
+#play .play-copy{min-width:0}#play h2{font-size:clamp(22px,4vw,31px);margin:0 0 6px;color:#5276A5;line-height:1.13;font-weight:800}#play h3{color:#202b4b;margin:0 0 6px;font-size:clamp(14px,2.8vw,19px);line-height:1.3}#play p{color:#737d91;font-size:13px;line-height:1.45;margin:0 0 14px;overflow-wrap:anywhere}
+#play .play-start{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:9px 20px;border-radius:9px;color:#fff;background:#E58A32;font-size:13px;font-weight:700;text-decoration:none;text-align:center}#play .play-start:hover{background:#d47b28}#play .play-start:focus-visible{outline:3px solid #5276a5;outline-offset:3px}
+@media(max-width:600px){#play{padding:12px 12px 8px}#play .play-panel{gap:12px;padding:14px;grid-template-columns:38% minmax(0,1fr)}#play .play-art{height:124px}#play .play-card{width:44%}#play .play-card-left{transform:translate(-108%,-50%) rotate(-12deg)}#play .play-card-right{transform:translate(8%,-50%) rotate(12deg)}#play h2{font-size:21px}#play h3{font-size:14px}#play p{font-size:12px;margin-bottom:10px}#play .play-start{min-height:36px;padding:7px 12px;font-size:12px}}
+@media(max-width:340px){#play .play-panel{padding:12px;gap:8px}#play .play-art{height:105px}#play h2{font-size:19px}}
+</style>
 </head>
 <body class="intro-active">
 
@@ -1548,6 +1563,19 @@ if (/Android/i.test(navigator.userAgent) &&
   </section>
 
   <span id="episode-home-anchor" hidden></span>
+  <section id="play" aria-labelledby="play-title">
+    <div class="play-panel">
+      <div class="play-art" aria-hidden="true">
+        <img class="play-card play-card-left" src="gumiho_normal_thumbnail_1.png" alt="" loading="lazy" decoding="async">
+        <img class="play-card play-card-right" src="egg_normal_thumbnail_2.webp" alt="" loading="lazy" decoding="async">
+        <div class="play-card play-card-back"><span>K</span></div>
+      </div>
+      <div class="play-copy"><h2 id="play-title">KMON PLAY</h2><h3 id="play-game-title">몬스터 카드 짝 맞추기</h3>
+        <p id="play-desc">같은 KMON 카드 6쌍을 찾아보세요.</p>
+        <a class="play-start" id="play-start" href="./kmon-memory.html">게임 시작</a>
+      </div>
+    </div>
+  </section>
   <section id="signal" aria-labelledby="signal-title">
     <div class="signal-panel">
       <div class="signal-kicker">DISCOVER YOUR SIGNAL</div>
@@ -3843,6 +3871,9 @@ function setLanguage(language) {
 
   // 홈페이지 언어 설정
   document.documentElement.lang = language;
+  const playCopy = {"ko":["몬스터 카드 짝 맞추기","같은 KMON 카드 6쌍을 찾아보세요.","게임 시작"],"en":["Monster Card Match","Find six pairs of matching KMON cards.","Play game"],"zh":["怪兽卡牌配对","找出六对相同的 KMON 卡牌。","开始游戏"],"ja":["モンスターカード合わせ","同じKMONカードを6組見つけましょう。","ゲーム開始"],"vi":["Ghép thẻ quái vật","Tìm sáu cặp thẻ KMON giống nhau.","Chơi ngay"],"id":["Cocokkan kartu monster","Temukan enam pasang kartu KMON yang sama.","Mulai bermain"],"es":["Parejas de cartas monstruo","Encuentra seis parejas de cartas KMON iguales.","Jugar"],"fr":["Paires de cartes monstres","Trouvez six paires de cartes KMON identiques.","Jouer"],"de":["Monsterkarten-Memory","Finde sechs gleiche KMON-Kartenpaare.","Spielen"],"pt":["Pares de cartas de monstros","Encontre seis pares de cartas KMON iguais.","Jogar"]};
+  const playLabels = playCopy[language] || playCopy.en;
+  ["play-game-title","play-desc","play-start"].forEach((id,i)=>{const el=document.getElementById(id);if(el)el.textContent=playLabels[i];});
 
   // 버튼 글자 변경
   languageButton.innerHTML =
@@ -4064,7 +4095,7 @@ function updatePage() {
     });
   } else if (!changed) {
     return;
-  } else if (cardGroup || hash === "#bestiary" || hash === "#cards" || hash === "#videos" || hash === "#signal") {
+  } else if (cardGroup || hash === "#bestiary" || hash === "#cards" || hash === "#videos" || hash === "#signal" || hash === "#play") {
     requestAnimationFrame(() => {
       const section = document.querySelector(cardGroup ? "#" + cardGroup + "-card-group" : hash);
       if (section) section.scrollIntoView({block:"start",behavior:"instant"});
