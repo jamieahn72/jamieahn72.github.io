@@ -65,7 +65,7 @@ de:["Joker","Der Joker bleibt aufgedeckt. Finde alle 12 Monsterpaare.","Bilde au
 pt:["Coringa","O coringa permanece virado para cima. Encontre os 12 pares de monstros.","Combine também os dois coringas."]
 };
 const jc=jokerCopy[language]||jokerCopy.en;
-const joker={id:"kmon-joker",name:jc[0],image:"./kmon-memory-joker.webp",joker:true};
+const joker={id:"kmon-joker",name:jc[0],image:"./kmon-memory-joker.webp?v=2",joker:true};
 let selectedLevel="EASY",pairCount=6,best=null;
 const recordKey=()=> "kmon-memory-testnet-"+pairCount+"pairs-"+(["HARD","MASTER"].includes(selectedLevel)?"joker-v2":"v1");
 function readBest(){best=null;try{const value=JSON.parse(localStorage.getItem(recordKey()));if(value&&Number.isFinite(value.time)&&value.time>=0&&Number.isInteger(value.moves)&&value.moves>=pairCount)best=value;}catch(_){}}
