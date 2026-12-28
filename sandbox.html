@@ -2174,7 +2174,6 @@ const monsters = [
 ];
 const MONSTERS_PER_PAGE = 12;
 let monsterIndexPage = 1;
-let renderedMonsterIndexKey = "";
 
 function renderMonsterIndex(page=1) {
   const grid = document.getElementById("monster-index-grid");
@@ -2182,8 +2181,6 @@ function renderMonsterIndex(page=1) {
   if (!grid || !pagination) return;
   const pageCount = Math.max(1,Math.ceil(monsters.length/MONSTERS_PER_PAGE));
   monsterIndexPage = Math.min(Math.max(1,page),pageCount);
-  const renderKey = activeLanguage + ":" + monsterIndexPage;
-  if (renderedMonsterIndexKey === renderKey && grid.children.length === MONSTERS_PER_PAGE) return;
   grid.innerHTML = "";
   const start = (monsterIndexPage-1)*MONSTERS_PER_PAGE;
   const visible = monsters.slice(start,start+MONSTERS_PER_PAGE);
@@ -2232,7 +2229,6 @@ function renderMonsterIndex(page=1) {
     grid.appendChild(card);
   }
 
-  renderedMonsterIndexKey = renderKey;
   pagination.innerHTML = "";
   for (let i=1;i<=pageCount;i++) {
     const button = document.createElement("button");
