@@ -590,7 +590,7 @@ section { padding:30px 20px; }
     height:auto;
     aspect-ratio:874 / 1799;
   }
-  .intro-screen::before { background-image:url("KMON_intro_final_approved.webp"); }
+  .intro-screen::before { background-image:url("KMON_intro_final_approved.webp?v=20261110-2"); }
   /* 원본 이미지 중앙의 한글 입장 버튼 위치에 맞춘 투명 클릭 영역 */
   .intro-enter { left:17.7%; top:44.4%; width:63.6%; height:5.55%; }
   /* 버튼 글씨는 새 이미지에 포함되어 있으므로 별도 텍스트를 표시하지 않음 */
@@ -615,7 +615,7 @@ section { padding:30px 20px; }
 }
 @media (min-width:768px) {
   .intro-art { width:min(520px,100vw,calc(100dvh * 874 / 1799)); height:auto; aspect-ratio:874 / 1799; }
-  .intro-screen::before { background-image:url("KMON_intro_final_approved.webp"); }
+  .intro-screen::before { background-image:url("KMON_intro_final_approved.webp?v=20261110-2"); }
   .intro-enter { left:17.7%; top:44.4%; width:63.6%; height:5.55%; }
   .intro-enter .intro-enter-label { opacity:0; background:transparent; border:0; }
 }
@@ -1314,7 +1314,7 @@ if (/Android/i.test(navigator.userAgent) &&
 <div class="intro-screen" id="intro-screen">
   <div class="intro-art">
     <picture>
-      <source media="(max-width: 767px)" srcset="KMON_intro_final_approved.webp?v=20261110-1">
+      <source media="(max-width: 767px)" srcset="KMON_intro_final_approved.webp?v=20261110-2">
       <img class="intro-image" src="KMON_intro_final_approved.webp?v=20261110-2" alt="Kmon 인트로">
     </picture>
     <div class="effect-layer" aria-hidden="true">
@@ -1425,42 +1425,42 @@ if (/Android/i.test(navigator.userAgent) &&
     <div class="cards">
       <article class="card">
         <a class="card-link" href="#sero">
-          <div class="card-art"><img loading="lazy" decoding="async" src="kmon-play-assets/v1/sero.webp" alt="세로(Sero)"></div>
+          <div class="card-art"><img loading="lazy" decoding="async" src="sero_thumbnail_1.webp" alt="세로(Sero)"></div>
           <h3>세로(Sero)</h3>
           <p>Kmon팀의 리더(저승사자)</p>
         </a>
       </article>
       <article class="card">
         <a class="card-link" href="#chesy">
-          <div class="card-art"><img loading="lazy" decoding="async" src="kmon-play-assets/v1/chesy.webp" alt="체시(Chesy)"></div>
+          <div class="card-art"><img loading="lazy" decoding="async" src="chesy_thumbnail_1.webp" alt="체시(Chesy)"></div>
           <h3>체시(Chesy)</h3>
           <p>Kmon팀소속, 세자매의 맏언니(처녀귀신)</p>
         </a>
       </article>
       <article class="card">
         <a class="card-link" href="#chery">
-          <div class="card-art"><img loading="lazy" decoding="async" src="kmon-play-assets/v1/chery.webp" alt="체리(Chery)"></div>
+          <div class="card-art"><img loading="lazy" decoding="async" src="chery_thumbnail_1.webp" alt="체리(Chery)"></div>
           <h3>체리(Chery)</h3>
           <p>Kmon 캐릭터</p>
         </a>
       </article>
       <article class="card">
         <a class="card-link" href="#chemi">
-          <div class="card-art"><img loading="lazy" decoding="async" src="kmon-play-assets/v1/chemi.webp" alt="체미(Chemi)"></div>
+          <div class="card-art"><img loading="lazy" decoding="async" src="chemi_thumbnail_1.webp" alt="체미(Chemi)"></div>
           <h3>체미(Chemi)</h3>
           <p>Kmon팀소속, 세자매의 막내(처녀귀신)</p>
         </a>
       </article>
       <article class="card">
         <a class="card-link" href="#dumboo">
-          <div class="card-art"><img loading="lazy" decoding="async" src="kmon-play-assets/v1/dumboo.webp" alt="덤부(Dumboo)"></div>
+          <div class="card-art"><img loading="lazy" decoding="async" src="dumboo_thumbnail_1.webp" alt="덤부(Dumboo)"></div>
           <h3>덤부(Dumboo)</h3>
           <p>Kmon팀소속, 몽달귀신(총각귀신)</p>
         </a>
       </article>
       <article class="card">
         <a class="card-link" href="#ddboaq">
-          <div class="card-art"><img loading="lazy" decoding="async" src="kmon-play-assets/v1/ddboaq.webp" alt="뚱보아귀(Hungry Monster)"></div>
+          <div class="card-art"><img loading="lazy" decoding="async" src="ddboaq_thumbnail_1.webp" alt="뚱보아귀(Hungry Monster)"></div>
           <h3>뚱보아귀(Hungry Monster)</h3>
           <p>악귀 : 뚱보아귀</p>
         </a>
@@ -1479,7 +1479,7 @@ if (/Android/i.test(navigator.userAgent) &&
       <article class="episode-item">
     <h3 class="episode-title" id="episode-title-1">EP.01 물귀신</h3>
         <div class="episode-video" style="aspect-ratio: 20 / 11;">
-      <video controls playsinline preload="none" poster="water-ghost-final-mix-poster.webp">
+      <video controls playsinline preload="none" data-poster="water-ghost-final-mix-poster.webp">
         <source src="water-ghost-final-mix.mp4" type="video/mp4">
         브라우저에서 영상을 재생할 수 없습니다.
       </video>
@@ -1490,7 +1490,7 @@ if (/Android/i.test(navigator.userAgent) &&
       <article class="episode-item">
         <h3 class="episode-title" id="episode-title-2">EP.02 달걀귀신</h3>
         <div class="episode-video">
-          <video controls playsinline preload="none" poster="eggghost_vod_4-poster.webp">
+          <video controls playsinline preload="none" data-poster="eggghost_vod_4-poster.webp">
             <source src="eggghost_vod_4.mp4" type="video/mp4">
             브라우저에서 영상을 재생할 수 없습니다.
           </video>
@@ -1501,7 +1501,7 @@ if (/Android/i.test(navigator.userAgent) &&
       <article class="episode-item" id="episode-extra-3" data-episode-extra hidden>
     <h3 class="episode-title" id="episode-title-3">EP.03 뚱보아귀</h3>
         <div class="episode-video">
-      <video controls playsinline preload="none" poster="ddboaq_vod_1-poster.webp">
+      <video controls playsinline preload="none" data-poster="ddboaq_vod_1-poster.webp">
         <source src="ddboaq_vod_2.mp4" type="video/mp4">
         브라우저에서 영상을 재생할 수 없습니다.
       </video>
@@ -1512,7 +1512,7 @@ if (/Android/i.test(navigator.userAgent) &&
       <article class="episode-item" id="episode-extra-4" data-episode-extra hidden>
         <h3 class="episode-title" id="episode-title-4">EP.04 체리</h3>
         <div class="episode-video">
-          <video controls playsinline preload="none" poster="chery_vod_1_poster.webp">
+          <video controls playsinline preload="none" data-poster="chery_vod_1_poster.webp">
             <source src="chery_vod_1.mp4" type="video/mp4">
             브라우저에서 영상을 재생할 수 없습니다.
           </video>
@@ -1523,7 +1523,7 @@ if (/Android/i.test(navigator.userAgent) &&
       <article class="episode-item" id="episode-extra-5" data-episode-extra hidden>
         <h3 class="episode-title" id="episode-title-5">EP.05 강시</h3>
         <div class="episode-video" style="aspect-ratio: 20 / 11;">
-          <video controls playsinline preload="none" poster="jiangshi_vod_1_poster.webp">
+          <video controls playsinline preload="none" data-poster="jiangshi_vod_1_poster.webp">
             <source src="jiangshi_vod_1.mp4" type="video/mp4">
             브라우저에서 영상을 재생할 수 없습니다.
           </video>
@@ -1534,7 +1534,7 @@ if (/Android/i.test(navigator.userAgent) &&
       <article class="episode-item sero-video-panel" id="episode-extra-6" data-episode-extra hidden>
         <h3 class="episode-title" id="episode-title-6">EP.06 세로</h3>
         <div class="episode-video" style="aspect-ratio: 20 / 11;">
-          <video controls playsinline preload="none" poster="sero_vod_1_poster.webp">
+          <video controls playsinline preload="none" data-poster="sero_vod_1_poster.webp">
             <source src="sero_vod_1.mp4" type="video/mp4">
             브라우저에서 영상을 재생할 수 없습니다.
           </video>
@@ -1551,7 +1551,7 @@ if (/Android/i.test(navigator.userAgent) &&
       <article class="episode-item" id="episode-extra-7" data-episode-extra hidden>
         <h3 class="episode-title" id="episode-title-7">EP.07 드라큘라</h3>
         <div class="episode-video" style="aspect-ratio: 20 / 11;">
-          <video controls playsinline preload="none" poster="dracula_vod_1_poster.webp">
+          <video controls playsinline preload="none" data-poster="dracula_vod_1_poster.webp">
             <source src="dracula_vod_1.mp4" type="video/mp4">
             브라우저에서 영상을 재생할 수 없습니다.
           </video>
@@ -1568,9 +1568,9 @@ if (/Android/i.test(navigator.userAgent) &&
   <section id="play" aria-labelledby="play-title">
     <div class="play-panel">
       <div class="play-art" aria-hidden="true">
-        <img class="play-card play-card-left" src="kmon-play-assets/v1/gumiho.webp" alt="" loading="eager" decoding="async">
-        <img class="play-card play-card-right" src="kmon-play-assets/v1/egg.webp" alt="" loading="eager" decoding="async">
-        <img class="play-card play-card-top" src="kmon-play-assets/v1/dumboo.webp" alt="" loading="eager" decoding="async">
+        <img class="play-card play-card-left" src="kmon-display-assets/lossless-v1/gumiho_thumbnail.webp" alt="" loading="eager" decoding="async">
+        <img class="play-card play-card-right" src="egg_1_updated.webp" alt="" loading="eager" decoding="async">
+        <img class="play-card play-card-top" src="dumboo_thumbnail_1.webp" alt="" loading="eager" decoding="async">
         <div class="play-card play-card-back"><span>K</span></div>
       </div>
       <div class="play-copy"><div class="play-heading"><h2 id="play-title">KMON PLAY</h2><a class="play-icon" href="./kmon-memory.html" aria-labelledby="play-start"><img src="./kmon-play-icon.webp?v=1" alt="" decoding="async"></a></div><h3 id="play-game-title">몬스터 카드 짝 맞추기</h3>
@@ -1699,7 +1699,7 @@ if (/Android/i.test(navigator.userAgent) &&
   <div class="sero-video-panel sero-video-panel-detail">
     <div class="detail-heading"><h1 data-related-title="1"></h1></div>
     <div class="episode-video" style="aspect-ratio: 20 / 11;">
-      <video controls playsinline preload="none" poster="water-ghost-final-mix-poster.webp">
+      <video controls playsinline preload="none" data-poster="water-ghost-final-mix-poster.webp">
         <source src="water-ghost-final-mix.mp4" type="video/mp4">
         브라우저에서 영상을 재생할 수 없습니다.
       </video>
@@ -1713,7 +1713,7 @@ if (/Android/i.test(navigator.userAgent) &&
   <div class="sero-video-panel sero-video-panel-detail">
     <div class="detail-heading"><h1 data-related-title="2"></h1></div>
     <div class="episode-video">
-          <video controls playsinline preload="none" poster="eggghost_vod_4-poster.webp">
+          <video controls playsinline preload="none" data-poster="eggghost_vod_4-poster.webp">
             <source src="eggghost_vod_4.mp4" type="video/mp4">
             브라우저에서 영상을 재생할 수 없습니다.
           </video>
@@ -1727,7 +1727,7 @@ if (/Android/i.test(navigator.userAgent) &&
   <div class="sero-video-panel sero-video-panel-detail">
     <div class="detail-heading"><h1 data-related-title="3"></h1></div>
     <div class="episode-video">
-      <video controls playsinline preload="none" poster="ddboaq_vod_1-poster.webp">
+      <video controls playsinline preload="none" data-poster="ddboaq_vod_1-poster.webp">
         <source src="ddboaq_vod_2.mp4" type="video/mp4">
         브라우저에서 영상을 재생할 수 없습니다.
       </video>
@@ -1741,7 +1741,7 @@ if (/Android/i.test(navigator.userAgent) &&
   <div class="sero-video-panel sero-video-panel-detail">
     <div class="detail-heading"><h1 data-related-title="4"></h1></div>
     <div class="episode-video">
-          <video controls playsinline preload="none" poster="chery_vod_1_poster.webp">
+          <video controls playsinline preload="none" data-poster="chery_vod_1_poster.webp">
             <source src="chery_vod_1.mp4" type="video/mp4">
             브라우저에서 영상을 재생할 수 없습니다.
           </video>
@@ -1755,7 +1755,7 @@ if (/Android/i.test(navigator.userAgent) &&
   <div class="sero-video-panel sero-video-panel-detail">
     <div class="detail-heading"><h1 data-related-title="5"></h1></div>
     <div class="episode-video" style="aspect-ratio: 20 / 11;">
-          <video controls playsinline preload="none" poster="jiangshi_vod_1_poster.webp">
+          <video controls playsinline preload="none" data-poster="jiangshi_vod_1_poster.webp">
             <source src="jiangshi_vod_1.mp4" type="video/mp4">
             브라우저에서 영상을 재생할 수 없습니다.
           </video>
@@ -1769,7 +1769,7 @@ if (/Android/i.test(navigator.userAgent) &&
   <div class="sero-video-panel sero-video-panel-detail">
     <div class="detail-heading"><h1 data-related-title="7"></h1></div>
     <div class="episode-video" style="aspect-ratio: 20 / 11;">
-          <video controls playsinline preload="none" poster="dracula_vod_1_poster.webp">
+          <video controls playsinline preload="none" data-poster="dracula_vod_1_poster.webp">
             <source src="dracula_vod_1.mp4" type="video/mp4">
             브라우저에서 영상을 재생할 수 없습니다.
           </video>
@@ -1784,7 +1784,7 @@ if (/Android/i.test(navigator.userAgent) &&
   <div class="sero-video-panel sero-video-panel-detail">
     <div class="detail-heading"><h1 data-sero-episode-title>EP.06 세로</h1></div>
     <div class="episode-video" style="aspect-ratio:20 / 11">
-      <video controls playsinline preload="none" poster="sero_vod_1_poster.webp">
+      <video controls playsinline preload="none" data-poster="sero_vod_1_poster.webp">
         <source src="sero_vod_1.mp4" type="video/mp4">
       </video>
     </div>
@@ -2088,7 +2088,18 @@ function renderCharacterDescription(element, description, characterName) {
   }
 }
 
-async function createGallery(galleryId, images, description, loadManifest = true) {
+const kmonGalleryJobs = new Map();
+function createGallery(galleryId, images, description, loadManifest = true) {
+  kmonGalleryJobs.set(galleryId, {images, description, loadManifest, started:false});
+}
+function openKmonGallery(galleryId) {
+  const job = kmonGalleryJobs.get(galleryId);
+  if (!job || job.started) return;
+  job.started = true;
+  renderKmonGallery(galleryId, job.images, job.description, job.loadManifest)
+    .catch(error => { job.started = false; console.error("Gallery render error:", galleryId, error); });
+}
+async function renderKmonGallery(galleryId, images, description, loadManifest = true) {
   const gallery = document.getElementById(galleryId);
   if (!gallery) return;
 
@@ -2098,7 +2109,7 @@ async function createGallery(galleryId, images, description, loadManifest = true
   if (loadManifest) {
     try {
       const response = await fetch(
-        `${characterName}_images.json?t=${Date.now()}`
+        `${characterName}_images.json`, {cache:"no-cache"}
       );
 
       if (!response.ok) {
@@ -2149,28 +2160,28 @@ createGallery("water_ghost-gallery",water_ghostImages,water_ghostDescription);
 createGallery("dong_girl-gallery",dong_girlImages,dong_girlDescription);
 createGallery("bbeaq-gallery",bbeaqImages,bbeaqDescription);
 createGallery("dong_boy-gallery",dong_boyImages,dong_boyDescription);
-createGallery("geuseundae-gallery",["kmon-display-assets/v1/geuseundae_1.webp","kmon-display-assets/v1/geuseundae_2.webp","kmon-display-assets/v1/geuseundae_3.webp","kmon-display-assets/v1/geuseundae_4.webp"],"작은 몸집에 거대한 공포를 숨기고 다니는 어둠 속의 장난꾸러기, 그슨대.\n\n제주도의 옛이야기에서 전해 내려오는 요사스러운 악귀로, 컴컴한 밤에 나타나 어둠 속에서 한없이 거대한 형상으로 변하는 존재다.\n\n작고 귀여운 외모와 달리 심술과 장난기가 가득하며, 상대를 깜짝 놀라게 하는 것을 무엇보다 좋아한다.\n\n평소에는 자신의 몸집보다 큰 부채를 등에 메고 다니며, 장난칠 상대를 찾아 어슬렁거린다. 작은 몸집 때문에 별다른 위협을 느끼지 못하고 방심하는 순간, 장난이 시작된다.\n\n등 뒤에 메고 있던 부채가 순식간에 위로 길게 솟아오르고, 거대한 부채가 펼쳐지는 순간 무시무시한 그림자 괴물이 모습을 드러낸다. 보랏빛 기운과 함께 나타나는 거대한 괴물의 모습은 보는 이들을 공포에 빠뜨리기에 충분하다.\n\n상대가 화들짝 놀라 달아나는 모습을 지켜보는 것이 더없이 즐거운 일이다.\n\n하지만 자신의 무시무시한 부채를 보고도 전혀 놀라지 않는 상대를 만난다면, 과연 어떤 반응을 보일까?\n\n고유 능력 | 어둠의 수호\n자신과 가족에게 다가오는 나쁜 기운을 물리치고, 두려움과 불안으로부터 보호하여 평온한 일상이 이어지도록 돕는 힘을 가진다.");
+createGallery("geuseundae-gallery",["kmon-display-assets/lossless-v1/geuseundae_1.webp","kmon-display-assets/lossless-v1/geuseundae_2.webp","kmon-display-assets/lossless-v1/geuseundae_3.webp","kmon-display-assets/lossless-v1/geuseundae_4.webp"],"작은 몸집에 거대한 공포를 숨기고 다니는 어둠 속의 장난꾸러기, 그슨대.\n\n제주도의 옛이야기에서 전해 내려오는 요사스러운 악귀로, 컴컴한 밤에 나타나 어둠 속에서 한없이 거대한 형상으로 변하는 존재다.\n\n작고 귀여운 외모와 달리 심술과 장난기가 가득하며, 상대를 깜짝 놀라게 하는 것을 무엇보다 좋아한다.\n\n평소에는 자신의 몸집보다 큰 부채를 등에 메고 다니며, 장난칠 상대를 찾아 어슬렁거린다. 작은 몸집 때문에 별다른 위협을 느끼지 못하고 방심하는 순간, 장난이 시작된다.\n\n등 뒤에 메고 있던 부채가 순식간에 위로 길게 솟아오르고, 거대한 부채가 펼쳐지는 순간 무시무시한 그림자 괴물이 모습을 드러낸다. 보랏빛 기운과 함께 나타나는 거대한 괴물의 모습은 보는 이들을 공포에 빠뜨리기에 충분하다.\n\n상대가 화들짝 놀라 달아나는 모습을 지켜보는 것이 더없이 즐거운 일이다.\n\n하지만 자신의 무시무시한 부채를 보고도 전혀 놀라지 않는 상대를 만난다면, 과연 어떤 반응을 보일까?\n\n고유 능력 | 어둠의 수호\n자신과 가족에게 다가오는 나쁜 기운을 물리치고, 두려움과 불안으로부터 보호하여 평온한 일상이 이어지도록 돕는 힘을 가진다.");
 
 /* 전체 몬스터 도감 데이터: 등록 순서대로 추가 */
 const monsters = [
-  {name:"세로(Sero)", description:"Kmon팀의 리더(저승사자)", thumbnail:"kmon-play-assets/v1/sero.webp", hash:"#sero"},
-  {name:"체시(Chesy)", description:"Kmon팀소속, 세자매의 맏언니(처녀귀신)", thumbnail:"kmon-play-assets/v1/chesy.webp", hash:"#chesy"},
-  {name:"체리(Chery)", description:"Kmon팀소속, 처녀귀신 세자매의 둘째", thumbnail:"kmon-play-assets/v1/chery.webp", hash:"#chery"},
-  {name:"체미(Chemi)", description:"Kmon팀소속, 세자매의 막내(처녀귀신)", thumbnail:"kmon-play-assets/v1/chemi.webp", hash:"#chemi"},
-  {name:"덤부(Dumboo)", description:"Kmon팀소속, 몽달귀신(총각귀신)", thumbnail:"kmon-play-assets/v1/dumboo.webp", hash:"#dumboo"},
-  {name:"뚱보아귀(Hungry Monster)", description:"악귀 : 뚱보아귀", thumbnail:"kmon-play-assets/v1/ddboaq.webp", hash:"#ddboaq"},
-  {name:"물귀신(Water Ghost)", description:"악귀 : 물귀신", thumbnail:"kmon-play-assets/v1/water_ghost.webp", hash:"#water_ghost"},
-  {name:"동녀(Ghost of a Little Girl)", description:"요괴 : 동녀", thumbnail:"kmon-play-assets/v1/dong_girl.webp", hash:"#dong_girl"},
-  {name:"달걀귀", description:"악귀 : 달걀귀신", thumbnail:"kmon-play-assets/v1/egg.webp", hash:"#egg"},
-  {name:"빼빼아귀(Skinny Hungry Monster)", description:"악귀 : 빼빼아귀", thumbnail:"kmon-play-assets/v1/bbeaq.webp", hash:"#bbeaq"},
-  {name:"동자(Ghost of a Little Boy)", description:"요괴 : 동자", thumbnail:"kmon-play-assets/v1/dong_boy.webp", hash:"#dong_boy"},
-  {name:"그슨대 (Geusundae)", description:"악귀 : 그슨대", thumbnail:"kmon-play-assets/v1/geuseundae.webp", hash:"#geuseundae"},
-  {name:"도깨비 (Dokkaebi)", description:"선귀 : 도깨비", thumbnail:"kmon-play-assets/v1/dokkaebi.webp", hash:"#dokkaebi"},
-  {name:"구미호 (Gumiho)", description:"요괴 : 구미호", thumbnail:"kmon-play-assets/v1/gumiho.webp", hash:"#gumiho"},
-  {"name":"강시 (Jiangshi)","description":"중국 요괴 : 강시","thumbnail":"kmon-play-assets/v1/jiangshi.webp","hash":"#jiangshi"},
-  {"name":"드라큘라 (Dracula)","description":"루마니아 흡혈귀 : 드라큘라","thumbnail":"kmon-play-assets/v1/dracula.webp","hash":"#dracula"},
-  {"name":"프랑켄슈타인 (Frankenstein)","description":"영국의 인조 괴물 : 프랑켄슈타인","thumbnail":"kmon-play-assets/v1/frankenstein.webp","hash":"#frankenstein"},
-  {"name":"오니 (Oni)","description":"일본 요괴 : 오니","thumbnail":"kmon-play-assets/v1/oni.webp","hash":"#oni"}
+  {name:"세로(Sero)", description:"Kmon팀의 리더(저승사자)", thumbnail:"sero_thumbnail_1.webp", hash:"#sero"},
+  {name:"체시(Chesy)", description:"Kmon팀소속, 세자매의 맏언니(처녀귀신)", thumbnail:"chesy_thumbnail_1.webp", hash:"#chesy"},
+  {name:"체리(Chery)", description:"Kmon팀소속, 처녀귀신 세자매의 둘째", thumbnail:"chery_thumbnail_1.webp", hash:"#chery"},
+  {name:"체미(Chemi)", description:"Kmon팀소속, 세자매의 막내(처녀귀신)", thumbnail:"chemi_thumbnail_1.webp", hash:"#chemi"},
+  {name:"덤부(Dumboo)", description:"Kmon팀소속, 몽달귀신(총각귀신)", thumbnail:"dumboo_thumbnail_1.webp", hash:"#dumboo"},
+  {name:"뚱보아귀(Hungry Monster)", description:"악귀 : 뚱보아귀", thumbnail:"ddboaq_thumbnail_1.webp", hash:"#ddboaq"},
+  {name:"물귀신(Water Ghost)", description:"악귀 : 물귀신", thumbnail:"water_ghost_thumbnail_1.webp", hash:"#water_ghost"},
+  {name:"동녀(Ghost of a Little Girl)", description:"요괴 : 동녀", thumbnail:"dong_girl_thumbnail_1.webp", hash:"#dong_girl"},
+  {name:"달걀귀", description:"악귀 : 달걀귀신", thumbnail:"egg_1_updated.webp", hash:"#egg"},
+  {name:"빼빼아귀(Skinny Hungry Monster)", description:"악귀 : 빼빼아귀", thumbnail:"bbeaq_thumbnail_1.webp", hash:"#bbeaq"},
+  {name:"동자(Ghost of a Little Boy)", description:"요괴 : 동자", thumbnail:"dong_boy_thumbnail_1.webp", hash:"#dong_boy"},
+  {name:"그슨대 (Geusundae)", description:"악귀 : 그슨대", thumbnail:"kmon-display-assets/lossless-v1/geuseundae_thumbnail.webp", hash:"#geuseundae"},
+  {name:"도깨비 (Dokkaebi)", description:"선귀 : 도깨비", thumbnail:"kmon-display-assets/lossless-v1/dokkaebi_thumbnail.webp", hash:"#dokkaebi"},
+  {name:"구미호 (Gumiho)", description:"요괴 : 구미호", thumbnail:"kmon-display-assets/lossless-v1/gumiho_thumbnail.webp", hash:"#gumiho"},
+  {"name":"강시 (Jiangshi)","description":"중국 요괴 : 강시","thumbnail":"Jiangshi_thumbnail_1.webp","hash":"#jiangshi"},
+  {"name":"드라큘라 (Dracula)","description":"루마니아 흡혈귀 : 드라큘라","thumbnail":"dracula_thumbnail_1.webp","hash":"#dracula"},
+  {"name":"프랑켄슈타인 (Frankenstein)","description":"영국의 인조 괴물 : 프랑켄슈타인","thumbnail":"frankenstein_thumbnail_1.webp","hash":"#frankenstein"},
+  {"name":"오니 (Oni)","description":"일본 요괴 : 오니","thumbnail":"oni_thumbnail_1.webp","hash":"#oni"}
 ];
 const MONSTERS_PER_PAGE = 12;
 let monsterIndexPage = 1;
@@ -3485,7 +3496,7 @@ for (const [language, translation] of Object.entries(pageTranslations)) {
   translation.details.dokkaebi = detail;
 }
 createGallery("dokkaebi-gallery", [
-  "kmon-display-assets/v1/dokkaebi_1.webp", "kmon-display-assets/v1/dokkaebi_2.webp", "kmon-display-assets/v1/dokkaebi_3.webp", "kmon-display-assets/v1/dokkaebi_4.webp"
+  "kmon-display-assets/lossless-v1/dokkaebi_1.webp", "kmon-display-assets/lossless-v1/dokkaebi_2.webp", "kmon-display-assets/lossless-v1/dokkaebi_3.webp", "kmon-display-assets/lossless-v1/dokkaebi_4.webp"
 ], dokkaebiTranslations.ko[2], false);
 
 const gumihoTranslations = {
@@ -3546,7 +3557,7 @@ for (const [language, translation] of Object.entries(pageTranslations)) {
   translation.details.gumiho = detail;
 }
 createGallery("gumiho-gallery", [
-  "kmon-display-assets/v1/gumiho_1.webp", "kmon-display-assets/v1/gumiho_2.webp", "kmon-display-assets/v1/gumiho_3.webp", "kmon-display-assets/v1/gumiho_4.webp"
+  "kmon-display-assets/lossless-v1/gumiho_1.webp", "kmon-display-assets/lossless-v1/gumiho_2.webp", "kmon-display-assets/lossless-v1/gumiho_3.webp", "kmon-display-assets/lossless-v1/gumiho_4.webp"
 ], gumihoTranslations.ko[2], false);
 
 const jiangshiTranslations = {
@@ -3996,6 +4007,14 @@ setLanguage(savedLanguage);
 const introScreen = document.getElementById("intro-screen");
 const introEnter = document.getElementById("intro-enter");
 
+function loadKmonVideoPosters(root, includeExtra = true) {
+  if (!root) return;
+  root.querySelectorAll("video[data-poster]").forEach(video => {
+    if (!includeExtra && video.closest("[data-episode-extra]")) return;
+    video.poster = video.dataset.poster;
+    delete video.dataset.poster;
+  });
+}
 function enterKmonWorld() {
   sessionStorage.setItem("kmon_intro_entered", "1");
   try { localStorage.setItem("kmon_intro_entered_v1", "1"); } catch (_) {}
@@ -4005,6 +4024,7 @@ function enterKmonWorld() {
   document.getElementById("bottom-nav").style.display = "grid";
   document.getElementById("page-footer").style.display = "block";
   history.replaceState(null,"","#world");
+  loadKmonVideoPosters(document.getElementById("videos"), false);
   window.scrollTo(0,0);
 }
 introEnter.addEventListener("click",enterKmonWorld);
@@ -4163,6 +4183,11 @@ function updatePage() {
   document.getElementById("oni-detail").style.display = selectedPage === "oni-detail" ? "block" : "none";
   document.getElementById("page-footer").style.display = (isDetailPage || isIndexPage || isCardCollection) ? "none" : "block";
   document.getElementById("bottom-nav").style.display = (isDetailPage || isIndexPage || isCardCollection) ? "none" : "grid";
+  if (showHome || isEpisodeList) loadKmonVideoPosters(episodes, isEpisodeList);
+  if (selectedPage) {
+    loadKmonVideoPosters(document.getElementById(selectedPage));
+    openKmonGallery(selectedPage.replace(/-detail$/, "-gallery"));
+  }
   if (isIndexPage) renderMonsterIndex(monsterIndexPage);
   if (changed && kmonIsList(hash) && kmonListScroll.has(hash)) {
     const position = kmonListScroll.get(hash);
