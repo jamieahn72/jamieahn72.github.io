@@ -2004,6 +2004,17 @@ if (/Android/i.test(navigator.userAgent) &&
   <div class="detail-bottom"><a class="detail-back" href="#monster-index">← 도감으로 돌아가기</a></div>
 </main>
 
+<main id="oni-detail" class="character-detail">
+  <a class="detail-back" href="#monster-index">← 도감으로 돌아가기</a>
+  <div class="detail-heading">
+    <div class="label">KMON CHARACTER</div>
+    <h1>오니 (Oni)</h1>
+    <p class="detail-intro">일본 요괴 : 오니</p>
+  </div>
+  <div class="character-gallery" id="oni-gallery"></div>
+  <div class="detail-bottom"><a class="detail-back" href="#monster-index">← 도감으로 돌아가기</a></div>
+</main>
+
 <footer id="page-footer"><div>© Kmon · Discover Korean Monsters</div></footer>
 
 <nav class="bottom-nav" id="bottom-nav" aria-label="주요 메뉴">
@@ -2049,7 +2060,7 @@ function renderCharacterDescription(element, description, characterName) {
   if (!element) return;
   element.textContent = description;
   const lines = description.split("\n");
-  const abilityIndex = lines.findIndex(line => /^(고유 능력|Special Ability|专属能力|固有能力|Năng lực đặc biệt)\s*\|/.test(line) || (["geuseundae", "dokkaebi", "gumiho", "jiangshi", "dracula", "frankenstein"].includes(characterName) && /^(Kemampuan Khusus|Habilidad especial|Capacité spéciale|Besondere Fähigkeit|Habilidade especial)\s*\|/.test(line)));
+  const abilityIndex = lines.findIndex(line => /^(고유 능력|Special Ability|专属能力|固有能力|Năng lực đặc biệt)\s*\|/.test(line) || (["geuseundae", "dokkaebi", "gumiho", "jiangshi", "dracula", "frankenstein", "oni"].includes(characterName) && /^(Kemampuan Khusus|Habilidad especial|Capacité spéciale|Besondere Fähigkeit|Habilidade especial)\s*\|/.test(line)));
   if (abilityIndex < 0) return;
   element.textContent = lines.slice(0, abilityIndex).join("\n").trimEnd();
   const title = document.createElement("strong");
@@ -2155,7 +2166,8 @@ const monsters = [
   {name:"구미호 (Gumiho)", description:"요괴 : 구미호", thumbnail:"gumiho_thumbnail_1.png", hash:"#gumiho"},
   {"name":"강시 (Jiangshi)","description":"중국 요괴 : 강시","thumbnail":"Jiangshi_thumbnail_1.webp","hash":"#jiangshi"},
   {"name":"드라큘라 (Dracula)","description":"루마니아 흡혈귀 : 드라큘라","thumbnail":"dracula_thumbnail_1.webp","hash":"#dracula"},
-  {"name":"프랑켄슈타인 (Frankenstein)","description":"영국의 인조 괴물 : 프랑켄슈타인","thumbnail":"frankenstein_thumbnail_1.webp","hash":"#frankenstein"}
+  {"name":"프랑켄슈타인 (Frankenstein)","description":"영국의 인조 괴물 : 프랑켄슈타인","thumbnail":"frankenstein_thumbnail_1.webp","hash":"#frankenstein"},
+  {"name":"오니 (Oni)","description":"일본 요괴 : 오니","thumbnail":"oni_thumbnail_1.webp","hash":"#oni"}
 ];
 const MONSTERS_PER_PAGE = 12;
 let monsterIndexPage = 1;
@@ -3711,7 +3723,66 @@ for (const [language, translation] of Object.entries(pageTranslations)) {
 }
 createGallery("frankenstein-gallery", ["frankenstein_1.webp", "frankenstein_2.webp", "frankenstein_3.webp", "frankenstein_4.webp"], frankensteinTranslations.ko[2], false);
 
+const oniTranslations = {
+  "ko": [
+    "오니 (Oni)",
+    "일본 요괴 : 오니",
+    "묵직한 쇠몽둥이를 어깨에 걸치고, 힘쓸 일이 생기면 누구보다 먼저 나서는 요괴, 오니!\n\n일본의 옛이야기에서 전해 내려오는 요괴로, 뿔과 송곳니가 나 있고 힘이 무척 세다. 호랑이무늬 옷을 두르고 쇠몽둥이를 든 모습으로도 잘 알려져 있다.\n\n붉은 얼굴에 굵은 눈썹, 복슬복슬한 크림색 머리 사이로 솟은 줄무늬 뿔 두 개가 눈에 띈다. 아랫입술 양쪽에는 송곳니가 삐죽 솟아 있고, 팔에는 작은 X자 반창고를 붙이고 다닌다. 묵직한 쇠몽둥이도 어깨에 툭 걸치면 한 손으로 거뜬히 들고 다닌다.\n\n오니는 기분이 얼굴에 금방 드러난다. 못마땅할 때는 굵은 눈썹이 바짝 모이고, 뜻밖의 일에는 눈과 입이 동시에 커진다. 자기가 해낼 수 있는 일이라면 말이 끝나기도 전에 가슴을 펴고 앞으로 나선다.\n\n친구가 힘에 부치는 일을 하고 있으면 말없이 다가가 한쪽을 들어 준다. 고맙다는 말을 들으면 괜히 헛기침을 하면서도, 올라가는 입꼬리까지는 숨기지 못한다.\n\n고유 능력 | 용기와 결단\n어려운 일 앞에서 망설일 때 용기를 내고, 마음먹은 일을 행동으로 옮길 수 있도록 돕는 힘을 가진다."
+  ],
+  "en": [
+    "Oni",
+    "Japanese yokai: Oni",
+    "With a heavy iron club resting on his shoulder, Oni is the first to step forward whenever strength is needed!\n\nA yokai passed down in Japanese folktales, Oni has horns, fangs and immense strength. He is also well known for wearing tiger-striped clothing and carrying an iron club.\n\nHis red face, bushy eyebrows and two striped horns jutting out of his fluffy cream-colored hair are hard to miss. Fangs stick up on either side of his lower lip, and he wears a small X-shaped bandage on his arm. He carries his heavy iron club effortlessly in one hand, resting it on his shoulder.\n\nOni's feelings show on his face straight away. When displeased, he draws his thick eyebrows together; when surprised, his eyes and mouth open wide at once. If it's something he can handle, he puffs out his chest and steps forward before anyone has finished speaking.\n\nWhen a friend struggles with a heavy task, he quietly walks over and lifts one end. When thanked, he clears his throat for no particular reason, but he cannot hide the smile creeping onto his face.\n\nSpecial Ability | Courage and Resolve\nHe has the power to help people find courage when facing a difficult task and turn their decisions into action."
+  ],
+  "zh": [
+    "鬼（Oni）",
+    "日本妖怪：鬼",
+    "肩扛沉甸甸的铁棒，只要有需要出力的事，就比谁都先站出来的妖怪——鬼！\n\n鬼是日本民间故事中流传下来的妖怪，长着犄角和獠牙，力气非常大。身披虎纹衣、手持铁棒的形象也广为人知。\n\n红红的脸、浓浓的眉毛，以及从蓬松的奶油色头发中伸出的两只条纹犄角格外显眼。下唇两侧翘着獠牙，手臂上贴着小小的X形创可贴。沉重的铁棒随手往肩上一搭，他用一只手就能轻松扛着走。\n\n鬼的心情总是立刻写在脸上。不高兴时，浓眉紧紧皱在一起；遇到意外时，眼睛和嘴巴同时张大。只要是自己能做到的事，别人话未说完，他就挺起胸膛走上前去。\n\n看到朋友做着吃力的活儿，他会一声不响地走过去帮忙抬起一头。听到感谢时，他会故作镇定地清清嗓子，却藏不住渐渐上扬的嘴角。\n\n专属能力 | 勇气与决断\n拥有在困难面前犹豫时帮助人们鼓起勇气、将下定决心的事付诸行动的力量。"
+  ],
+  "ja": [
+    "鬼（Oni）",
+    "日本の妖怪：鬼",
+    "ずっしりとした金棒を肩に担ぎ、力仕事があれば誰よりも先に名乗り出る妖怪、鬼！\n\n日本の昔話に伝わる妖怪で、角と牙があり、たいへんな力持ち。虎柄の衣をまとい、金棒を手にした姿でもよく知られている。\n\n赤い顔に太い眉、ふわふわしたクリーム色の髪から突き出た二本のしま模様の角が目を引く。下唇の両脇には牙がにょきっと伸び、腕には小さなX字のばんそうこうを貼っている。重い金棒も肩にひょいと担げば、片手で軽々と持ち歩ける。\n\n鬼は気持ちがすぐ顔に出る。気に入らないときは太い眉がきゅっと寄り、思いがけないことが起きると目も口も同時に大きく開く。自分にできることなら、話が終わる前に胸を張って前に出る。\n\n友だちが力仕事に苦労していると、黙って近づき、片方を持ち上げてあげる。お礼を言われると照れ隠しにせき払いをするが、上がっていく口角までは隠せない。\n\n固有能力 | 勇気と決断\n難しいことを前にためらうとき、勇気を出し、心に決めたことを行動に移せるよう助ける力を持つ。"
+  ],
+  "vi": [
+    "Oni",
+    "Yêu quái Nhật Bản: Oni",
+    "Vác chiếc chùy sắt nặng trịch trên vai, Oni là yêu quái luôn xung phong trước tiên mỗi khi cần đến sức mạnh!\n\nLà yêu quái được lưu truyền trong các câu chuyện dân gian Nhật Bản, Oni có sừng, răng nanh và sức mạnh phi thường. Hình ảnh mặc trang phục vằn hổ và cầm chùy sắt cũng rất quen thuộc.\n\nKhuôn mặt đỏ, đôi lông mày rậm cùng hai chiếc sừng có sọc nhô lên giữa mái tóc màu kem bồng bềnh rất nổi bật. Hai chiếc răng nanh nhô lên ở hai bên môi dưới, còn trên cánh tay có một miếng băng cá nhân nhỏ hình chữ X. Chiếc chùy sắt nặng trịch chỉ cần đặt lên vai là anh có thể dễ dàng mang đi bằng một tay.\n\nCảm xúc của Oni hiện ngay trên khuôn mặt. Khi không vừa ý, đôi lông mày rậm nhíu chặt; khi gặp chuyện bất ngờ, mắt và miệng cùng mở to. Nếu đó là việc mình làm được, anh ưỡn ngực bước lên trước khi người khác kịp nói hết câu.\n\nThấy bạn bè chật vật với việc nặng, anh lặng lẽ đến gần và đỡ một đầu. Khi được cảm ơn, anh hắng giọng như để che giấu sự ngượng ngùng, nhưng không giấu được khóe miệng đang nhếch lên.\n\nNăng lực đặc biệt | Dũng khí và quyết tâm\nCó sức mạnh giúp mọi người lấy hết can đảm khi do dự trước khó khăn và biến điều đã quyết tâm thành hành động."
+  ],
+  "id": [
+    "Oni",
+    "Yokai Jepang: Oni",
+    "Dengan gada besi yang berat di bahunya, Oni adalah yokai yang paling dahulu maju setiap kali ada pekerjaan yang membutuhkan tenaga!\n\nYokai yang diwariskan dalam cerita rakyat Jepang ini memiliki tanduk, taring, dan kekuatan yang luar biasa. Ia juga dikenal dengan pakaian bercorak belang harimau dan gada besinya.\n\nWajah merah, alis tebal, dan dua tanduk bergaris yang mencuat dari rambutnya yang lebat dan berwarna krem sangat mencolok. Taringnya menyembul di kedua sisi bibir bawah, dan di lengannya terpasang plester kecil berbentuk X. Gada besinya yang berat cukup ia sandarkan di bahu dan dapat dibawa dengan mudah menggunakan satu tangan.\n\nPerasaan Oni langsung terlihat di wajahnya. Saat tidak senang, alis tebalnya mengerut rapat; saat terkejut, mata dan mulutnya terbuka lebar bersamaan. Jika pekerjaan itu sanggup ia lakukan, ia membusungkan dada dan maju bahkan sebelum orang lain selesai berbicara.\n\nSaat seorang teman kesulitan mengerjakan tugas berat, ia diam-diam menghampiri dan membantu mengangkat salah satu ujungnya. Ketika mendengar ucapan terima kasih, ia berdeham untuk menutupi rasa malu, tetapi senyum di sudut bibirnya tetap terlihat.\n\nKemampuan Khusus | Keberanian dan Tekad\nMemiliki kekuatan untuk membantu orang mengumpulkan keberanian saat ragu menghadapi kesulitan dan mewujudkan tekad mereka dalam tindakan."
+  ],
+  "es": [
+    "Oni",
+    "Yokai japonés: Oni",
+    "Con una pesada maza de hierro al hombro, ¡Oni es el yokai que da el primer paso cada vez que hace falta fuerza!\n\nEste yokai de los cuentos tradicionales japoneses tiene cuernos, colmillos y una fuerza extraordinaria. También es conocido por llevar ropa con rayas de tigre y empuñar una maza de hierro.\n\nSu rostro rojo, sus cejas pobladas y los dos cuernos rayados que sobresalen de su esponjoso pelo color crema llaman la atención. Dos colmillos asoman a ambos lados de su labio inferior y lleva una pequeña tirita en forma de X en el brazo. Le basta con apoyar la pesada maza en el hombro para llevarla sin esfuerzo con una sola mano.\n\nLas emociones de Oni se reflejan enseguida en su cara. Cuando algo le disgusta, junta sus gruesas cejas; cuando sucede algo inesperado, abre mucho los ojos y la boca a la vez. Si se trata de algo que puede hacer, saca pecho y da un paso al frente antes de que los demás terminen de hablar.\n\nSi un amigo tiene dificultades con un trabajo pesado, se acerca sin decir palabra y le ayuda a levantar un extremo. Cuando le dan las gracias, carraspea para disimular su vergüenza, pero no puede ocultar la sonrisa que se dibuja en sus labios.\n\nHabilidad especial | Valor y determinación\nTiene el poder de ayudar a las personas a reunir valor cuando dudan ante una dificultad y llevar a la práctica aquello que han decidido hacer."
+  ],
+  "fr": [
+    "Oni",
+    "Yokai japonais : Oni",
+    "Sa lourde massue de fer sur l’épaule, Oni est le premier des yokai à se porter volontaire dès qu’il faut de la force !\n\nIssu des contes traditionnels japonais, ce yokai possède des cornes, des crocs et une force exceptionnelle. Il est aussi bien connu pour sa tenue tigrée et sa massue de fer.\n\nSon visage rouge, ses sourcils épais et les deux cornes rayées qui émergent de sa chevelure duveteuse couleur crème attirent le regard. Deux crocs pointent de chaque côté de sa lèvre inférieure, et il porte un petit pansement en forme de X sur le bras. Il lui suffit de poser sa lourde massue sur l’épaule pour la transporter sans effort d’une seule main.\n\nLes émotions d’Oni se lisent aussitôt sur son visage. Quand quelque chose lui déplaît, ses gros sourcils se rapprochent ; quand il est surpris, ses yeux et sa bouche s’ouvrent grand en même temps. S’il s’agit d’une tâche à sa portée, il bombe le torse et s’avance avant même que les autres aient fini de parler.\n\nLorsqu’un ami peine à accomplir un travail lourd, il s’approche en silence et l’aide à soulever un côté. Quand on le remercie, il se racle la gorge pour cacher sa gêne, mais il ne parvient pas à dissimuler le sourire qui se dessine aux coins de ses lèvres.\n\nCapacité spéciale | Courage et détermination\nIl possède le pouvoir d’aider chacun à trouver le courage lorsqu’il hésite devant une difficulté et à mettre ses décisions en pratique."
+  ],
+  "de": [
+    "Oni",
+    "Japanischer Yokai: Oni",
+    "Mit seiner schweren Eisenkeule auf der Schulter ist Oni der Yokai, der als Erster vortritt, wenn Muskelkraft gefragt ist!\n\nDieser Yokai aus japanischen Volksgeschichten hat Hörner, Fangzähne und außergewöhnliche Kräfte. Bekannt ist er auch für seine Kleidung mit Tigermuster und seine Eisenkeule.\n\nSein rotes Gesicht, die buschigen Augenbrauen und zwei gestreifte Hörner, die aus seinem flauschigen cremefarbenen Haar ragen, fallen sofort auf. Auf beiden Seiten seiner Unterlippe stehen Fangzähne hervor, und am Arm trägt er ein kleines X-förmiges Pflaster. Seine schwere Eisenkeule legt er sich einfach auf die Schulter und trägt sie mühelos mit einer Hand.\n\nOnis Gefühle stehen ihm sofort ins Gesicht geschrieben. Wenn ihm etwas nicht gefällt, zieht er seine dicken Augenbrauen zusammen; bei einer Überraschung reißt er gleichzeitig Augen und Mund auf. Wenn er eine Aufgabe bewältigen kann, streckt er die Brust heraus und tritt vor, noch bevor die anderen ausgesprochen haben.\n\nWenn sich ein Freund mit einer schweren Arbeit abmüht, kommt er wortlos herüber und hilft, ein Ende anzuheben. Wird ihm gedankt, räuspert er sich verlegen, doch die hochgezogenen Mundwinkel kann er nicht verbergen.\n\nBesondere Fähigkeit | Mut und Entschlossenheit\nEr besitzt die Kraft, Menschen dabei zu helfen, angesichts einer schwierigen Aufgabe Mut zu fassen und ihre Entschlüsse in die Tat umzusetzen."
+  ],
+  "pt": [
+    "Oni",
+    "Yokai japonês: Oni",
+    "Com uma pesada clava de ferro ao ombro, Oni é o primeiro yokai a avançar sempre que é preciso fazer força!\n\nEste yokai, que vem dos contos tradicionais japoneses, tem chifres, presas e uma força extraordinária. Também é conhecido por usar roupa com listras de tigre e carregar uma clava de ferro.\n\nO rosto vermelho, as sobrancelhas grossas e os dois chifres listrados que se erguem entre os cabelos fofos de cor creme chamam a atenção. Duas presas sobressaem dos lados do lábio inferior, e ele usa um pequeno curativo em forma de X no braço. Basta apoiar a pesada clava no ombro para carregá-la tranquilamente com uma só mão.\n\nOs sentimentos de Oni aparecem logo no seu rosto. Quando algo o desagrada, junta as sobrancelhas grossas; quando é surpreendido, arregala os olhos e abre a boca ao mesmo tempo. Se for algo que consegue fazer, estufa o peito e dá um passo à frente antes mesmo de os outros terminarem de falar.\n\nAo ver um amigo com dificuldade num trabalho pesado, aproxima-se em silêncio e ajuda a levantar uma das pontas. Quando lhe agradecem, pigarreia para disfarçar a timidez, mas não consegue esconder o sorriso que surge nos cantos da boca.\n\nHabilidade especial | Coragem e determinação\nTem o poder de ajudar as pessoas a encontrar coragem quando hesitam diante de uma dificuldade e a transformar em ação aquilo que decidiram fazer."
+  ]
+};
+for (const [language, translation] of Object.entries(pageTranslations)) {
+  const detail = oniTranslations[language];
+  translation.monsters.push(detail.slice(0, 2));
+  translation.details.oni = detail;
+}
+
 let activeLanguage = "ko";
+createGallery("oni-gallery", ["oni_1.webp", "oni_2.webp", "oni_3.webp", "oni_4.webp"], oniTranslations.ko[2], false);
 function applyPageTranslations(language) {
   const t = pageTranslations[language] || pageTranslations.ko;
   activeLanguage = pageTranslations[language] ? language : "ko";
@@ -3997,7 +4068,8 @@ function updatePage() {
     "#gumiho":"gumiho-detail",
     "#jiangshi":"jiangshi-detail",
     "#dracula":"dracula-detail",
-    "#frankenstein":"frankenstein-detail"
+    "#frankenstein":"frankenstein-detail",
+    "#oni":"oni-detail"
   };
   const selectedPage = pages[hash] || null;
   const isDetailPage = selectedPage !== null;
@@ -4030,6 +4102,7 @@ function updatePage() {
     document.getElementById("jiangshi-detail").style.display = "none";
     document.getElementById("dracula-detail").style.display = "none";
     document.getElementById("frankenstein-detail").style.display = "none";
+    document.getElementById("oni-detail").style.display = "none";
     document.getElementById("monster-index-page").style.display = "none";
     document.getElementById("card-collection-page").style.display = "none";
     document.getElementById("page-footer").style.display = "none";
@@ -4084,6 +4157,7 @@ function updatePage() {
   document.getElementById("jiangshi-detail").style.display = selectedPage === "jiangshi-detail" ? "block" : "none";
   document.getElementById("dracula-detail").style.display = selectedPage === "dracula-detail" ? "block" : "none";
   document.getElementById("frankenstein-detail").style.display = selectedPage === "frankenstein-detail" ? "block" : "none";
+  document.getElementById("oni-detail").style.display = selectedPage === "oni-detail" ? "block" : "none";
   document.getElementById("page-footer").style.display = (isDetailPage || isIndexPage || isCardCollection) ? "none" : "block";
   document.getElementById("bottom-nav").style.display = (isDetailPage || isIndexPage || isCardCollection) ? "none" : "grid";
   if (isIndexPage) renderMonsterIndex(monsterIndexPage);
