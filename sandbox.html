@@ -2206,9 +2206,10 @@ function renderMonsterIndex(page=1) {
     const art = document.createElement("div");
     art.className = "card-art";
     const image = document.createElement("img");
-    image.src = monster.thumbnail;
+    image.loading = "eager";
+    image.decoding = "async";
     image.alt = localizedMonster[0];
-    image.loading = "lazy"; image.decoding = "async";
+    image.src = monster.thumbnail;
     art.appendChild(image);
     const title = document.createElement("h3");
     title.textContent = localizedMonster[0];
