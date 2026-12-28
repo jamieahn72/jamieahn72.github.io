@@ -2174,26 +2174,6 @@ const monsters = [
 ];
 const MONSTERS_PER_PAGE = 12;
 let monsterIndexPage = 1;
-const bestiaryImageCache = new Map();
-function prepareBestiaryImage(src) {
-  if (!bestiaryImageCache.has(src)) {
-    const img = new Image();
-    img.loading = "eager";
-    img.decoding = "async";
-    bestiaryImageCache.set(src, img);
-    img.src = src;
-  }
-  return bestiaryImageCache.get(src);
-}
-// Warm first-page artwork before the second page to reduce initial contention.
-const bestiaryWarmList = monsters.filter(m => m.thumbnail && !m.placeholder);
-const firstPageWarm = bestiaryWarmList.slice(0, MONSTERS_PER_PAGE).map(m => {
-  const img = prepareBestiaryImage(m.thumbnail);
-  return img.decode ? img.decode().catch(() => {}) : Promise.resolve();
-});
-Promise.all(firstPageWarm).then(() => {
-  bestiaryWarmList.slice(MONSTERS_PER_PAGE).forEach(m => prepareBestiaryImage(m.thumbnail));
-});
 
 function renderMonsterIndex(page=1) {
   const grid = document.getElementById("monster-index-grid");
@@ -2225,8 +2205,10 @@ function renderMonsterIndex(page=1) {
     if (monster.hash) content.href = monster.hash;
     const art = document.createElement("div");
     art.className = "card-art";
-    const image = prepareBestiaryImage(monster.thumbnail);
+    const image = document.createElement("img");
+    image.src = monster.thumbnail;
     image.alt = localizedMonster[0];
+    image.loading = "lazy"; image.decoding = "async";
     art.appendChild(image);
     const title = document.createElement("h3");
     title.textContent = localizedMonster[0];
