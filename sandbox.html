@@ -2179,16 +2179,12 @@ function prepareBestiaryImage(src) {
   if (!bestiaryImageCache.has(src)) {
     const img = new Image();
     img.loading = "eager";
-    const ready = new Promise(resolve => {
-      img.onload = () => { if (img.decode) img.decode().catch(() => {}).then(resolve); else resolve(); };
-      img.onerror = resolve;
-    });
-    bestiaryImageCache.set(src, {img, ready});
+    img.decoding = "async";
+    bestiaryImageCache.set(src, img);
     img.src = src;
   }
-  return bestiaryImageCache.get(src).ready;
+  return bestiaryImageCache.get(src);
 }
-let bestiaryRenderVersion = 0;
 monsters.filter(m => m.thumbnail && !m.placeholder).forEach(m => prepareBestiaryImage(m.thumbnail));
 
 function renderMonsterIndex(page=1) {
@@ -2197,7 +2193,6 @@ function renderMonsterIndex(page=1) {
   if (!grid || !pagination) return;
   const pageCount = Math.max(1,Math.ceil(monsters.length/MONSTERS_PER_PAGE));
   monsterIndexPage = Math.min(Math.max(1,page),pageCount);
-  const renderVersion = ++bestiaryRenderVersion;
   grid.innerHTML = "";
   const start = (monsterIndexPage-1)*MONSTERS_PER_PAGE;
   const visible = monsters.slice(start,start+MONSTERS_PER_PAGE);
@@ -2222,12 +2217,8 @@ function renderMonsterIndex(page=1) {
     if (monster.hash) content.href = monster.hash;
     const art = document.createElement("div");
     art.className = "card-art";
-    const image = document.createElement("img");
-    image.loading = "eager";
-    image.decoding = "async";
+    const image = prepareBestiaryImage(monster.thumbnail);
     image.alt = localizedMonster[0];
-    image.style.visibility = "hidden";
-    image.src = monster.thumbnail;
     art.appendChild(image);
     const title = document.createElement("h3");
     title.textContent = localizedMonster[0];
@@ -2247,15 +2238,6 @@ function renderMonsterIndex(page=1) {
     card.appendChild(label);
     grid.appendChild(card);
   }
-
-  const pageImages = Array.from(grid.querySelectorAll(".card-art img"));
-  Promise.all(pageImages.map(img => Promise.race([
-    prepareBestiaryImage(img.getAttribute("src")).then(() => img.decode ? img.decode().catch(() => {}) : undefined),
-    new Promise(resolve => setTimeout(resolve, 5000))
-  ]))).then(() => {
-    if (renderVersion !== bestiaryRenderVersion) return;
-    pageImages.forEach(img => { img.style.visibility = ""; });
-  });
 
   pagination.innerHTML = "";
   for (let i=1;i<=pageCount;i++) {
