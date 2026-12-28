@@ -2185,7 +2185,15 @@ function prepareBestiaryImage(src) {
   }
   return bestiaryImageCache.get(src);
 }
-monsters.filter(m => m.thumbnail && !m.placeholder).forEach(m => prepareBestiaryImage(m.thumbnail));
+// Warm first-page artwork before the second page to reduce initial contention.
+const bestiaryWarmList = monsters.filter(m => m.thumbnail && !m.placeholder);
+const firstPageWarm = bestiaryWarmList.slice(0, MONSTERS_PER_PAGE).map(m => {
+  const img = prepareBestiaryImage(m.thumbnail);
+  return img.decode ? img.decode().catch(() => {}) : Promise.resolve();
+});
+Promise.all(firstPageWarm).then(() => {
+  bestiaryWarmList.slice(MONSTERS_PER_PAGE).forEach(m => prepareBestiaryImage(m.thumbnail));
+});
 
 function renderMonsterIndex(page=1) {
   const grid = document.getElementById("monster-index-grid");
