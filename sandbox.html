@@ -2185,15 +2185,11 @@ function prepareBestiaryImage(src) {
   }
   return bestiaryImageCache.get(src);
 }
-// Warm first-page artwork before the second page to reduce initial contention.
-const bestiaryWarmList = monsters.filter(m => m.thumbnail && !m.placeholder);
-const firstPageWarm = bestiaryWarmList.slice(0, MONSTERS_PER_PAGE).map(m => {
-  const img = prepareBestiaryImage(m.thumbnail);
-  return img.decode ? img.decode().catch(() => {}) : Promise.resolve();
-});
-Promise.all(firstPageWarm).then(() => {
-  bestiaryWarmList.slice(MONSTERS_PER_PAGE).forEach(m => prepareBestiaryImage(m.thumbnail));
-});
+// Warm thumbnails after initial interface setup, without blocking rendering.
+function warmBestiaryThumbnails() {
+  const list = monsters.filter(m => m.thumbnail && !m.placeholder);
+  list.forEach(m => prepareBestiaryImage(m.thumbnail));
+}
 
 function renderMonsterIndex(page=1) {
   const grid = document.getElementById("monster-index-grid");
@@ -4010,6 +4006,10 @@ document.addEventListener("click", (event) => {
 // 저장된 언어 불러오기
 const savedLanguage = localStorage.getItem("kmon-language") || "en";
 setLanguage(savedLanguage);
+window.addEventListener("load", () => {
+  if ("requestIdleCallback" in window) requestIdleCallback(warmBestiaryThumbnails, {timeout: 800});
+  else setTimeout(warmBestiaryThumbnails, 100);
+}, {once: true});
 /* 입장 버튼 */
 const introScreen = document.getElementById("intro-screen");
 const introEnter = document.getElementById("intro-enter");
