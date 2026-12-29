@@ -2485,7 +2485,6 @@ function createGallery(galleryId, images, description, loadManifest = true) {
 function createKmonStill(fileName, index) {
   const image = document.createElement("img");
   image.alt = "캐릭터 이미지 " + (index + 1);
-  const mobile = kmonMobileGallery();
   image.loading = index < 2 ? "eager" : "lazy";
   image.decoding = "async";
 
@@ -2496,7 +2495,7 @@ function createKmonStill(fileName, index) {
     image.width = size[1];
     image.height = size[2];
   }
-  image.fetchPriority = index < (mobile ? 2 : 1) ? "high" : index === 1 ? "auto" : "low";
+  image.fetchPriority = index === 0 ? "high" : index === 1 ? "auto" : "low";
   kmonSetImage(image, kmonStillSource(fileName, index), fileName);
   return image;
 }
@@ -2553,20 +2552,15 @@ function kmonCanPrefetch() {
   return !connection?.saveData && !/^(slow-)?2g$/.test(connection?.effectiveType || "");
 }
 
-function kmonWarmBestiary(grid, page) {
-  if (!kmonMobileGallery() || !kmonCanPrefetch()) return;
+function kmonWarmNextIndexPage(grid, page) {
   const nextStart = page * MONSTERS_PER_PAGE;
+  if (!kmonMobileGallery() || nextStart >= monsters.length || !kmonCanPrefetch()) return;
   const images = [...grid.querySelectorAll('img[loading="eager"]')];
   Promise.allSettled(images.map(image => typeof image.decode === "function" ? image.decode() : undefined)).then(() => {
     const warm = () => {
       if (location.hash !== "#monster-index" || monsterIndexPage !== page || document.hidden ||
           document.documentElement.dataset.kmonAuth) return;
-      if (nextStart < monsters.length) kmonPrepareBestiary("monster-index", nextStart, "low");
-      const start = nextStart - MONSTERS_PER_PAGE;
-      for (const monster of monsters.slice(start, start + 2)) {
-        const file = kmonGalleryLeadFiles[monster.hash?.slice(1)]?.[0];
-        if (file) kmonPreloadImage(kmonStillSource(file, 0), "low");
-      }
+      kmonPrepareBestiary("monster-index", nextStart, "low");
     };
     if ("requestIdleCallback" in window) requestIdleCallback(warm, {timeout:600});
     else setTimeout(warm, 100);
@@ -2646,7 +2640,7 @@ function renderMonsterIndex(page=1) {
     button.addEventListener("click",()=>renderMonsterIndex(i));
     pagination.appendChild(button);
   }
-  kmonWarmBestiary(grid, pageToRender);
+  kmonWarmNextIndexPage(grid, pageToRender);
 }
 
   /* 메인 홈페이지 번역 */
