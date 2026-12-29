@@ -6,6 +6,67 @@
 <meta name="theme-color" content="#F7F2E9">
 <title>KMON - Korean Monster Universe</title>
 <script>
+const kmonAvifImages = {
+  "KMON_intro_final_approved.webp": "testnet-media/optimized/KMON_intro_final_approved-b91540dfa3fa.avif",
+  "bbeaq_1.webp": "testnet-media/optimized/bbeaq_1-e83f778938be.avif",
+  "bbeaq_2.webp": "testnet-media/optimized/bbeaq_2-c3a080e1da40.avif",
+  "bbeaq_3.webp": "testnet-media/optimized/bbeaq_3-b5a4da932085.avif",
+  "chemi_1.webp": "testnet-media/optimized/chemi_1-33ce30cae3eb.avif",
+  "chemi_2.webp": "testnet-media/optimized/chemi_2-d7db7e67ce83.avif",
+  "chery_1.webp": "testnet-media/optimized/chery_1-fc69fd5132b6.avif",
+  "chery_2.webp": "testnet-media/optimized/chery_2-ecba792cf9c2.avif",
+  "chery_3.webp": "testnet-media/optimized/chery_3-93b2e9b72244.avif",
+  "chesy_0.webp": "testnet-media/optimized/chesy_0-1f2643cc9add.avif",
+  "chesy_1.webp": "testnet-media/optimized/chesy_1-d8e1aa436d73.avif",
+  "chesy_2.webp": "testnet-media/optimized/chesy_2-03908ea2fcbf.avif",
+  "chesy_3.webp": "testnet-media/optimized/chesy_3-88d5b6de2fd8.avif",
+  "ddboaq_1.webp": "testnet-media/optimized/ddboaq_1-8dc05fefc213.avif",
+  "ddboaq_2.webp": "testnet-media/optimized/ddboaq_2-0c19642d01f4.avif",
+  "ddboaq_3.webp": "testnet-media/optimized/ddboaq_3-1697466c1bf5.avif",
+  "dong_boy_1.webp": "testnet-media/optimized/dong_boy_1-9cca4571abd7.avif",
+  "dong_boy_2.webp": "testnet-media/optimized/dong_boy_2-1013094b5cbd.avif",
+  "dong_boy_3.webp": "testnet-media/optimized/dong_boy_3-373b6d8d98de.avif",
+  "dong_girl_1.webp": "testnet-media/optimized/dong_girl_1-df440e2aeab7.avif",
+  "dong_girl_2.webp": "testnet-media/optimized/dong_girl_2-9e66a884ec43.avif",
+  "dong_girl_3.webp": "testnet-media/optimized/dong_girl_3-4630b0705aab.avif",
+  "egg_1.webp": "testnet-media/optimized/egg_1-29f162a2a439.avif",
+  "sero_1.webp": "testnet-media/optimized/sero_1-fb150ce2bc93.avif",
+  "sero_2.webp": "testnet-media/optimized/sero_2-d418dc28d31b.avif",
+  "sero_3.webp": "testnet-media/optimized/sero_3-39fdaa805b0b.avif",
+  "sero_4.webp": "testnet-media/optimized/sero_4-e9f1ce755ee9.avif",
+  "testnet-media/gallery-ddboaq_2-640.webp": "testnet-media/optimized/gallery-ddboaq_2-640-06739965a909.avif",
+  "water_ghost_1.webp": "testnet-media/optimized/water_ghost_1-502f56e4d03a.avif",
+  "water_ghost_2.webp": "testnet-media/optimized/water_ghost_2-79b7caee211c.avif",
+  "water_ghost_3.webp": "testnet-media/optimized/water_ghost_3-07baafa539f6.avif",
+  "water_ghost_4.webp": "testnet-media/optimized/water_ghost_4-89e74c84550b.avif"
+};
+const kmonAvifReady = new Promise(resolve => {
+  const probe = new Image();
+  probe.onload = () => resolve(true);
+  probe.onerror = () => resolve(false);
+  probe.src = "data:image/avif;base64,AAAAIGZ0eXBhdmlmAAAAAGF2aWZtaWYxbWlhZk1BMUIAAADrbWV0YQAAAAAAAAAhaGRscgAAAAAAAAAAcGljdAAAAAAAAAAAAAAAAAAAAAAOcGl0bQAAAAAAAQAAAB5pbG9jAAAAAEQAAAEAAQAAAAEAAAETAAAAIwAAAChpaW5mAAAAAAABAAAAGmluZmUCAAAAAAEAAGF2MDFDb2xvcgAAAABqaXBycAAAAEtpcGNvAAAAFGlzcGUAAAAAAAAAAgAAAAIAAAAQcGl4aQAAAAADCAgIAAAADGF2MUOBAAwAAAAAE2NvbHJuY2x4AAEADQAGgAAAABdpcG1hAAAAAAAAAAEAAQQBAoMEAAAAK21kYXQSAAoIGAA2iAhoNCAyFRTHh4ZlAgggnlAAAABIWtlc1jAXYA==";
+});
+
+function kmonWithImageSource(source, apply) {
+  const key = source.replace(/^\.\//, "").split(/[?#]/, 1)[0];
+  const avif = Object.prototype.hasOwnProperty.call(kmonAvifImages, key) ? kmonAvifImages[key] : null;
+  if (!avif) return apply(source);
+  kmonAvifReady.then(supported => apply(supported ? avif : source));
+}
+
+const kmonPendingImages = new WeakMap();
+
+function kmonSetImage(image, source, fallback = source) {
+  const request = {};
+  kmonPendingImages.set(image, request);
+  function load(url) {
+    if (kmonPendingImages.get(image) !== request) return;
+    image.onerror = url === fallback ? null : () => load(url === source ? fallback : source);
+    image.src = url;
+  }
+  kmonWithImageSource(source, load);
+}
+
 const monsters = [
   {name:"세로(Sero)", description:"Kmon팀의 리더(저승사자)", thumbnail:"testnet-media/thumb-sero_thumbnail_1.webp", hash:"#sero"},
   {name:"체시(Chesy)", description:"Kmon팀소속, 세자매의 맏언니(처녀귀신)", thumbnail:"testnet-media/thumb-chesy_thumbnail_1.webp", hash:"#chesy"},
@@ -68,12 +129,14 @@ const kmonPreloadedImages = new Set();
 function kmonPreloadImage(source, priority = "auto") {
   if (kmonPreloadedImages.has(source)) return;
   kmonPreloadedImages.add(source);
-  const link = document.createElement("link");
-  link.rel = "preload";
-  link.as = "image";
-  link.fetchPriority = priority;
-  link.href = source;
-  document.head.append(link);
+  kmonWithImageSource(source, url => {
+    const link = document.createElement("link");
+    link.rel = "preload";
+    link.as = "image";
+    link.fetchPriority = priority;
+    link.href = url;
+    document.head.append(link);
+  });
 }
 
 function kmonPrepareBestiary(route, start = 0, priority = "auto") {
@@ -95,7 +158,9 @@ function kmonShowImagePreview(image, group, source) {
 
   const cols = 9;
   const rows = Math.ceil(Object.keys(positions).length / cols);
-  image.style.backgroundImage = `url("${kmonPreviewSources[group]}")`;
+  kmonWithImageSource(kmonPreviewSources[group], url => {
+    if (!image.complete || !image.naturalWidth) image.style.backgroundImage = `url("${url}")`;
+  });
   image.style.backgroundRepeat = "no-repeat";
   image.style.backgroundSize = `${cols * 100}% ${rows * 100}%`;
   image.style.backgroundPosition = `${(index % cols) * 100 / (cols - 1)}% ${Math.floor(index / cols) * 100 / (rows - 1)}%`;
@@ -426,7 +491,7 @@ section { padding:30px 20px; }
   content:"";
   position:absolute;
   inset:-28px;
-  background:url("KMON_intro_final_approved.webp") center center / cover no-repeat;
+  background:url("KMON_intro_final_approved.webp") center center / cover no-repeat;  background:image-set(url("testnet-media/optimized/KMON_intro_final_approved-b91540dfa3fa.avif") type("image/avif"), url("KMON_intro_final_approved.webp") type("image/webp")) center center / cover no-repeat;
   filter:blur(22px) brightness(.72);
   pointer-events:none;
 }
@@ -1449,7 +1514,7 @@ if (/Android/i.test(navigator.userAgent) &&
   <div class="intro-art">
     <picture>
       <source media="(max-width: 767px)" srcset="testnet-media/intro-720.webp">
-      <img class="intro-image" src="KMON_intro_final_approved.webp" alt="Kmon 인트로" loading="lazy" width="874" height="1799">
+      <source type="image/avif" srcset="testnet-media/optimized/KMON_intro_final_approved-b91540dfa3fa.avif"><img class="intro-image" src="KMON_intro_final_approved.webp" alt="Kmon 인트로" loading="lazy" width="874" height="1799">
     </picture>
     <div class="effect-layer" aria-hidden="true">
       <svg class="lightning-layer" viewBox="0 0 100 177.16" preserveAspectRatio="none">
@@ -1508,7 +1573,7 @@ if (/Android/i.test(navigator.userAgent) &&
       <h2 class="world-banner-title">Kmon의 세계</h2>
       <p class="world-banner-description">신비로운 전설과 새로운 이야기로 가득한 Kmon의 세계를 탐험해 보세요.</p>
     </div>
-    <button class="world-detail-button" type="button" onclick="window.location.href='kmon-world-story.html'">Kmon 탐험하기 <span aria-hidden="true">→</span></button>
+    <button class="world-detail-button" type="button" onclick="window.location.href='testnet-world-story.html'">Kmon 탐험하기 <span aria-hidden="true">→</span></button>
   </section>
   <section id="bestiary">
     <div class="bestiary-heading">
@@ -2278,21 +2343,16 @@ function createKmonStill(fileName, index) {
     image.height = size[2];
   }
   const source = preview?.[0] || kmonOptimizedStills[fileName] || fileName;
-  if (source !== fileName) {
-    image.addEventListener("error", () => {
-      image.src = fileName;
-    }, {once:true});
-  }
   image.fetchPriority = index === 0 ? "high" : index === 1 ? "auto" : "low";
   if (index >= 2 && "IntersectionObserver" in window) {
     const observer = new IntersectionObserver(entries => {
       if (!entries.some(entry => entry.isIntersecting)) return;
       observer.disconnect();
       image.loading = "eager";
-      image.src = source;
+      kmonSetImage(image, source, fileName);
     }, {rootMargin:"800px 0px"});
     observer.observe(image);
-  } else image.src = source;
+  } else kmonSetImage(image, source, fileName);
   return image;
 }
 
@@ -2395,10 +2455,7 @@ function renderMonsterIndex(page=1) {
     image.decoding = "async";
     if (visibleIndex < 3) image.fetchPriority = "high";
     const source = kmonIndexThumbnail(monster.thumbnail);
-    if (source !== monster.thumbnail) {
-      image.addEventListener("error", () => { image.src = monster.thumbnail; }, {once:true});
-    }
-    image.src = source;
+    kmonSetImage(image, source, monster.thumbnail);
     art.appendChild(image);
     const title = document.createElement("h3");
     title.textContent = localizedMonster[0];
@@ -2454,10 +2511,7 @@ function renderMonsterIndex(page=1) {
     img.loading = position < 2 ? "eager" : "lazy";
     img.decoding = "async";
     const source = kmonIndexThumbnail(monster.thumbnail);
-    if (source !== monster.thumbnail) {
-      img.addEventListener("error", () => { img.src = monster.thumbnail; }, {once:true});
-    }
-    img.src = source;
+    kmonSetImage(img, source, monster.thumbnail);
     art.appendChild(img);
     const heading = document.createElement("h3");
     heading.textContent = monster.name;
@@ -5047,7 +5101,7 @@ function kmonCardNode(card){
  card=kmonTranslated(card);
  const article=document.createElement("article");article.className="kmon-card-item";
  const button=document.createElement("button");button.type="button";button.setAttribute("aria-label",card.character+" "+card.rarity+" 카드 상세 보기");
- const img=document.createElement("img");img.src=card.image;img.alt=card.character+" "+card.rarity+" 카드";img.loading="lazy";button.appendChild(img);
+ const img=document.createElement("img");kmonSetImage(img, card.image);img.alt=card.character+" "+card.rarity+" 카드";img.loading="lazy";button.appendChild(img);
  button.addEventListener("click",()=>openKmonCard(card));article.appendChild(button);
  const name=document.createElement("h3");name.textContent=card.character;article.appendChild(name);
  const info=document.createElement("p");const rarity=document.createElement("strong");rarity.className="kmon-rarity-"+card.rarity.toLowerCase();rarity.textContent=card.rarity;info.appendChild(rarity);info.appendChild(document.createTextNode(" · "+card.power));article.appendChild(info);return article;
@@ -5151,7 +5205,7 @@ function openKmonCard(card){
  const previewLabels={ko:"※ 카드 이미지는 미리보기용입니다.",en:"※ Card images are for preview purposes only.",zh:"※ 卡片图片仅供预览。",ja:"※ カード画像はプレビュー用です。",vi:"※ Hình ảnh thẻ chỉ dùng để xem trước.","id":"※ Gambar kartu hanya untuk pratinjau.","es":"※ Las imágenes de las cartas son solo para vista previa.","fr":"※ Les images des cartes sont uniquement des aperçus.","de":"※ Kartenbilder dienen nur der Vorschau.","pt":"※ As imagens das cartas são apenas para visualização."};
  const previewNote=content.querySelector(".sero-card-preview-note");if(previewNote)previewNote.textContent=previewLabels[activeLanguage]||previewLabels.ko;
 
- content.querySelector("img").src=card.image;content.querySelector("img").alt=card.character+" "+card.rarity+" "+(kmonExtraTranslations[activeLanguage]||kmonExtraTranslations.ko).card;
+ kmonSetImage(content.querySelector("img"), card.image);content.querySelector("img").alt=card.character+" "+card.rarity+" "+(kmonExtraTranslations[activeLanguage]||kmonExtraTranslations.ko).card;
  content.querySelector("h2").textContent=card.character;
  content.querySelector(".sero-modal-rarity").textContent=card.rarity;
  content.querySelector(".sero-modal-rarity").className="sero-modal-rarity kmon-rarity-"+card.rarity.toLowerCase();
@@ -5515,7 +5569,7 @@ function renderRelatedPreviews(slot, cards) {
       thumbnail.loading = "lazy";
       thumbnail.decoding = "async";
       thumbnail.fetchPriority = "low";
-      thumbnail.src = image;
+      kmonSetImage(thumbnail, image);
       thumbnail.alt = "";
       const copy = document.createElement("span");
       const name = document.createElement("strong");
@@ -5716,7 +5770,7 @@ function renderKmonFollows() {
     row.className = "kmon-followed-card";
     row.href = monster.hash;
     const image = document.createElement("img");
-    image.src = monster.thumbnail;
+    kmonSetImage(image, monster.thumbnail);
     image.alt = "";
     image.loading = "lazy"; image.decoding = "async";
     const name = document.createElement("span");
@@ -5911,7 +5965,7 @@ const chosenCharacter=characterNames.find((name,index)=>{
 })??null;
 const characterCards=chosenCharacter?recommendationPool.filter(c=>c.id.startsWith(chosenCharacter+"-")):[];
 const raritySeed=(Math.imul(pickSeed^(pickSeed>>>15),1597334677)^(pickSeed>>>11))>>>0;
-const chosen=characterCards.length?characterCards[raritySeed%characterCards.length]:null;if(chosen){const card=typeof kmonTranslated==="function"?kmonTranslated(chosen):chosen;const wrap=document.createElement("div");wrap.className="signal-recommend";const thumb=document.createElement("button");thumb.type="button";thumb.className="signal-card-thumb";const img=document.createElement("img");img.src=card.image;img.alt=card.character+" "+card.rarity;img.loading="lazy";thumb.appendChild(img);const copy=document.createElement("div");copy.className="signal-card-copy";const label=document.createElement("small");label.textContent=t.recommend;const name=document.createElement("strong");name.textContent=card.character+" · "+card.rarity;const power=document.createElement("p");power.textContent=card.power;const detail=document.createElement("button");detail.type="button";detail.textContent=({ko:"카드 자세히 보기",en:"View card details",zh:"查看卡片详情",ja:"カード詳細を見る",vi:"Xem chi tiết thẻ",id:"Lihat detail kartu",es:"Ver detalles de la carta",fr:"Voir les détails de la carte",de:"Kartendetails ansehen",pt:"Ver detalhes da carta"})[document.documentElement.lang]||"카드 자세히 보기";const show=()=>openKmonCard(chosen);thumb.addEventListener("click",show);detail.addEventListener("click",show);copy.append(label,name,power);
+const chosen=characterCards.length?characterCards[raritySeed%characterCards.length]:null;if(chosen){const card=typeof kmonTranslated==="function"?kmonTranslated(chosen):chosen;const wrap=document.createElement("div");wrap.className="signal-recommend";const thumb=document.createElement("button");thumb.type="button";thumb.className="signal-card-thumb";const img=document.createElement("img");kmonSetImage(img, card.image);img.alt=card.character+" "+card.rarity;img.loading="lazy";thumb.appendChild(img);const copy=document.createElement("div");copy.className="signal-card-copy";const label=document.createElement("small");label.textContent=t.recommend;const name=document.createElement("strong");name.textContent=card.character+" · "+card.rarity;const power=document.createElement("p");power.textContent=card.power;const detail=document.createElement("button");detail.type="button";detail.textContent=({ko:"카드 자세히 보기",en:"View card details",zh:"查看卡片详情",ja:"カード詳細を見る",vi:"Xem chi tiết thẻ",id:"Lihat detail kartu",es:"Ver detalles de la carta",fr:"Voir les détails de la carte",de:"Kartendetails ansehen",pt:"Ver detalhes da carta"})[document.documentElement.lang]||"카드 자세히 보기";const show=()=>openKmonCard(chosen);thumb.addEventListener("click",show);detail.addEventListener("click",show);copy.append(label,name,power);
 if(chosenCharacter==="dokkaebi"){
   const habit=document.createElement("p");
   const message=idx===4?dokkaebiWisdomCopy:dokkaebiSignalCopy;
@@ -5945,15 +5999,15 @@ const statIcons=['<path d="M32 3L58 18V46L32 61L6 46V18Z" fill="currentColor" st
 const avatarKey=()=>"kmon-my-avatar:"+ (sessionStorage.getItem("pi_username")||"");
 let draftAvatar="";
 function savedAvatar(){try{return localStorage.getItem(avatarKey())||""}catch{return ""}}
-function avatarArt(el,key){el.replaceChildren();const target=kmonFollowTargets.find(x=>x.key===key);if(target){const img=document.createElement("img");img.src=target.monster.thumbnail;img.alt="";el.append(img)}else el.innerHTML=avatarIcon;}
+function avatarArt(el,key){el.replaceChildren();const target=kmonFollowTargets.find(x=>x.key===key);if(target){const img=document.createElement("img");kmonSetImage(img, target.monster.thumbnail);img.alt="";el.append(img)}else el.innerHTML=avatarIcon;}
 function renderAvatar(){const l=avatarLabels[activeLanguage]||avatarLabels.en;avatarArt($("my-avatar-image"),savedAvatar());$("my-avatar").setAttribute("aria-label",l[0]);$("my-avatar").setAttribute("aria-expanded",String(!$("my-avatar-picker").hidden));$("my-profile-change").textContent=(profileChange[activeLanguage]||profileChange.en)+" ›";$("my-avatar-title").textContent=l[0];$("my-avatar-done").textContent=l[2];$("my-refresh").textContent=l[3];if($("my-avatar-picker").hidden)return;const root=$("my-avatar-options");root.replaceChildren();const names=(pageTranslations[activeLanguage]||pageTranslations.ko).monsters;for(const item of [{key:""},...kmonFollowTargets]){const b=document.createElement("button");b.type="button";b.setAttribute("aria-pressed",String(draftAvatar===item.key));const span=document.createElement("span");avatarArt(span,item.key);const name=document.createElement("span");name.className="my-avatar-name";name.textContent=item.key?String(names[item.index]?.[0]||item.monster.name).replace(/\s*\([^)]*\)\s*$/,"").trim():l[1];if(activeLanguage==="en"){if(name.textContent==="Skinny Hungry Monster")name.textContent="Skinny Monster";if(name.textContent==="Frankenstein")name.classList.add("frankenstein")}b.append(span,name);b.onclick=()=>{draftAvatar=item.key;renderAvatar()};root.append(b)}}
 $("my-avatar").onclick=()=>{draftAvatar=savedAvatar();$("my-avatar-picker").hidden=!$("my-avatar-picker").hidden;renderAvatar()};
 $("my-avatar-done").onclick=()=>{try{localStorage.setItem(avatarKey(),draftAvatar)}catch{alert("Profile could not be saved.");return}$("my-avatar-picker").hidden=true;renderAvatar()};
 const t=()=>labels[activeLanguage]||labels.en;
 function render(){
 const l=t();["my-kp-label","my-count-label","my-fav-label","my-collection-title"].forEach((id,i)=>$(id).textContent=l[i]);["my-kp-label","my-count-label","my-fav-label"].forEach((id,i)=>{$(id).classList.add("my-stat-label");$(id).insertAdjacentHTML("afterbegin",`<svg aria-hidden="true" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${statIcons[i]}</svg>`)});$("my-sort").options[0].textContent=l[4];$("my-sort").options[1].textContent=l[5];["my-refresh","my-all","my-attendance","my-logout"].forEach((id,i)=>$(id).textContent=l[i+6]);$("my-favorites-title").textContent=l[2];$("my-user").textContent="@"+(sessionStorage.getItem("pi_username")||"");$("my-back").textContent=document.querySelector("#card-collection-page .kmon-collection-back").textContent;
-$("my-fav-count").textContent=kmonFollowed.size;const fav=$("my-favorites-list");fav.replaceChildren();for(const {monster,index,key} of kmonFollowTargets){if(!kmonFollowed.has(key))continue;const a=document.createElement("a");a.href=monster.hash;const img=document.createElement("img");img.src=monster.thumbnail;img.alt="";img.loading="lazy";const name=document.createElement("span");name.className="my-favorite-name";name.textContent=String((pageTranslations[activeLanguage]||pageTranslations.ko).monsters[index]?.[0]||monster.name).replace(/\s*\(/g," (");a.append(img,name);fav.append(a);}
-renderAvatar();const root=$("my-cards");const open=new Set([...root.querySelectorAll("details[open]")].map(d=>d.dataset.key));root.replaceChildren();const groups=new Map();const byRarity=$("my-sort").value==="rarity";for(const c of kmonCards){const key=byRarity?c.rarity:c.character;if(!groups.has(key))groups.set(key,[]);groups.get(key).push(c);}for(const [key,cards] of groups){const count=cards.filter(c=>owned.has(c.id)).length;if(!count)continue;const d=document.createElement("details");d.dataset.key=key;d.open=open.has(key);d.ontoggle=()=>{try{sessionStorage.setItem("my-kmon-open-"+key,d.open?"1":"0")}catch{}};if(sessionStorage.getItem("my-kmon-open-"+key)==="1")d.open=true;const sum=document.createElement("summary");const name=document.createElement("span");name.className="my-group-name";name.textContent=(byRarity?key:kmonTranslated(cards[0]).character)+" · ";const quantity=document.createElement("span");quantity.className="my-group-quantity";quantity.textContent=count+" / "+cards.length;sum.append(name,quantity);const grid=document.createElement("div");grid.className="my-card-grid";for(const c of cards){const b=document.createElement("button");b.type="button";if(!owned.has(c.id))b.className="unowned";const img=document.createElement("img");img.src=c.image;img.loading="lazy";img.alt=kmonTranslated(c).character+" "+c.rarity;const label=document.createElement("small");label.className="kmon-rarity-"+c.rarity.toLowerCase();label.textContent=byRarity?kmonTranslated(c).character:c.rarity;b.append(img,label);b.onclick=()=>openKmonCard(c);grid.append(b);}d.append(sum,grid);root.append(d);}
+$("my-fav-count").textContent=kmonFollowed.size;const fav=$("my-favorites-list");fav.replaceChildren();for(const {monster,index,key} of kmonFollowTargets){if(!kmonFollowed.has(key))continue;const a=document.createElement("a");a.href=monster.hash;const img=document.createElement("img");kmonSetImage(img, monster.thumbnail);img.alt="";img.loading="lazy";const name=document.createElement("span");name.className="my-favorite-name";name.textContent=String((pageTranslations[activeLanguage]||pageTranslations.ko).monsters[index]?.[0]||monster.name).replace(/\s*\(/g," (");a.append(img,name);fav.append(a);}
+renderAvatar();const root=$("my-cards");const open=new Set([...root.querySelectorAll("details[open]")].map(d=>d.dataset.key));root.replaceChildren();const groups=new Map();const byRarity=$("my-sort").value==="rarity";for(const c of kmonCards){const key=byRarity?c.rarity:c.character;if(!groups.has(key))groups.set(key,[]);groups.get(key).push(c);}for(const [key,cards] of groups){const count=cards.filter(c=>owned.has(c.id)).length;if(!count)continue;const d=document.createElement("details");d.dataset.key=key;d.open=open.has(key);d.ontoggle=()=>{try{sessionStorage.setItem("my-kmon-open-"+key,d.open?"1":"0")}catch{}};if(sessionStorage.getItem("my-kmon-open-"+key)==="1")d.open=true;const sum=document.createElement("summary");const name=document.createElement("span");name.className="my-group-name";name.textContent=(byRarity?key:kmonTranslated(cards[0]).character)+" · ";const quantity=document.createElement("span");quantity.className="my-group-quantity";quantity.textContent=count+" / "+cards.length;sum.append(name,quantity);const grid=document.createElement("div");grid.className="my-card-grid";for(const c of cards){const b=document.createElement("button");b.type="button";if(!owned.has(c.id))b.className="unowned";const img=document.createElement("img");kmonSetImage(img, c.image);img.loading="lazy";img.alt=kmonTranslated(c).character+" "+c.rarity;const label=document.createElement("small");label.className="kmon-rarity-"+c.rarity.toLowerCase();label.textContent=byRarity?kmonTranslated(c).character:c.rarity;b.append(img,label);b.onclick=()=>openKmonCard(c);grid.append(b);}d.append(sum,grid);root.append(d);}
 $("my-count").textContent=verified?owned.size:"—";if(verified&&!owned.size)root.textContent=l[12];requestAnimationFrame(fitMyGroupLabels);
 }
 function fitMyGroupLabels(){for(const name of $("my-favorites-list").querySelectorAll(".my-favorite-name")){if(!name.clientWidth)continue;name.style.letterSpacing="";name.style.whiteSpace="nowrap";for(let i=1;i<=8&&name.scrollWidth>name.clientWidth;i++)name.style.letterSpacing=(-i*.1)+"px";if(name.scrollWidth>name.clientWidth)name.style.whiteSpace="normal";}for(const sum of $("my-cards").querySelectorAll("summary")){if(!sum.clientWidth)continue;sum.style.letterSpacing="";sum.style.whiteSpace="nowrap";for(let i=0;i<=8&&sum.scrollWidth>sum.clientWidth;i++){sum.style.letterSpacing=(-i*.1)+"px"}if(sum.scrollWidth>sum.clientWidth)sum.style.whiteSpace="normal";}}
@@ -5974,7 +6028,7 @@ ja:["KMONの成長を応援してください！","皆さまの応援が、新�
 vi:["Hãy ủng hộ sự phát triển của KMON!","Sự ủng hộ của bạn giúp chúng tôi tạo nhân vật mới và các tập phim thú vị hơn.","Xem quảng cáo để ủng hộ","Cảm ơn bạn đã ủng hộ!","Chúng tôi sẽ mang đến nhiều câu chuyện KMON đặc biệt hơn.","OK","Đang kiểm tra quảng cáo…","Hiện chưa có quảng cáo."]};let busy=false;const panels=[];const lang=()=>rows[activeLanguage]||rows.en;function paint(){for(const p of panels){const l=lang(),done=p.dataset.done==="1";p.querySelector("h2").textContent=l[done?3:0];p.querySelector("p").textContent=l[done?4:1];const b=p.querySelector("button");b.textContent=done?l[5]:"▷ "+l[2];b.classList.toggle("support-done",done);b.disabled=busy;const out=p.querySelector(".support-status");out.textContent=p.dataset.status?l[Number(p.dataset.status)]:"";}}for(const host of document.querySelectorAll('#home-page,main[id$="-episode-detail"]')){const p=document.createElement("section");p.className="kmon-support";p.innerHTML='<h2></h2><p></p><button type="button"></button><p class="support-status" role="status"></p>';host.append(p);panels.push(p);p.querySelector("button").onclick=async()=>{if(busy)return;if(p.dataset.done==="1"){p.dataset.done="";paint();return;}busy=true;p.dataset.status="6";paint();try{await window.kmonPiReady;if(!window.Pi?.Ads?.showAd)throw Error();const type="interstitial";const unauth=x=>x?.result==="USER_UNAUTHENTICATED"||x?.code==="USER_UNAUTHENTICATED"||x?.message==="USER_UNAUTHENTICATED"||x==="USER_UNAUTHENTICATED";async function play(){const ready=await Pi.Ads.isAdReady(type);if(unauth(ready))return ready;if(!ready.ready){const q=await Pi.Ads.requestAd(type);if(q.result!=="AD_LOADED")return q;}return await Pi.Ads.showAd(type);}async function attempt(){try{return await play();}catch(e){if(unauth(e))return {result:"USER_UNAUTHENTICATED"};throw e;}}let result=await attempt();if(unauth(result)){const auth=await Pi.authenticate(["username"],()=>{});if(!auth?.accessToken)throw Error();const user=await verifyPiToken(auth.accessToken);if(!user?.username||(sessionStorage.getItem("pi_username")&&user.username!==sessionStorage.getItem("pi_username")))throw Error();result=await attempt();}if(result.result==="AD_CLOSED"){p.dataset.done="1";p.dataset.status="";}else{throw Error();}}catch(e){p.dataset.status="7";}finally{busy=false;paint();}};}paint();new MutationObserver(paint).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});})();</script><script>
 (() => {
   const videos = document.querySelectorAll("video[data-poster]");
-  const showPoster = video => { video.poster = video.dataset.poster; };
+  const showPoster = video => kmonWithImageSource(video.dataset.poster, url => { video.poster = url; });
   if (!("IntersectionObserver" in window)) {
     videos.forEach(showPoster);
     return;
