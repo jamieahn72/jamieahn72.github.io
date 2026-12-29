@@ -5,6 +5,64 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#F7F2E9">
 <title>KMON - Korean Monster Universe</title>
+<script>
+const monsters = [
+  {name:"세로(Sero)", description:"Kmon팀의 리더(저승사자)", thumbnail:"testnet-media/thumb-sero_thumbnail_1.webp", hash:"#sero"},
+  {name:"체시(Chesy)", description:"Kmon팀소속, 세자매의 맏언니(처녀귀신)", thumbnail:"testnet-media/thumb-chesy_thumbnail_1.webp", hash:"#chesy"},
+  {name:"체리(Chery)", description:"Kmon팀소속, 처녀귀신 세자매의 둘째", thumbnail:"testnet-media/thumb-chery_thumbnail_1.webp", hash:"#chery"},
+  {name:"체미(Chemi)", description:"Kmon팀소속, 세자매의 막내(처녀귀신)", thumbnail:"testnet-media/thumb-chemi_thumbnail_1.webp", hash:"#chemi"},
+  {name:"덤부(Dumboo)", description:"Kmon팀소속, 몽달귀신(총각귀신)", thumbnail:"testnet-media/thumb-dumboo_thumbnail_1.webp", hash:"#dumboo"},
+  {name:"뚱보아귀(Hungry Monster)", description:"악귀 : 뚱보아귀", thumbnail:"testnet-media/thumb-ddboaq_thumbnail_1.webp", hash:"#ddboaq"},
+  {name:"물귀신(Water Ghost)", description:"악귀 : 물귀신", thumbnail:"testnet-media/thumb-water_ghost_thumbnail_1.webp", hash:"#water_ghost"},
+  {name:"동녀(Ghost of a Little Girl)", description:"요괴 : 동녀", thumbnail:"testnet-media/thumb-dong_girl_thumbnail_1.webp", hash:"#dong_girl"},
+  {name:"달걀귀", description:"악귀 : 달걀귀신", thumbnail:"testnet-media/thumb-egg_1_updated.webp", hash:"#egg"},
+  {name:"빼빼아귀(Skinny Hungry Monster)", description:"악귀 : 빼빼아귀", thumbnail:"testnet-media/thumb-bbeaq_thumbnail_1.webp", hash:"#bbeaq"},
+  {name:"동자(Ghost of a Little Boy)", description:"요괴 : 동자", thumbnail:"testnet-media/thumb-dong_boy_thumbnail_1.webp", hash:"#dong_boy"},
+  {name:"그슨대 (Geusundae)", description:"악귀 : 그슨대", thumbnail:"testnet-media/thumb-geuseundae_thumbnail_1.webp", hash:"#geuseundae"},
+  {name:"도깨비 (Dokkaebi)", description:"선귀 : 도깨비", thumbnail:"testnet-media/thumb-dokkaebi_thumbnail_1.webp", hash:"#dokkaebi"},
+  {name:"구미호 (Gumiho)", description:"요괴 : 구미호", thumbnail:"testnet-media/thumb-gumiho_thumbnail_1.webp", hash:"#gumiho"},
+  {"name":"강시 (Jiangshi)","description":"중국 요괴 : 강시","thumbnail":"testnet-media/thumb-Jiangshi_thumbnail_1.webp","hash":"#jiangshi"},
+  {"name":"드라큘라 (Dracula)","description":"루마니아 흡혈귀 : 드라큘라","thumbnail":"testnet-media/thumb-dracula_thumbnail_1.webp","hash":"#dracula"},
+  {"name":"프랑켄슈타인 (Frankenstein)","description":"영국의 인조 괴물 : 프랑켄슈타인","thumbnail":"testnet-media/thumb-frankenstein_thumbnail_1.webp","hash":"#frankenstein"},
+  {"name":"오니 (Oni)","description":"일본 요괴 : 오니","thumbnail":"testnet-media/thumb-oni_thumbnail_1.webp","hash":"#oni"}
+];
+const kmonMobileIndexThumbnails = {"testnet-media/thumb-Jiangshi_thumbnail_1.webp":"testnet-media/thumb-Jiangshi_thumbnail_1-256.webp","testnet-media/thumb-bbeaq_thumbnail_1.webp":"testnet-media/thumb-bbeaq_thumbnail_1-256.webp","testnet-media/thumb-chemi_thumbnail_1.webp":"testnet-media/thumb-chemi_thumbnail_1-256.webp","testnet-media/thumb-chery_thumbnail_1.webp":"testnet-media/thumb-chery_thumbnail_1-256.webp","testnet-media/thumb-chesy_thumbnail_1.webp":"testnet-media/thumb-chesy_thumbnail_1-256.webp","testnet-media/thumb-ddboaq_thumbnail_1.webp":"testnet-media/thumb-ddboaq_thumbnail_1-256.webp","testnet-media/thumb-dokkaebi_thumbnail_1.webp":"testnet-media/thumb-dokkaebi_thumbnail_1-256.webp","testnet-media/thumb-dong_boy_thumbnail_1.webp":"testnet-media/thumb-dong_boy_thumbnail_1-256.webp","testnet-media/thumb-dong_girl_thumbnail_1.webp":"testnet-media/thumb-dong_girl_thumbnail_1-256.webp","testnet-media/thumb-dracula_thumbnail_1.webp":"testnet-media/thumb-dracula_thumbnail_1-256.webp","testnet-media/thumb-dumboo_thumbnail_1.webp":"testnet-media/thumb-dumboo_thumbnail_1-256.webp","testnet-media/thumb-egg_1_updated.webp":"testnet-media/thumb-egg_1_updated-256.webp","testnet-media/thumb-frankenstein_thumbnail_1.webp":"testnet-media/thumb-frankenstein_thumbnail_1-256.webp","testnet-media/thumb-geuseundae_thumbnail_1.webp":"testnet-media/thumb-geuseundae_thumbnail_1-256.webp","testnet-media/thumb-gumiho_thumbnail_1.webp":"testnet-media/thumb-gumiho_thumbnail_1-256.webp","testnet-media/thumb-oni_thumbnail_1.webp":"testnet-media/thumb-oni_thumbnail_1-256.webp","testnet-media/thumb-sero_thumbnail_1.webp":"testnet-media/thumb-sero_thumbnail_1-256.webp","testnet-media/thumb-water_ghost_thumbnail_1.webp":"testnet-media/thumb-water_ghost_thumbnail_1-256.webp"};
+const kmonLeadStills = {"Jiangshi_1.webp":["testnet-media/still-Jiangshi_1.webp",960,640],"bbeaq_1.webp":["testnet-media/still-bbeaq_1.webp",960,640],"chemi_1.webp":["testnet-media/still-chemi_1.webp",960,640],"chery_1.webp":["testnet-media/still-chery_1.webp",960,640],"chesy_0.webp":["testnet-media/still-chesy_0.webp",960,640],"ddboaq_1.webp":["testnet-media/still-ddboaq_1.webp",960,640],"dokkaebi_1.png":["testnet-media/still-dokkaebi_1.webp",960,640],"dong_boy_1.webp":["testnet-media/still-dong_boy_1.webp",960,640],"dong_girl_1.webp":["testnet-media/still-dong_girl_1.webp",960,640],"dracula_1.webp":["testnet-media/still-dracula_1.webp",960,640],"dumboo_1.webp":["testnet-media/still-dumboo_1.webp",960,640],"egg_1.webp":["testnet-media/still-egg_1.webp",960,640],"frankenstein_1.webp":["testnet-media/still-frankenstein_1.webp",960,640],"geuseundae_1.png":["testnet-media/still-geuseundae_1.webp",960,640],"gumiho_1.png":["testnet-media/still-gumiho_1.webp",960,640],"oni_1.webp":["testnet-media/still-oni_1.webp",960,640],"sero_1.webp":["testnet-media/still-sero_1.webp",960,640],"water_ghost_1.webp":["testnet-media/still-water_ghost_1.webp",960,640]};
+const kmonMobileStills = {"Jiangshi_1.webp":["testnet-media/still-Jiangshi_1-640.webp",640,427],"Jiangshi_2.webp":["testnet-media/gallery-Jiangshi_2-640.webp",640,427],"Jiangshi_3.webp":["testnet-media/gallery-Jiangshi_3-640.webp",640,427],"Jiangshi_4.webp":["testnet-media/gallery-Jiangshi_4-640.webp",640,427],"bbeaq_1.webp":["testnet-media/still-bbeaq_1-640.webp",640,427],"bbeaq_2.webp":["testnet-media/gallery-bbeaq_2-640.webp",640,427],"bbeaq_3.webp":["testnet-media/gallery-bbeaq_3-640.webp",640,427],"chemi_1.webp":["testnet-media/still-chemi_1-640.webp",640,427],"chemi_2.webp":["testnet-media/gallery-chemi_2-640.webp",640,426],"chemi_3.webp":["testnet-media/gallery-chemi_3-640.webp",640,427],"chery_1.webp":["testnet-media/still-chery_1-640.webp",640,427],"chery_2.webp":["testnet-media/gallery-chery_2-640.webp",640,427],"chery_3.webp":["testnet-media/gallery-chery_3-640.webp",640,427],"chesy_0.webp":["testnet-media/still-chesy_0-640.webp",640,427],"chesy_1.webp":["testnet-media/gallery-chesy_1-640.webp",640,427],"chesy_2.webp":["testnet-media/gallery-chesy_2-640.webp",640,427],"chesy_3.webp":["testnet-media/gallery-chesy_3-640.webp",640,427],"ddboaq_1.webp":["testnet-media/still-ddboaq_1-640.webp",640,427],"ddboaq_2.webp":["testnet-media/gallery-ddboaq_2-640.webp",640,427],"ddboaq_3.webp":["testnet-media/gallery-ddboaq_3-640.webp",640,427],"dokkaebi_1.png":["testnet-media/still-dokkaebi_1-640.webp",640,427],"dokkaebi_2.png":["testnet-media/gallery-dokkaebi_2-640.webp",640,427],"dokkaebi_3.png":["testnet-media/gallery-dokkaebi_3-640.webp",640,427],"dokkaebi_4.png":["testnet-media/gallery-dokkaebi_4-640.webp",640,427],"dong_boy_1.webp":["testnet-media/still-dong_boy_1-640.webp",640,427],"dong_boy_2.webp":["testnet-media/gallery-dong_boy_2-640.webp",640,427],"dong_boy_3.webp":["testnet-media/gallery-dong_boy_3-640.webp",640,427],"dong_girl_1.webp":["testnet-media/still-dong_girl_1-640.webp",640,427],"dong_girl_2.webp":["testnet-media/gallery-dong_girl_2-640.webp",640,427],"dong_girl_3.webp":["testnet-media/gallery-dong_girl_3-640.webp",640,427],"dracula_1.webp":["testnet-media/still-dracula_1-640.webp",640,427],"dracula_2.webp":["testnet-media/gallery-dracula_2-640.webp",640,427],"dracula_3.webp":["testnet-media/gallery-dracula_3-640.webp",640,427],"dracula_4.webp":["testnet-media/gallery-dracula_4-640.webp",640,427],"dumboo_1.webp":["testnet-media/still-dumboo_1-640.webp",640,427],"dumboo_2.webp":["testnet-media/gallery-dumboo_2-640.webp",640,427],"dumboo_3.webp":["testnet-media/gallery-dumboo_3-640.webp",640,427],"dumboo_4.webp":["testnet-media/gallery-dumboo_4-640.webp",640,427],"egg_1.webp":["testnet-media/still-egg_1-640.webp",640,427],"frankenstein_1.webp":["testnet-media/still-frankenstein_1-640.webp",640,427],"frankenstein_2.webp":["testnet-media/gallery-frankenstein_2-640.webp",640,427],"frankenstein_3.webp":["testnet-media/gallery-frankenstein_3-640.webp",640,427],"frankenstein_4.webp":["testnet-media/gallery-frankenstein_4-640.webp",640,427],"geuseundae_1.png":["testnet-media/still-geuseundae_1-640.webp",640,427],"geuseundae_2.png":["testnet-media/gallery-geuseundae_2-640.webp",640,427],"geuseundae_3.png":["testnet-media/gallery-geuseundae_3-640.webp",640,427],"geuseundae_4.png":["testnet-media/gallery-geuseundae_4-640.webp",640,427],"gumiho_1.png":["testnet-media/still-gumiho_1-640.webp",640,427],"gumiho_2.png":["testnet-media/gallery-gumiho_2-640.webp",640,427],"gumiho_3.png":["testnet-media/gallery-gumiho_3-640.webp",640,427],"gumiho_4.png":["testnet-media/gallery-gumiho_4-640.webp",640,427],"oni_1.webp":["testnet-media/still-oni_1-640.webp",640,427],"oni_2.webp":["testnet-media/gallery-oni_2-640.webp",640,427],"oni_3.webp":["testnet-media/gallery-oni_3-640.webp",640,427],"oni_4.webp":["testnet-media/gallery-oni_4-640.webp",640,427],"sero_1.webp":["testnet-media/still-sero_1-640.webp",640,427],"sero_2.webp":["testnet-media/gallery-sero_2-640.webp",640,427],"sero_3.webp":["testnet-media/gallery-sero_3-640.webp",640,427],"sero_4.webp":["testnet-media/gallery-sero_4-640.webp",640,427],"water_ghost_1.webp":["testnet-media/still-water_ghost_1-640.webp",640,427],"water_ghost_2.webp":["testnet-media/gallery-water_ghost_2-640.webp",640,427],"water_ghost_3.webp":["testnet-media/gallery-water_ghost_3-640.webp",640,427],"water_ghost_4.webp":["testnet-media/gallery-water_ghost_4-640.webp",640,361]};
+const kmonGalleryFirstFiles = {"sero":"sero_1.webp","chesy":"chesy_0.webp","chery":"chery_1.webp","chemi":"chemi_1.webp","egg":"egg_1.webp","dumboo":"dumboo_1.webp","ddboaq":"ddboaq_1.webp","water_ghost":"water_ghost_1.webp","dong_girl":"dong_girl_1.webp","bbeaq":"bbeaq_1.webp","dong_boy":"dong_boy_1.webp","geuseundae":"geuseundae_1.png","dokkaebi":"dokkaebi_1.png","gumiho":"gumiho_1.png","jiangshi":"Jiangshi_1.webp","dracula":"dracula_1.webp","frankenstein":"frankenstein_1.webp","oni":"oni_1.webp"};
+
+function kmonMobileGallery() {
+  return matchMedia("(max-width: 600px)").matches;
+}
+
+function kmonIndexThumbnail(fileName) {
+  return kmonMobileGallery() ? kmonMobileIndexThumbnails[fileName] || fileName : fileName;
+}
+
+function kmonStillPreview(fileName, index) {
+  return kmonMobileGallery() ? kmonMobileStills[fileName] : index === 0 && kmonLeadStills[fileName];
+}
+
+(() => {
+  const route = location.hash.slice(1);
+  let sources;
+  if (route === "monster-index") {
+    sources = monsters.slice(0, 3).map(monster => kmonIndexThumbnail(monster.thumbnail));
+  } else if (Object.prototype.hasOwnProperty.call(kmonGalleryFirstFiles, route)) {
+    const firstFile = kmonGalleryFirstFiles[route];
+    sources = [kmonStillPreview(firstFile, 0)?.[0] || firstFile];
+  } else {
+    return;
+  }
+  for (const source of sources) {
+    const link = document.createElement("link");
+    link.rel = "preload";
+    link.as = "image";
+    link.href = source;
+    document.head.append(link);
+  }
+})();
+</script>
 <style>
 .kmon-game-dialog { position:fixed; inset:0; width:100%; height:100%; max-width:none; max-height:none; padding:0; margin:0; border:0; background:#F7F2E9; }
 .kmon-game-dialog iframe { display:block; width:100%; height:100%; border:0; }
@@ -2142,13 +2200,11 @@ function renderCharacterDescription(element, description, characterName) {
 
 const kmonGalleries = new Map();
 const kmonPublishedGalleries = {"sero":["sero_1.webp","sero_2.webp","sero_3.webp","sero_4.webp"],"chesy":["chesy_0.webp","chesy_1.webp","chesy_2.webp","chesy_3.webp"],"chery":["chery_1.webp","chery_2.webp","chery_3.webp"],"chemi":["chemi_1.webp","chemi_2.webp","chemi_3.webp"],"egg":["egg_1.webp"],"dumboo":["dumboo_1.webp","dumboo_2.webp","dumboo_3.webp","dumboo_4.webp"],"ddboaq":["ddboaq_1.webp","ddboaq_2.webp","ddboaq_3.webp"],"geuseundae":["geuseundae_1.png","geuseundae_2.png","geuseundae_3.png","geuseundae_4.png"]};
-const kmonLeadStills = {"Jiangshi_1.webp":["testnet-media/still-Jiangshi_1.webp",960,640],"bbeaq_1.webp":["testnet-media/still-bbeaq_1.webp",960,640],"chemi_1.webp":["testnet-media/still-chemi_1.webp",960,640],"chery_1.webp":["testnet-media/still-chery_1.webp",960,640],"chesy_0.webp":["testnet-media/still-chesy_0.webp",960,640],"ddboaq_1.webp":["testnet-media/still-ddboaq_1.webp",960,640],"dokkaebi_1.png":["testnet-media/still-dokkaebi_1.webp",960,640],"dong_boy_1.webp":["testnet-media/still-dong_boy_1.webp",960,640],"dong_girl_1.webp":["testnet-media/still-dong_girl_1.webp",960,640],"dracula_1.webp":["testnet-media/still-dracula_1.webp",960,640],"dumboo_1.webp":["testnet-media/still-dumboo_1.webp",960,640],"egg_1.webp":["testnet-media/still-egg_1.webp",960,640],"frankenstein_1.webp":["testnet-media/still-frankenstein_1.webp",960,640],"geuseundae_1.png":["testnet-media/still-geuseundae_1.webp",960,640],"gumiho_1.png":["testnet-media/still-gumiho_1.webp",960,640],"oni_1.webp":["testnet-media/still-oni_1.webp",960,640],"sero_1.webp":["testnet-media/still-sero_1.webp",960,640],"water_ghost_1.webp":["testnet-media/still-water_ghost_1.webp",960,640]};
 
 function createGallery(galleryId, images, description, loadManifest = true) {
   kmonGalleries.set(galleryId, () => loadKmonGallery(galleryId, images, description, loadManifest));
 }
 
-const kmonMobileStills = {"Jiangshi_1.webp":["testnet-media/still-Jiangshi_1-640.webp",640,427],"Jiangshi_2.webp":["testnet-media/gallery-Jiangshi_2-640.webp",640,427],"Jiangshi_3.webp":["testnet-media/gallery-Jiangshi_3-640.webp",640,427],"Jiangshi_4.webp":["testnet-media/gallery-Jiangshi_4-640.webp",640,427],"bbeaq_1.webp":["testnet-media/still-bbeaq_1-640.webp",640,427],"bbeaq_2.webp":["testnet-media/gallery-bbeaq_2-640.webp",640,427],"bbeaq_3.webp":["testnet-media/gallery-bbeaq_3-640.webp",640,427],"chemi_1.webp":["testnet-media/still-chemi_1-640.webp",640,427],"chemi_2.webp":["testnet-media/gallery-chemi_2-640.webp",640,426],"chemi_3.webp":["testnet-media/gallery-chemi_3-640.webp",640,427],"chery_1.webp":["testnet-media/still-chery_1-640.webp",640,427],"chery_2.webp":["testnet-media/gallery-chery_2-640.webp",640,427],"chery_3.webp":["testnet-media/gallery-chery_3-640.webp",640,427],"chesy_0.webp":["testnet-media/still-chesy_0-640.webp",640,427],"chesy_1.webp":["testnet-media/gallery-chesy_1-640.webp",640,427],"chesy_2.webp":["testnet-media/gallery-chesy_2-640.webp",640,427],"chesy_3.webp":["testnet-media/gallery-chesy_3-640.webp",640,427],"ddboaq_1.webp":["testnet-media/still-ddboaq_1-640.webp",640,427],"ddboaq_2.webp":["testnet-media/gallery-ddboaq_2-640.webp",640,427],"ddboaq_3.webp":["testnet-media/gallery-ddboaq_3-640.webp",640,427],"dokkaebi_1.png":["testnet-media/still-dokkaebi_1-640.webp",640,427],"dokkaebi_2.png":["testnet-media/gallery-dokkaebi_2-640.webp",640,427],"dokkaebi_3.png":["testnet-media/gallery-dokkaebi_3-640.webp",640,427],"dokkaebi_4.png":["testnet-media/gallery-dokkaebi_4-640.webp",640,427],"dong_boy_1.webp":["testnet-media/still-dong_boy_1-640.webp",640,427],"dong_boy_2.webp":["testnet-media/gallery-dong_boy_2-640.webp",640,427],"dong_boy_3.webp":["testnet-media/gallery-dong_boy_3-640.webp",640,427],"dong_girl_1.webp":["testnet-media/still-dong_girl_1-640.webp",640,427],"dong_girl_2.webp":["testnet-media/gallery-dong_girl_2-640.webp",640,427],"dong_girl_3.webp":["testnet-media/gallery-dong_girl_3-640.webp",640,427],"dracula_1.webp":["testnet-media/still-dracula_1-640.webp",640,427],"dracula_2.webp":["testnet-media/gallery-dracula_2-640.webp",640,427],"dracula_3.webp":["testnet-media/gallery-dracula_3-640.webp",640,427],"dracula_4.webp":["testnet-media/gallery-dracula_4-640.webp",640,427],"dumboo_1.webp":["testnet-media/still-dumboo_1-640.webp",640,427],"dumboo_2.webp":["testnet-media/gallery-dumboo_2-640.webp",640,427],"dumboo_3.webp":["testnet-media/gallery-dumboo_3-640.webp",640,427],"dumboo_4.webp":["testnet-media/gallery-dumboo_4-640.webp",640,427],"egg_1.webp":["testnet-media/still-egg_1-640.webp",640,427],"frankenstein_1.webp":["testnet-media/still-frankenstein_1-640.webp",640,427],"frankenstein_2.webp":["testnet-media/gallery-frankenstein_2-640.webp",640,427],"frankenstein_3.webp":["testnet-media/gallery-frankenstein_3-640.webp",640,427],"frankenstein_4.webp":["testnet-media/gallery-frankenstein_4-640.webp",640,427],"geuseundae_1.png":["testnet-media/still-geuseundae_1-640.webp",640,427],"geuseundae_2.png":["testnet-media/gallery-geuseundae_2-640.webp",640,427],"geuseundae_3.png":["testnet-media/gallery-geuseundae_3-640.webp",640,427],"geuseundae_4.png":["testnet-media/gallery-geuseundae_4-640.webp",640,427],"gumiho_1.png":["testnet-media/still-gumiho_1-640.webp",640,427],"gumiho_2.png":["testnet-media/gallery-gumiho_2-640.webp",640,427],"gumiho_3.png":["testnet-media/gallery-gumiho_3-640.webp",640,427],"gumiho_4.png":["testnet-media/gallery-gumiho_4-640.webp",640,427],"oni_1.webp":["testnet-media/still-oni_1-640.webp",640,427],"oni_2.webp":["testnet-media/gallery-oni_2-640.webp",640,427],"oni_3.webp":["testnet-media/gallery-oni_3-640.webp",640,427],"oni_4.webp":["testnet-media/gallery-oni_4-640.webp",640,427],"sero_1.webp":["testnet-media/still-sero_1-640.webp",640,427],"sero_2.webp":["testnet-media/gallery-sero_2-640.webp",640,427],"sero_3.webp":["testnet-media/gallery-sero_3-640.webp",640,427],"sero_4.webp":["testnet-media/gallery-sero_4-640.webp",640,427],"water_ghost_1.webp":["testnet-media/still-water_ghost_1-640.webp",640,427],"water_ghost_2.webp":["testnet-media/gallery-water_ghost_2-640.webp",640,427],"water_ghost_3.webp":["testnet-media/gallery-water_ghost_3-640.webp",640,427],"water_ghost_4.webp":["testnet-media/gallery-water_ghost_4-640.webp",640,361]};
 
 function createKmonStill(fileName, index) {
   const image = document.createElement("img");
@@ -2157,9 +2213,7 @@ function createKmonStill(fileName, index) {
   image.decoding = "async";
 
   const dimensions = kmonMobileStills[fileName];
-  const preview = matchMedia("(max-width: 600px)").matches
-    ? dimensions
-    : index === 0 && kmonLeadStills[fileName];
+  const preview = kmonStillPreview(fileName, index);
   const size = preview || dimensions;
   if (size) {
     image.width = size[1];
@@ -2230,32 +2284,10 @@ createGallery("bbeaq-gallery",bbeaqImages,bbeaqDescription);
 createGallery("dong_boy-gallery",dong_boyImages,dong_boyDescription);
 createGallery("geuseundae-gallery",["geuseundae_1.png","geuseundae_2.png","geuseundae_3.png","geuseundae_4.png"],"작은 몸집에 거대한 공포를 숨기고 다니는 어둠 속의 장난꾸러기, 그슨대.\n\n제주도의 옛이야기에서 전해 내려오는 요사스러운 악귀로, 컴컴한 밤에 나타나 어둠 속에서 한없이 거대한 형상으로 변하는 존재다.\n\n작고 귀여운 외모와 달리 심술과 장난기가 가득하며, 상대를 깜짝 놀라게 하는 것을 무엇보다 좋아한다.\n\n평소에는 자신의 몸집보다 큰 부채를 등에 메고 다니며, 장난칠 상대를 찾아 어슬렁거린다. 작은 몸집 때문에 별다른 위협을 느끼지 못하고 방심하는 순간, 장난이 시작된다.\n\n등 뒤에 메고 있던 부채가 순식간에 위로 길게 솟아오르고, 거대한 부채가 펼쳐지는 순간 무시무시한 그림자 괴물이 모습을 드러낸다. 보랏빛 기운과 함께 나타나는 거대한 괴물의 모습은 보는 이들을 공포에 빠뜨리기에 충분하다.\n\n상대가 화들짝 놀라 달아나는 모습을 지켜보는 것이 더없이 즐거운 일이다.\n\n하지만 자신의 무시무시한 부채를 보고도 전혀 놀라지 않는 상대를 만난다면, 과연 어떤 반응을 보일까?\n\n고유 능력 | 어둠의 수호\n자신과 가족에게 다가오는 나쁜 기운을 물리치고, 두려움과 불안으로부터 보호하여 평온한 일상이 이어지도록 돕는 힘을 가진다.");
 
-/* 전체 몬스터 도감 데이터: 등록 순서대로 추가 */
-const monsters = [
-  {name:"세로(Sero)", description:"Kmon팀의 리더(저승사자)", thumbnail:"testnet-media/thumb-sero_thumbnail_1.webp", hash:"#sero"},
-  {name:"체시(Chesy)", description:"Kmon팀소속, 세자매의 맏언니(처녀귀신)", thumbnail:"testnet-media/thumb-chesy_thumbnail_1.webp", hash:"#chesy"},
-  {name:"체리(Chery)", description:"Kmon팀소속, 처녀귀신 세자매의 둘째", thumbnail:"testnet-media/thumb-chery_thumbnail_1.webp", hash:"#chery"},
-  {name:"체미(Chemi)", description:"Kmon팀소속, 세자매의 막내(처녀귀신)", thumbnail:"testnet-media/thumb-chemi_thumbnail_1.webp", hash:"#chemi"},
-  {name:"덤부(Dumboo)", description:"Kmon팀소속, 몽달귀신(총각귀신)", thumbnail:"testnet-media/thumb-dumboo_thumbnail_1.webp", hash:"#dumboo"},
-  {name:"뚱보아귀(Hungry Monster)", description:"악귀 : 뚱보아귀", thumbnail:"testnet-media/thumb-ddboaq_thumbnail_1.webp", hash:"#ddboaq"},
-  {name:"물귀신(Water Ghost)", description:"악귀 : 물귀신", thumbnail:"testnet-media/thumb-water_ghost_thumbnail_1.webp", hash:"#water_ghost"},
-  {name:"동녀(Ghost of a Little Girl)", description:"요괴 : 동녀", thumbnail:"testnet-media/thumb-dong_girl_thumbnail_1.webp", hash:"#dong_girl"},
-  {name:"달걀귀", description:"악귀 : 달걀귀신", thumbnail:"testnet-media/thumb-egg_1_updated.webp", hash:"#egg"},
-  {name:"빼빼아귀(Skinny Hungry Monster)", description:"악귀 : 빼빼아귀", thumbnail:"testnet-media/thumb-bbeaq_thumbnail_1.webp", hash:"#bbeaq"},
-  {name:"동자(Ghost of a Little Boy)", description:"요괴 : 동자", thumbnail:"testnet-media/thumb-dong_boy_thumbnail_1.webp", hash:"#dong_boy"},
-  {name:"그슨대 (Geusundae)", description:"악귀 : 그슨대", thumbnail:"testnet-media/thumb-geuseundae_thumbnail_1.webp", hash:"#geuseundae"},
-  {name:"도깨비 (Dokkaebi)", description:"선귀 : 도깨비", thumbnail:"testnet-media/thumb-dokkaebi_thumbnail_1.webp", hash:"#dokkaebi"},
-  {name:"구미호 (Gumiho)", description:"요괴 : 구미호", thumbnail:"testnet-media/thumb-gumiho_thumbnail_1.webp", hash:"#gumiho"},
-  {"name":"강시 (Jiangshi)","description":"중국 요괴 : 강시","thumbnail":"testnet-media/thumb-Jiangshi_thumbnail_1.webp","hash":"#jiangshi"},
-  {"name":"드라큘라 (Dracula)","description":"루마니아 흡혈귀 : 드라큘라","thumbnail":"testnet-media/thumb-dracula_thumbnail_1.webp","hash":"#dracula"},
-  {"name":"프랑켄슈타인 (Frankenstein)","description":"영국의 인조 괴물 : 프랑켄슈타인","thumbnail":"testnet-media/thumb-frankenstein_thumbnail_1.webp","hash":"#frankenstein"},
-  {"name":"오니 (Oni)","description":"일본 요괴 : 오니","thumbnail":"testnet-media/thumb-oni_thumbnail_1.webp","hash":"#oni"}
-];
 const MONSTERS_PER_PAGE = 12;
 let monsterIndexPage = 1;
 let renderedMonsterLanguage;
 
-const kmonMobileIndexThumbnails = {"testnet-media/thumb-Jiangshi_thumbnail_1.webp":"testnet-media/thumb-Jiangshi_thumbnail_1-256.webp","testnet-media/thumb-bbeaq_thumbnail_1.webp":"testnet-media/thumb-bbeaq_thumbnail_1-256.webp","testnet-media/thumb-chemi_thumbnail_1.webp":"testnet-media/thumb-chemi_thumbnail_1-256.webp","testnet-media/thumb-chery_thumbnail_1.webp":"testnet-media/thumb-chery_thumbnail_1-256.webp","testnet-media/thumb-chesy_thumbnail_1.webp":"testnet-media/thumb-chesy_thumbnail_1-256.webp","testnet-media/thumb-ddboaq_thumbnail_1.webp":"testnet-media/thumb-ddboaq_thumbnail_1-256.webp","testnet-media/thumb-dokkaebi_thumbnail_1.webp":"testnet-media/thumb-dokkaebi_thumbnail_1-256.webp","testnet-media/thumb-dong_boy_thumbnail_1.webp":"testnet-media/thumb-dong_boy_thumbnail_1-256.webp","testnet-media/thumb-dong_girl_thumbnail_1.webp":"testnet-media/thumb-dong_girl_thumbnail_1-256.webp","testnet-media/thumb-dracula_thumbnail_1.webp":"testnet-media/thumb-dracula_thumbnail_1-256.webp","testnet-media/thumb-dumboo_thumbnail_1.webp":"testnet-media/thumb-dumboo_thumbnail_1-256.webp","testnet-media/thumb-egg_1_updated.webp":"testnet-media/thumb-egg_1_updated-256.webp","testnet-media/thumb-frankenstein_thumbnail_1.webp":"testnet-media/thumb-frankenstein_thumbnail_1-256.webp","testnet-media/thumb-geuseundae_thumbnail_1.webp":"testnet-media/thumb-geuseundae_thumbnail_1-256.webp","testnet-media/thumb-gumiho_thumbnail_1.webp":"testnet-media/thumb-gumiho_thumbnail_1-256.webp","testnet-media/thumb-oni_thumbnail_1.webp":"testnet-media/thumb-oni_thumbnail_1-256.webp","testnet-media/thumb-sero_thumbnail_1.webp":"testnet-media/thumb-sero_thumbnail_1-256.webp","testnet-media/thumb-water_ghost_thumbnail_1.webp":"testnet-media/thumb-water_ghost_thumbnail_1-256.webp"};
 
 function renderMonsterIndex(page=1) {
   const grid = document.getElementById("monster-index-grid");
@@ -2294,9 +2326,11 @@ function renderMonsterIndex(page=1) {
     image.alt = localizedMonster[0];
     image.loading = visibleIndex < 3 ? "eager" : "lazy";
     image.decoding = "async";
-    const compact = matchMedia("(max-width: 600px)").matches && kmonMobileIndexThumbnails[monster.thumbnail];
-    if (compact) image.addEventListener("error", () => { image.src = monster.thumbnail; }, {once:true});
-    image.src = compact || monster.thumbnail;
+    const source = kmonIndexThumbnail(monster.thumbnail);
+    if (source !== monster.thumbnail) {
+      image.addEventListener("error", () => { image.src = monster.thumbnail; }, {once:true});
+    }
+    image.src = source;
     art.appendChild(image);
     const title = document.createElement("h3");
     title.textContent = localizedMonster[0];
