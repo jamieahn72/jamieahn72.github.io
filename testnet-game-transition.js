@@ -30,7 +30,7 @@
 
   let frame;
   let opener;
-  let loadTimer;
+  let loadTimer = null;
 
   function clearWaiting() {
     clearTimeout(loadTimer);
@@ -42,6 +42,7 @@
     clearWaiting();
     frame?.remove();
     frame = null;
+    dialog.classList.remove("is-preparing");
   }
 
   function closeGame() {
@@ -52,7 +53,12 @@
   }
 
   function showRetry() {
-    removeFrame();
+    if (dialog.open) {
+      closeGame();
+      if (history.state?.kmonMemory) history.back();
+    } else {
+      removeFrame();
+    }
     retryStatus.hidden = false;
     retryStatus.textContent = retryLabels[document.documentElement.lang] || retryLabels.en;
   }
@@ -69,7 +75,7 @@
 
       frame = document.createElement("iframe");
       frame.title = "KMON MEMORY";
-      frame.src = link.href + "?embedded=1";
+      frame.src = link.href + "?embedded=1&transition=4";
       frame.addEventListener("error", showRetry, { once: true });
       loadTimer = setTimeout(showRetry, 25000);
       dialog.append(frame);
@@ -79,16 +85,19 @@
   window.addEventListener("message", event => {
     if (!frame || event.origin !== location.origin || event.source !== frame.contentWindow) return;
 
-    if (event.data === "kmon-memory-ready" && loadTimer !== null) {
-      clearWaiting();
+    if (event.data === "kmon-memory-ready" && loadTimer !== null && !dialog.open) {
+      dialog.classList.add("is-preparing");
       try {
         dialog.showModal();
         history.pushState({ ...history.state, kmonMemory: true }, "");
+        frame.contentWindow.postMessage("kmon-memory-prepare", location.origin);
       } catch {
-        if (dialog.open) dialog.close();
         showRetry();
-        return;
       }
+    } else if (event.data === "kmon-memory-painted" && dialog.open &&
+               dialog.classList.contains("is-preparing")) {
+      clearWaiting();
+      dialog.classList.remove("is-preparing");
       document.querySelectorAll("video").forEach(video => {
         if (!video.paused) video.pause();
       });
@@ -106,6 +115,8 @@
     if (!history.state?.kmonMemory) closeGame();
   });
   window.addEventListener("hashchange", () => {
-    if (loadTimer != null) removeFrame();
+    if (loadTimer === null) return;
+    if (dialog.open) closeGame();
+    else removeFrame();
   });
 })();

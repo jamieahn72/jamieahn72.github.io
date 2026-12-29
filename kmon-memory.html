@@ -117,6 +117,17 @@ if (window.parent !== window && new URLSearchParams(location.search).get("embedd
     event.preventDefault();
     window.parent.postMessage("kmon-memory-back", location.origin);
   });
+  window.addEventListener("message", event => {
+    if (event.origin !== location.origin || event.source !== window.parent ||
+        event.data !== "kmon-memory-prepare") return;
+
+    requestAnimationFrame(() => {
+      fitBoard();
+      requestAnimationFrame(() => {
+        window.parent.postMessage("kmon-memory-painted", location.origin);
+      });
+    });
+  });
   window.parent.postMessage("kmon-memory-ready", location.origin);
 }
 </script>

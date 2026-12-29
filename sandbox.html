@@ -64,9 +64,16 @@ function kmonStillPreview(fileName, index) {
 })();
 </script>
 <style>
-.kmon-game-dialog { position:fixed; inset:0; width:100%; height:100%; max-width:none; max-height:none; padding:0; margin:0; border:0; background:#F7F2E9; }
+.kmon-game-dialog { position:fixed; inset:0; width:100%; height:100%; max-width:none; max-height:none; padding:0; margin:0; border:0; background:transparent; }
 .kmon-game-dialog iframe { display:block; width:100%; height:100%; border:0; }
-html:has(.kmon-game-dialog[open]) { overflow:hidden; }
+.kmon-game-dialog::backdrop { background:transparent; }
+.kmon-game-dialog.is-preparing { background:transparent; }
+.kmon-game-dialog iframe { opacity:1; transition:opacity 120ms ease-out; }
+.kmon-game-dialog.is-preparing iframe { opacity:.001; transition:none; pointer-events:none; }
+html:has(.kmon-game-dialog[open]:not(.is-preparing)) { overflow:hidden; }
+@media (prefers-reduced-motion:reduce) {
+  .kmon-game-dialog iframe { transition:none; }
+}
 #play a[aria-busy="true"] { opacity:.65; cursor:progress; }
 .kmon-game-status { color:var(--muted); font-size:14px; margin:8px 0 0; }
 </style>
@@ -5888,6 +5895,6 @@ vi:["Hãy ủng hộ sự phát triển của KMON!","Sự ủng hộ của bạ
   videos.forEach(video => observer.observe(video));
 })();
 </script>
-<script src="./testnet-game-transition.js?v=3" defer></script>
+<script src="./testnet-game-transition.js?v=4" defer></script>
 </body>
 </html>
