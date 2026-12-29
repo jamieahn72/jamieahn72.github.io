@@ -6,53 +6,87 @@
   dialog.setAttribute("aria-label", "KMON PLAY");
   document.body.append(dialog);
 
+  const launchLinks = [...document.querySelectorAll("#play a[href='./kmon-memory.html']")];
+  if (!launchLinks.length) return;
+
+  const retryStatus = document.createElement("p");
+  retryStatus.className = "kmon-game-status";
+  retryStatus.setAttribute("role", "status");
+  retryStatus.hidden = true;
+  document.getElementById("play").append(retryStatus);
+
+  const retryLabels = {
+    ko: "게임을 불러오지 못했습니다. 게임 시작을 다시 눌러 주세요.",
+    en: "The game could not load. Tap Play game to try again.",
+    zh: "游戏未能加载，请再次点击开始游戏。",
+    ja: "ゲームを読み込めませんでした。もう一度「ゲーム開始」を押してください。",
+    vi: "Không thể tải trò chơi. Hãy nhấn Chơi lại để thử lại.",
+    id: "Game gagal dimuat. Ketuk Main lagi untuk mencoba kembali.",
+    es: "No se pudo cargar el juego. Toca Jugar de nuevo.",
+    fr: "Le jeu n’a pas pu se charger. Appuyez de nouveau sur Jouer.",
+    de: "Das Spiel konnte nicht geladen werden. Tippe erneut auf Spielen.",
+    pt: "Não foi possível carregar o jogo. Toque em Jogar novamente."
+  };
+
   let frame;
   let opener;
-  let fallbackTimer;
-  let waiting = false;
+  let loadTimer;
+
+  function clearWaiting() {
+    clearTimeout(loadTimer);
+    loadTimer = null;
+    for (const link of launchLinks) link.removeAttribute("aria-busy");
+  }
+
+  function removeFrame() {
+    clearWaiting();
+    frame?.remove();
+    frame = null;
+  }
 
   function closeGame() {
     if (!dialog.open) return;
     dialog.close();
-    frame.remove();
-    frame = null;
+    removeFrame();
     opener.focus({ preventScroll: true });
   }
 
-  document.querySelectorAll("#play a[href='./kmon-memory.html']").forEach(link => {
+  function showRetry() {
+    removeFrame();
+    retryStatus.hidden = false;
+    retryStatus.textContent = retryLabels[document.documentElement.lang] || retryLabels.en;
+  }
+
+  launchLinks.forEach(link => {
     link.addEventListener("click", event => {
       if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
-      if (waiting || dialog.open) return;
-      waiting = true;
+      if (frame) return;
       opener = link;
-      opener.setAttribute("aria-busy", "true");
+      retryStatus.hidden = true;
+      retryStatus.textContent = "";
+      for (const launchLink of launchLinks) launchLink.setAttribute("aria-busy", "true");
+
       frame = document.createElement("iframe");
       frame.title = "KMON MEMORY";
       frame.src = link.href + "?embedded=1";
+      frame.addEventListener("error", showRetry, { once: true });
+      loadTimer = setTimeout(showRetry, 25000);
       dialog.append(frame);
-      fallbackTimer = setTimeout(() => {
-        opener.removeAttribute("aria-busy");
-        frame.remove();
-        frame = null;
-        waiting = false;
-        location.assign(link.href);
-      }, 8000);
     });
   });
 
   window.addEventListener("message", event => {
     if (!frame || event.origin !== location.origin || event.source !== frame.contentWindow) return;
-    if (event.data === "kmon-memory-ready" && waiting) {
-      clearTimeout(fallbackTimer);
-      waiting = false;
-      opener.removeAttribute("aria-busy");
+
+    if (event.data === "kmon-memory-ready" && loadTimer !== null) {
+      clearWaiting();
       try {
         dialog.showModal();
         history.pushState({ ...history.state, kmonMemory: true }, "");
       } catch {
-        closeGame();
-        location.assign(opener.href);
+        if (dialog.open) dialog.close();
+        showRetry();
         return;
       }
       document.querySelectorAll("video").forEach(video => {
@@ -70,5 +104,8 @@
   });
   window.addEventListener("popstate", () => {
     if (!history.state?.kmonMemory) closeGame();
+  });
+  window.addEventListener("hashchange", () => {
+    if (loadTimer != null) removeFrame();
   });
 })();
