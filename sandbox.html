@@ -194,8 +194,22 @@ html:has(.kmon-game-dialog[open]:not(.is-preparing)) { overflow:hidden; }
 .kmon-game-status { color:var(--muted); font-size:14px; margin:8px 0 0; }
 </style>
   <script>
+  function kmonPiCallbackToken() {
+    const params = new URLSearchParams(location.hash.slice(1));
+    const token = params.get("access_token");
+    const state = params.get("state");
+    try {
+      return token && state && state === sessionStorage.getItem("pi_login_state") ? token : null;
+    } catch (_) {
+      return null;
+    }
+  }
+
   // Decide before the first paint, using the same conditions as the intro router.
   (function () {
+    if (/PiBrowser/i.test(navigator.userAgent) || kmonPiCallbackToken()) {
+      document.documentElement.classList.add("kmon-auth-active");
+    }
     var entered = false, returning = false;
     try { entered = localStorage.getItem("kmon_intro_entered_v1") === "1"; } catch (_) {}
     try { returning = sessionStorage.getItem("kmon_world_return") === "1"; } catch (_) {}
@@ -205,7 +219,39 @@ html:has(.kmon-game-dialog[open]:not(.is-preparing)) { overflow:hidden; }
     }
   })();
 </script>
-<style>html.kmon-skip-intro #intro-screen { display: none !important; }</style>
+<style>
+html.kmon-skip-intro #intro-screen { display:none !important; }
+html.kmon-auth-active,
+html.kmon-auth-active body { background:#b9e2fa !important; overflow:hidden; }
+html.kmon-auth-active body > :not(#kmon-auth-overlay) { visibility:hidden !important; opacity:0 !important; }
+#kmon-auth-overlay {
+  display:none; position:fixed; inset:0; z-index:2147483647; overflow:hidden;
+  background:#b9e2fa; place-items:center; font-family:Arial,sans-serif; color:#243b60;
+}
+html.kmon-auth-active #kmon-auth-overlay { display:grid; }
+.kmon-auth-background {
+  position:absolute; inset:0; width:100%; height:100%; object-fit:cover; pointer-events:none;
+}
+.kmon-auth-copy {
+  position:relative; width:100%; display:flex; flex-direction:column; align-items:center;
+  gap:clamp(12px,2.2vh,24px); text-align:center; padding:0 12px; transform:translateY(-2vh);
+  font-size:clamp(15px,4vw,22px); font-weight:700;
+}
+.kmon-auth-copy strong { font-size:clamp(15px,4.1vw,24px); line-height:1.2; }
+.kmon-auth-logo { display:block; width:62vw; max-width:320px; height:auto; object-fit:contain; }
+#kmon-auth-overlay:not([data-visual="artwork"]) .kmon-auth-art,
+#kmon-auth-overlay[data-visual="pending"] .kmon-auth-copy { visibility:hidden; }
+#kmon-auth-overlay[data-visual="fallback"] .kmon-auth-logo { display:none; }
+.kmon-auth-spinner {
+  display:block; width:clamp(48px,16vw,78px); aspect-ratio:1; border-radius:50%; margin-top:8px;
+  background:conic-gradient(from 0deg,#ff9900,#ffd36a 65%,transparent 90%);
+  -webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 7px),#000 calc(100% - 6px));
+  mask:radial-gradient(farthest-side,transparent calc(100% - 7px),#000 calc(100% - 6px));
+  animation:kmonAuthSpin 1s linear infinite;
+}
+@keyframes kmonAuthSpin { to { transform:rotate(360deg); } }
+@media (prefers-reduced-motion:reduce) { .kmon-auth-spinner { animation:none; } }
+</style>
   <script src="https://sdk.minepi.com/pi-sdk.js"></script>
   <script>
   window.kmonPiReady = Promise.resolve().then(() => window.Pi.init({ version: "2.0", sandbox: false }));
@@ -1508,6 +1554,15 @@ if (/Android/i.test(navigator.userAgent) &&
 </style>
 </head>
 <body class="intro-active">
+<div id="kmon-auth-overlay" role="status" aria-label="Pi Network Authentication. Logging in..." data-visual="pending">
+  <img class="kmon-auth-background kmon-auth-art" src="testnet-media/optimized/kmon-auth-bg-e9374b034ef4.webp" alt="">
+  <div class="kmon-auth-copy">
+    <img class="kmon-auth-logo kmon-auth-art" src="./kmon-auth-logo.webp" alt="Kmon">
+    <strong>Pi Network Authentication</strong>
+    <span class="kmon-auth-spinner" aria-hidden="true"></span>
+    <span>Logging in...</span>
+  </div>
+</div>
 
 <!-- 인트로 -->
 <div class="intro-screen" id="intro-screen">
@@ -4498,7 +4553,50 @@ if (piLoginButton) {
   });
 }
 
+const kmonAuthOverlay = document.getElementById("kmon-auth-overlay");
+let kmonAuthView = null;
 let kmonAuthInProgress = false;
+
+async function kmonDecodeAuthImage(image) {
+  if (typeof image.decode === "function") {
+    await image.decode();
+  } else if (!image.complete) {
+    await new Promise((resolve, reject) => {
+      image.addEventListener("load", resolve, {once:true});
+      image.addEventListener("error", reject, {once:true});
+    });
+  }
+  if (!image.naturalWidth) throw new Error("Login image unavailable");
+}
+
+function kmonShowAuthOverlay() {
+  if (kmonAuthView) return kmonAuthView;
+  const view = {};
+  kmonAuthView = view;
+  kmonAuthOverlay.dataset.visual = "pending";
+  document.documentElement.classList.add("kmon-auth-active");
+
+  const show = visual => {
+    if (kmonAuthView !== view || kmonAuthOverlay.dataset.visual !== "pending") return;
+    clearTimeout(view.visualTimer);
+    kmonAuthOverlay.dataset.visual = visual;
+  };
+  view.visualTimer = setTimeout(() => show("fallback"), 2500);
+  view.exitTimer = setTimeout(() => kmonHideAuthOverlay(view), 10000);
+  Promise.all(Array.from(kmonAuthOverlay.querySelectorAll("img"), kmonDecodeAuthImage))
+    .then(() => show("artwork"), () => show("fallback"));
+  return view;
+}
+
+function kmonHideAuthOverlay(view) {
+  if (kmonAuthView !== view) return;
+  clearTimeout(view.visualTimer);
+  clearTimeout(view.exitTimer);
+  kmonAuthView = null;
+  document.documentElement.classList.remove("kmon-auth-active");
+  piLoginButton.disabled = false;
+}
+
 async function kmonAuthenticatePi(automatic) {
     if (kmonAuthInProgress) {
       if (!automatic && confirm(kmonLocalizedNotice("Pi 인증이 아직 진행 중입니다. 페이지를 새로고침하여 다시 시도할까요?"))) location.reload();
@@ -4507,43 +4605,7 @@ async function kmonAuthenticatePi(automatic) {
     if (piLoginButton.disabled) return;
     kmonAuthInProgress = true;
     piLoginButton.disabled = true;
-    const overlay = document.createElement("div");
-    overlay.setAttribute("role", "status");
-    overlay.style.cssText = "position:fixed!important;inset:0!important;width:100vw!important;height:100vh!important;height:100dvh!important;max-width:none!important;max-height:none!important;margin:0!important;padding:0!important;z-index:2147483647;background:#b9e2fa!important;visibility:hidden;display:grid!important;place-items:center!important;overflow:hidden!important";
-    overlay.setAttribute("role","status");
-    overlay.setAttribute("aria-label","Pi Network Authentication. Logging in...");
-    overlay.innerHTML = '<style>@keyframes kmonAuthSpin{to{transform:rotate(360deg)}} @media(prefers-reduced-motion:reduce){.kmon-auth-spinner{animation:none!important}}</style><div style="width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(12px,2.2vh,24px);text-align:center;transform:translateY(-2vh);box-sizing:border-box;padding:0 12px"><img src="./kmon-auth-logo.webp" alt="Kmon" style="display:block;width:62vw;max-width:320px;height:auto;object-fit:contain"><strong style="font-family:Arial,sans-serif;font-size:clamp(15px,4.1vw,24px);line-height:1.2;color:#243B60;white-space:nowrap">Pi Network Authentication</strong><span class="kmon-auth-spinner" aria-hidden="true" style="display:block;width:clamp(48px,16vw,78px);aspect-ratio:1;border-radius:50%;background:conic-gradient(from 0deg,#ff9900,#ffd36a 65%,transparent 90%);-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 7px),#000 calc(100% - 6px));mask:radial-gradient(farthest-side,transparent calc(100% - 7px),#000 calc(100% - 6px));animation:kmonAuthSpin 1s linear infinite;margin-top:8px"></span><span style="font-family:Arial,sans-serif;font-weight:700;font-size:clamp(15px,4vw,22px);color:#243B60">Logging in...</span></div>';
-    const background = new Image();
-    background.alt = "";
-    background.setAttribute("aria-hidden", "true");
-    background.style.cssText = "position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none";
-    background.src = "testnet-media/optimized/kmon-auth-bg-e9374b034ef4.webp";
-    overlay.prepend(background);
-    const logo = overlay.querySelector("img[alt=Kmon]");
-    const readyImage = async image => {
-      if (typeof image.decode === "function") await image.decode();
-      else if (!image.complete) await new Promise((resolve, reject) => { image.addEventListener("load", resolve, {once:true}); image.addEventListener("error", reject, {once:true}); });
-      if (!image.naturalWidth) throw new Error("Image unavailable");
-    };
-    document.body.appendChild(overlay);
-    const reveal = () => { if (overlay.isConnected) overlay.style.visibility = "visible"; };
-    const visualTimer = setTimeout(() => {
-      background.style.visibility = "hidden";
-      logo.style.visibility = "hidden";
-      reveal();
-    }, 2500);
-    Promise.allSettled([readyImage(background), readyImage(logo)]).then(results => {
-      clearTimeout(visualTimer);
-      background.style.visibility = results[0].status === "fulfilled" ? "visible" : "hidden";
-      logo.style.visibility = results[1].status === "fulfilled" ? "visible" : "hidden";
-      reveal();
-    });
-    const releaseOverlay = () => {
-      clearTimeout(visualTimer);
-      overlay.remove();
-      piLoginButton.disabled = false;
-    };
-    const overlayTimer = setTimeout(releaseOverlay, 10000);
+    const view = kmonShowAuthOverlay();
     try {
       await window.kmonPiReady;
       const pendingPayments = [];
@@ -4556,8 +4618,7 @@ async function kmonAuthenticatePi(automatic) {
       sessionStorage.setItem("pi_username", user.username);
       updatePiLoginButton(user.username);
       sessionStorage.removeItem("kmon_pi_signed_out");
-      overlay.remove();
-      clearTimeout(visualTimer);
+      kmonHideAuthOverlay(view);
       if (!automatic) alert((pageTranslations[activeLanguage] || pageTranslations.ko).loginSuccess);
       try {
         await kmonCompletePendingPiPayments(pendingPayments, auth.accessToken);
@@ -4570,9 +4631,8 @@ async function kmonAuthenticatePi(automatic) {
       console.error("Pi 로그인 오류:", error);
       alert(kmonLocalizedNotice("Pi 로그인에 실패했습니다. ") + (error?.message || kmonLocalizedNotice("Pi Browser와 앱 등록 설정을 확인해 주세요.")));
     } finally {
-      clearTimeout(overlayTimer);
       kmonAuthInProgress = false;
-      releaseOverlay();
+      kmonHideAuthOverlay(view);
     }
 }
 
@@ -4593,56 +4653,56 @@ async function verifyPiToken(token) {
 }
 
 (async function initializePiLogin() {
-  const params = new URLSearchParams(
-    window.location.hash.replace(/^#/, "")
-  );
-
-  const accessToken = params.get("access_token");
-  const returnedState = params.get("state");
-  const savedState = sessionStorage.getItem("pi_login_state");
-
-  if (accessToken && returnedState && savedState === returnedState) {
-    sessionStorage.removeItem("pi_login_state");
-
-    try {
-      const user = await verifyPiToken(accessToken);
-
-      sessionStorage.setItem("pi_access_token", accessToken);
-      sessionStorage.setItem("pi_username", user.username);
-
-      updatePiLoginButton(user.username);
-
-      alert((pageTranslations[activeLanguage] || pageTranslations.ko).loginSuccess);
-
-      history.replaceState(null, "", window.location.pathname);
-      return;
-    } catch (error) {
-      console.error(error);
-      clearPiLogin();
-      alert((pageTranslations[activeLanguage] || pageTranslations.ko).loginFail);
-      return;
-    }
-  }
-
   const isPiBrowser = /PiBrowser/i.test(navigator.userAgent);
-  const savedAccessToken = sessionStorage.getItem("pi_access_token");
-  // A fresh document is a new visit; explicit logout stays effective on the current page.
-  sessionStorage.removeItem("kmon_pi_signed_out");
-  if (savedAccessToken) {
-    try {
-      const user = await verifyPiToken(savedAccessToken);
-      sessionStorage.setItem("pi_username", user.username);
-      updatePiLoginButton(user.username);
-      return;
-    } catch (error) {
-      clearPiLogin();
-      console.log("Pi 로그인이 만료되었습니다.");
+  const accessToken = kmonPiCallbackToken();
+  const startupView = (isPiBrowser || accessToken) && piLoginButton ? kmonShowAuthOverlay() : null;
+  try {
+    if (accessToken) {
+      sessionStorage.removeItem("pi_login_state");
+
+      try {
+        const user = await verifyPiToken(accessToken);
+
+        sessionStorage.setItem("pi_access_token", accessToken);
+        sessionStorage.setItem("pi_username", user.username);
+
+        updatePiLoginButton(user.username);
+
+        alert((pageTranslations[activeLanguage] || pageTranslations.ko).loginSuccess);
+
+        history.replaceState(null, "", window.location.pathname);
+        return;
+      } catch (error) {
+        console.error(error);
+        clearPiLogin();
+        alert((pageTranslations[activeLanguage] || pageTranslations.ko).loginFail);
+        return;
+      }
     }
-  }
-  if (isPiBrowser && piLoginButton) {
-    await kmonAuthenticatePi(true);
-  } else {
-    updatePiLoginButton(null);
+
+    const savedAccessToken = sessionStorage.getItem("pi_access_token");
+    // A fresh document is a new visit; explicit logout stays effective on the current page.
+    sessionStorage.removeItem("kmon_pi_signed_out");
+    if (savedAccessToken) {
+      try {
+        const user = await verifyPiToken(savedAccessToken);
+        if (sessionStorage.getItem("pi_access_token") !== savedAccessToken) return;
+        sessionStorage.setItem("pi_username", user.username);
+        updatePiLoginButton(user.username);
+        return;
+      } catch (error) {
+        if (sessionStorage.getItem("pi_access_token") !== savedAccessToken) return;
+        clearPiLogin();
+        console.log("Pi 로그인이 만료되었습니다.");
+      }
+    }
+    if (isPiBrowser && startupView && kmonAuthView === startupView) {
+      await kmonAuthenticatePi(true);
+    } else {
+      updatePiLoginButton(null);
+    }
+  } finally {
+    if (startupView) kmonHideAuthOverlay(startupView);
   }
 })();
 
