@@ -5,6 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#F7F2E9">
 <title>KMON - Korean Monster Universe</title>
+<style>
+.kmon-game-dialog { position:fixed; inset:0; width:100%; height:100%; max-width:none; max-height:none; padding:0; margin:0; border:0; background:#F7F2E9; }
+.kmon-game-dialog iframe { display:block; width:100%; height:100%; border:0; }
+html:has(.kmon-game-dialog[open]) { overflow:hidden; }
+</style>
   <script>
   // Decide before the first paint, using the same conditions as the intro router.
   (function () {
@@ -18,9 +23,15 @@
   })();
 </script>
 <style>html.kmon-skip-intro #intro-screen { display: none !important; }</style>
-  <script src="https://sdk.minepi.com/pi-sdk.js"></script>
+  <script id="kmon-pi-sdk" defer src="https://sdk.minepi.com/pi-sdk.js"></script>
   <script>
-  window.kmonPiReady = Promise.resolve().then(() => window.Pi.init({ version: "2.0", sandbox: false }));
+  window.kmonPiReady = new Promise((resolve, reject) => {
+    const sdk = document.getElementById("kmon-pi-sdk");
+    sdk.addEventListener("load", () => {
+      resolve(Promise.resolve().then(() => window.Pi.init({ version: "2.0", sandbox: false })));
+    }, { once:true });
+    sdk.addEventListener("error", () => reject(new Error("Pi SDK unavailable")), { once:true });
+  });
   window.kmonPiReady.catch(() => {});
 </script>
 <style>
@@ -1180,8 +1191,6 @@ if (/Android/i.test(navigator.userAgent) &&
   document.documentElement.classList.add("kmon-mobile-chrome");
 }
 </script>
-<link rel="preload" as="image" href="./kmon-auth-bg.png">
-<link rel="preload" as="image" href="./kmon-auth-logo.webp">
 <style>
 @media(max-width:600px){
  .bottom-nav a{min-width:0;text-align:center;overflow-wrap:anywhere;padding-inline:2px}
@@ -1403,13 +1412,13 @@ if (/Android/i.test(navigator.userAgent) &&
             </div>
     </div>
 
-    <a class="kmon-attendance-link" href="./attendance-test.html?v=20261114-session" aria-label="출석체크">출석체크</a>
+    <a class="kmon-attendance-link" href="./attendance-test.html?v=20261114-session" aria-label="Check-in">Check-in</a>
 
     <button
       class="pi-login-button"
       id="pi-login-button"
       type="button"
-    >Pi 로그인</button>
+    >Sign in with Pi</button>
     </div>
   </div>
   <div class="label">DISCOVER THE UNKNOWN</div>
@@ -1425,42 +1434,42 @@ if (/Android/i.test(navigator.userAgent) &&
     <div class="cards">
       <article class="card">
         <a class="card-link" href="#sero">
-          <div class="card-art"><img loading="lazy" decoding="async" src="sero_thumbnail_1.webp" alt="세로(Sero)"></div>
+          <div class="card-art"><img loading="lazy" decoding="async" src="testnet-media/thumb-sero_thumbnail_1.webp" alt="세로(Sero)"></div>
           <h3>세로(Sero)</h3>
           <p>Kmon팀의 리더(저승사자)</p>
         </a>
       </article>
       <article class="card">
         <a class="card-link" href="#chesy">
-          <div class="card-art"><img loading="lazy" decoding="async" src="chesy_thumbnail_1.webp" alt="체시(Chesy)"></div>
+          <div class="card-art"><img loading="lazy" decoding="async" src="testnet-media/thumb-chesy_thumbnail_1.webp" alt="체시(Chesy)"></div>
           <h3>체시(Chesy)</h3>
           <p>Kmon팀소속, 세자매의 맏언니(처녀귀신)</p>
         </a>
       </article>
       <article class="card">
         <a class="card-link" href="#chery">
-          <div class="card-art"><img loading="lazy" decoding="async" src="chery_thumbnail_1.webp" alt="체리(Chery)"></div>
+          <div class="card-art"><img loading="lazy" decoding="async" src="testnet-media/thumb-chery_thumbnail_1.webp" alt="체리(Chery)"></div>
           <h3>체리(Chery)</h3>
           <p>Kmon 캐릭터</p>
         </a>
       </article>
       <article class="card">
         <a class="card-link" href="#chemi">
-          <div class="card-art"><img loading="lazy" decoding="async" src="chemi_thumbnail_1.webp" alt="체미(Chemi)"></div>
+          <div class="card-art"><img loading="lazy" decoding="async" src="testnet-media/thumb-chemi_thumbnail_1.webp" alt="체미(Chemi)"></div>
           <h3>체미(Chemi)</h3>
           <p>Kmon팀소속, 세자매의 막내(처녀귀신)</p>
         </a>
       </article>
       <article class="card">
         <a class="card-link" href="#dumboo">
-          <div class="card-art"><img loading="lazy" decoding="async" src="dumboo_thumbnail_1.webp" alt="덤부(Dumboo)"></div>
+          <div class="card-art"><img loading="lazy" decoding="async" src="testnet-media/thumb-dumboo_thumbnail_1.webp" alt="덤부(Dumboo)"></div>
           <h3>덤부(Dumboo)</h3>
           <p>Kmon팀소속, 몽달귀신(총각귀신)</p>
         </a>
       </article>
       <article class="card">
         <a class="card-link" href="#ddboaq">
-          <div class="card-art"><img loading="lazy" decoding="async" src="ddboaq_thumbnail_1.webp" alt="뚱보아귀(Hungry Monster)"></div>
+          <div class="card-art"><img loading="lazy" decoding="async" src="testnet-media/thumb-ddboaq_thumbnail_1.webp" alt="뚱보아귀(Hungry Monster)"></div>
           <h3>뚱보아귀(Hungry Monster)</h3>
           <p>악귀 : 뚱보아귀</p>
         </a>
@@ -1479,7 +1488,7 @@ if (/Android/i.test(navigator.userAgent) &&
       <article class="episode-item">
     <h3 class="episode-title" id="episode-title-1">EP.01 물귀신</h3>
         <div class="episode-video" style="aspect-ratio: 20 / 11;">
-      <video controls playsinline preload="none" poster="water-ghost-final-mix-poster.webp">
+      <video controls playsinline preload="none" data-poster="water-ghost-final-mix-poster.webp">
         <source src="water-ghost-final-mix.mp4" type="video/mp4">
         브라우저에서 영상을 재생할 수 없습니다.
       </video>
@@ -1490,7 +1499,7 @@ if (/Android/i.test(navigator.userAgent) &&
       <article class="episode-item">
         <h3 class="episode-title" id="episode-title-2">EP.02 달걀귀신</h3>
         <div class="episode-video">
-          <video controls playsinline preload="none" poster="eggghost_vod_4-poster.webp">
+          <video controls playsinline preload="none" data-poster="eggghost_vod_4-poster.webp">
             <source src="eggghost_vod_4.mp4" type="video/mp4">
             브라우저에서 영상을 재생할 수 없습니다.
           </video>
@@ -1501,7 +1510,7 @@ if (/Android/i.test(navigator.userAgent) &&
       <article class="episode-item" id="episode-extra-3" data-episode-extra hidden>
     <h3 class="episode-title" id="episode-title-3">EP.03 뚱보아귀</h3>
         <div class="episode-video">
-      <video controls playsinline preload="none" poster="ddboaq_vod_1-poster.webp">
+      <video controls playsinline preload="none" data-poster="ddboaq_vod_1-poster.webp">
         <source src="ddboaq_vod_2.mp4" type="video/mp4">
         브라우저에서 영상을 재생할 수 없습니다.
       </video>
@@ -1512,7 +1521,7 @@ if (/Android/i.test(navigator.userAgent) &&
       <article class="episode-item" id="episode-extra-4" data-episode-extra hidden>
         <h3 class="episode-title" id="episode-title-4">EP.04 체리</h3>
         <div class="episode-video">
-          <video controls playsinline preload="none" poster="chery_vod_1_poster.webp">
+          <video controls playsinline preload="none" data-poster="chery_vod_1_poster.webp">
             <source src="chery_vod_1.mp4" type="video/mp4">
             브라우저에서 영상을 재생할 수 없습니다.
           </video>
@@ -1523,7 +1532,7 @@ if (/Android/i.test(navigator.userAgent) &&
       <article class="episode-item" id="episode-extra-5" data-episode-extra hidden>
         <h3 class="episode-title" id="episode-title-5">EP.05 강시</h3>
         <div class="episode-video" style="aspect-ratio: 20 / 11;">
-          <video controls playsinline preload="none" poster="jiangshi_vod_1_poster.webp">
+          <video controls playsinline preload="none" data-poster="jiangshi_vod_1_poster.webp">
             <source src="jiangshi_vod_1.mp4" type="video/mp4">
             브라우저에서 영상을 재생할 수 없습니다.
           </video>
@@ -1534,7 +1543,7 @@ if (/Android/i.test(navigator.userAgent) &&
       <article class="episode-item sero-video-panel" id="episode-extra-6" data-episode-extra hidden>
         <h3 class="episode-title" id="episode-title-6">EP.06 세로</h3>
         <div class="episode-video" style="aspect-ratio: 20 / 11;">
-          <video controls playsinline preload="none" poster="sero_vod_1_poster.webp">
+          <video controls playsinline preload="none" data-poster="sero_vod_1_poster.webp">
             <source src="sero_vod_1.mp4" type="video/mp4">
             브라우저에서 영상을 재생할 수 없습니다.
           </video>
@@ -1551,7 +1560,7 @@ if (/Android/i.test(navigator.userAgent) &&
       <article class="episode-item" id="episode-extra-7" data-episode-extra hidden>
         <h3 class="episode-title" id="episode-title-7">EP.07 드라큘라</h3>
         <div class="episode-video" style="aspect-ratio: 20 / 11;">
-          <video controls playsinline preload="none" poster="dracula_vod_1_poster.webp">
+          <video controls playsinline preload="none" data-poster="dracula_vod_1_poster.webp">
             <source src="dracula_vod_1.mp4" type="video/mp4">
             브라우저에서 영상을 재생할 수 없습니다.
           </video>
@@ -1568,9 +1577,9 @@ if (/Android/i.test(navigator.userAgent) &&
   <section id="play" aria-labelledby="play-title">
     <div class="play-panel">
       <div class="play-art" aria-hidden="true">
-        <img class="play-card play-card-left" src="gumiho_thumbnail_1.png" alt="" loading="lazy" decoding="async">
-        <img class="play-card play-card-right" src="egg_1_updated.webp" alt="" loading="lazy" decoding="async">
-        <img class="play-card play-card-top" src="dumboo_thumbnail_1.webp" alt="" loading="lazy" decoding="async">
+        <img class="play-card play-card-left" src="testnet-media/thumb-gumiho_thumbnail_1.webp" alt="" loading="lazy" decoding="async">
+        <img class="play-card play-card-right" src="testnet-media/thumb-egg_1_updated.webp" alt="" loading="lazy" decoding="async">
+        <img class="play-card play-card-top" src="testnet-media/thumb-dumboo_thumbnail_1.webp" alt="" loading="lazy" decoding="async">
         <div class="play-card play-card-back"><span>K</span></div>
       </div>
       <div class="play-copy"><div class="play-heading"><h2 id="play-title">KMON PLAY</h2><a class="play-icon" href="./kmon-memory.html" aria-labelledby="play-start"><img src="./kmon-play-icon.webp?v=1" alt="" decoding="async"></a></div><h3 id="play-game-title">몬스터 카드 짝 맞추기</h3>
@@ -1699,7 +1708,7 @@ if (/Android/i.test(navigator.userAgent) &&
   <div class="sero-video-panel sero-video-panel-detail">
     <div class="detail-heading"><h1 data-related-title="1"></h1></div>
     <div class="episode-video" style="aspect-ratio: 20 / 11;">
-      <video controls playsinline preload="none" poster="water-ghost-final-mix-poster.webp">
+      <video controls playsinline preload="none" data-poster="water-ghost-final-mix-poster.webp">
         <source src="water-ghost-final-mix.mp4" type="video/mp4">
         브라우저에서 영상을 재생할 수 없습니다.
       </video>
@@ -1713,7 +1722,7 @@ if (/Android/i.test(navigator.userAgent) &&
   <div class="sero-video-panel sero-video-panel-detail">
     <div class="detail-heading"><h1 data-related-title="2"></h1></div>
     <div class="episode-video">
-          <video controls playsinline preload="none" poster="eggghost_vod_4-poster.webp">
+          <video controls playsinline preload="none" data-poster="eggghost_vod_4-poster.webp">
             <source src="eggghost_vod_4.mp4" type="video/mp4">
             브라우저에서 영상을 재생할 수 없습니다.
           </video>
@@ -1727,7 +1736,7 @@ if (/Android/i.test(navigator.userAgent) &&
   <div class="sero-video-panel sero-video-panel-detail">
     <div class="detail-heading"><h1 data-related-title="3"></h1></div>
     <div class="episode-video">
-      <video controls playsinline preload="none" poster="ddboaq_vod_1-poster.webp">
+      <video controls playsinline preload="none" data-poster="ddboaq_vod_1-poster.webp">
         <source src="ddboaq_vod_2.mp4" type="video/mp4">
         브라우저에서 영상을 재생할 수 없습니다.
       </video>
@@ -1741,7 +1750,7 @@ if (/Android/i.test(navigator.userAgent) &&
   <div class="sero-video-panel sero-video-panel-detail">
     <div class="detail-heading"><h1 data-related-title="4"></h1></div>
     <div class="episode-video">
-          <video controls playsinline preload="none" poster="chery_vod_1_poster.webp">
+          <video controls playsinline preload="none" data-poster="chery_vod_1_poster.webp">
             <source src="chery_vod_1.mp4" type="video/mp4">
             브라우저에서 영상을 재생할 수 없습니다.
           </video>
@@ -1755,7 +1764,7 @@ if (/Android/i.test(navigator.userAgent) &&
   <div class="sero-video-panel sero-video-panel-detail">
     <div class="detail-heading"><h1 data-related-title="5"></h1></div>
     <div class="episode-video" style="aspect-ratio: 20 / 11;">
-          <video controls playsinline preload="none" poster="jiangshi_vod_1_poster.webp">
+          <video controls playsinline preload="none" data-poster="jiangshi_vod_1_poster.webp">
             <source src="jiangshi_vod_1.mp4" type="video/mp4">
             브라우저에서 영상을 재생할 수 없습니다.
           </video>
@@ -1769,7 +1778,7 @@ if (/Android/i.test(navigator.userAgent) &&
   <div class="sero-video-panel sero-video-panel-detail">
     <div class="detail-heading"><h1 data-related-title="7"></h1></div>
     <div class="episode-video" style="aspect-ratio: 20 / 11;">
-          <video controls playsinline preload="none" poster="dracula_vod_1_poster.webp">
+          <video controls playsinline preload="none" data-poster="dracula_vod_1_poster.webp">
             <source src="dracula_vod_1.mp4" type="video/mp4">
             브라우저에서 영상을 재생할 수 없습니다.
           </video>
@@ -1784,7 +1793,7 @@ if (/Android/i.test(navigator.userAgent) &&
   <div class="sero-video-panel sero-video-panel-detail">
     <div class="detail-heading"><h1 data-sero-episode-title>EP.06 세로</h1></div>
     <div class="episode-video" style="aspect-ratio:20 / 11">
-      <video controls playsinline preload="none" poster="sero_vod_1_poster.webp">
+      <video controls playsinline preload="none" data-poster="sero_vod_1_poster.webp">
         <source src="sero_vod_1.mp4" type="video/mp4">
       </video>
     </div>
@@ -2088,18 +2097,24 @@ function renderCharacterDescription(element, description, characterName) {
   }
 }
 
-async function createGallery(galleryId, images, description, loadManifest = true) {
+const kmonGalleries = new Map();
+const kmonGalleryManifests = new Set(["sero","chesy","chery","chemi","egg","dumboo","ddboaq","geuseundae"]);
+const kmonLeadStills = {"Jiangshi_1.webp":["testnet-media/still-Jiangshi_1.webp",960,640],"bbeaq_1.webp":["testnet-media/still-bbeaq_1.webp",960,640],"chemi_1.webp":["testnet-media/still-chemi_1.webp",960,640],"chery_1.webp":["testnet-media/still-chery_1.webp",960,640],"chesy_0.webp":["testnet-media/still-chesy_0.webp",960,640],"ddboaq_1.webp":["testnet-media/still-ddboaq_1.webp",960,640],"dokkaebi_1.png":["testnet-media/still-dokkaebi_1.webp",960,640],"dong_boy_1.webp":["testnet-media/still-dong_boy_1.webp",960,640],"dong_girl_1.webp":["testnet-media/still-dong_girl_1.webp",960,640],"dracula_1.webp":["testnet-media/still-dracula_1.webp",960,640],"dumboo_1.webp":["testnet-media/still-dumboo_1.webp",960,640],"egg_1.webp":["testnet-media/still-egg_1.webp",960,640],"frankenstein_1.webp":["testnet-media/still-frankenstein_1.webp",960,640],"geuseundae_1.png":["testnet-media/still-geuseundae_1.webp",960,640],"gumiho_1.png":["testnet-media/still-gumiho_1.webp",960,640],"oni_1.webp":["testnet-media/still-oni_1.webp",960,640],"sero_1.webp":["testnet-media/still-sero_1.webp",960,640],"water_ghost_1.webp":["testnet-media/still-water_ghost_1.webp",960,640]};
+
+function createGallery(galleryId, images, description, loadManifest = true) {
+  kmonGalleries.set(galleryId, () => loadKmonGallery(galleryId, images, description, loadManifest));
+}
+
+async function loadKmonGallery(galleryId, images, description, loadManifest) {
   const gallery = document.getElementById(galleryId);
   if (!gallery) return;
 
   const characterName = galleryId.replace("-gallery", "");
   let imageFiles = images;
 
-  if (loadManifest) {
+  if (loadManifest && kmonGalleryManifests.has(characterName)) {
     try {
-      const response = await fetch(
-        `${characterName}_images.json?t=${Date.now()}`
-      );
+      const response = await fetch(`${characterName}_images.json`);
 
       if (!response.ok) {
         throw new Error("이미지 목록 파일을 불러오지 못했습니다.");
@@ -2121,9 +2136,18 @@ async function createGallery(galleryId, images, description, loadManifest = true
 
   imageFiles.forEach((fileName, index) => {
     const image = document.createElement("img");
-    image.src = fileName;
     image.alt = "캐릭터 이미지 " + (index + 1);
-    image.loading = "lazy"; image.decoding = "async";
+    image.loading = index === 0 ? "eager" : "lazy";
+    image.decoding = "async";
+    const lead = index === 0 && kmonLeadStills[fileName];
+    if (lead) {
+      const [src, width, height] = lead;
+      image.width = width;
+      image.height = height;
+      image.srcset = src + " " + width + "w";
+      image.sizes = "(max-width: 700px) calc(100vw - 40px), 840px";
+    }
+    image.src = fileName;
     gallery.appendChild(image);
 
     if (index === 0 && description) {
@@ -2153,34 +2177,38 @@ createGallery("geuseundae-gallery",["geuseundae_1.png","geuseundae_2.png","geuse
 
 /* 전체 몬스터 도감 데이터: 등록 순서대로 추가 */
 const monsters = [
-  {name:"세로(Sero)", description:"Kmon팀의 리더(저승사자)", thumbnail:"sero_thumbnail_1.webp", hash:"#sero"},
-  {name:"체시(Chesy)", description:"Kmon팀소속, 세자매의 맏언니(처녀귀신)", thumbnail:"chesy_thumbnail_1.webp", hash:"#chesy"},
-  {name:"체리(Chery)", description:"Kmon팀소속, 처녀귀신 세자매의 둘째", thumbnail:"chery_thumbnail_1.webp", hash:"#chery"},
-  {name:"체미(Chemi)", description:"Kmon팀소속, 세자매의 막내(처녀귀신)", thumbnail:"chemi_thumbnail_1.webp", hash:"#chemi"},
-  {name:"덤부(Dumboo)", description:"Kmon팀소속, 몽달귀신(총각귀신)", thumbnail:"dumboo_thumbnail_1.webp", hash:"#dumboo"},
-  {name:"뚱보아귀(Hungry Monster)", description:"악귀 : 뚱보아귀", thumbnail:"ddboaq_thumbnail_1.webp", hash:"#ddboaq"},
-  {name:"물귀신(Water Ghost)", description:"악귀 : 물귀신", thumbnail:"water_ghost_thumbnail_1.webp", hash:"#water_ghost"},
-  {name:"동녀(Ghost of a Little Girl)", description:"요괴 : 동녀", thumbnail:"dong_girl_thumbnail_1.webp", hash:"#dong_girl"},
-  {name:"달걀귀", description:"악귀 : 달걀귀신", thumbnail:"egg_1_updated.webp", hash:"#egg"},
-  {name:"빼빼아귀(Skinny Hungry Monster)", description:"악귀 : 빼빼아귀", thumbnail:"bbeaq_thumbnail_1.webp", hash:"#bbeaq"},
-  {name:"동자(Ghost of a Little Boy)", description:"요괴 : 동자", thumbnail:"dong_boy_thumbnail_1.webp", hash:"#dong_boy"},
-  {name:"그슨대 (Geusundae)", description:"악귀 : 그슨대", thumbnail:"geuseundae_thumbnail_1.png", hash:"#geuseundae"},
-  {name:"도깨비 (Dokkaebi)", description:"선귀 : 도깨비", thumbnail:"dokkaebi_thumbnail_1.png", hash:"#dokkaebi"},
-  {name:"구미호 (Gumiho)", description:"요괴 : 구미호", thumbnail:"gumiho_thumbnail_1.png", hash:"#gumiho"},
-  {"name":"강시 (Jiangshi)","description":"중국 요괴 : 강시","thumbnail":"Jiangshi_thumbnail_1.webp","hash":"#jiangshi"},
-  {"name":"드라큘라 (Dracula)","description":"루마니아 흡혈귀 : 드라큘라","thumbnail":"dracula_thumbnail_1.webp","hash":"#dracula"},
-  {"name":"프랑켄슈타인 (Frankenstein)","description":"영국의 인조 괴물 : 프랑켄슈타인","thumbnail":"frankenstein_thumbnail_1.webp","hash":"#frankenstein"},
-  {"name":"오니 (Oni)","description":"일본 요괴 : 오니","thumbnail":"oni_thumbnail_1.webp","hash":"#oni"}
+  {name:"세로(Sero)", description:"Kmon팀의 리더(저승사자)", thumbnail:"testnet-media/thumb-sero_thumbnail_1.webp", hash:"#sero"},
+  {name:"체시(Chesy)", description:"Kmon팀소속, 세자매의 맏언니(처녀귀신)", thumbnail:"testnet-media/thumb-chesy_thumbnail_1.webp", hash:"#chesy"},
+  {name:"체리(Chery)", description:"Kmon팀소속, 처녀귀신 세자매의 둘째", thumbnail:"testnet-media/thumb-chery_thumbnail_1.webp", hash:"#chery"},
+  {name:"체미(Chemi)", description:"Kmon팀소속, 세자매의 막내(처녀귀신)", thumbnail:"testnet-media/thumb-chemi_thumbnail_1.webp", hash:"#chemi"},
+  {name:"덤부(Dumboo)", description:"Kmon팀소속, 몽달귀신(총각귀신)", thumbnail:"testnet-media/thumb-dumboo_thumbnail_1.webp", hash:"#dumboo"},
+  {name:"뚱보아귀(Hungry Monster)", description:"악귀 : 뚱보아귀", thumbnail:"testnet-media/thumb-ddboaq_thumbnail_1.webp", hash:"#ddboaq"},
+  {name:"물귀신(Water Ghost)", description:"악귀 : 물귀신", thumbnail:"testnet-media/thumb-water_ghost_thumbnail_1.webp", hash:"#water_ghost"},
+  {name:"동녀(Ghost of a Little Girl)", description:"요괴 : 동녀", thumbnail:"testnet-media/thumb-dong_girl_thumbnail_1.webp", hash:"#dong_girl"},
+  {name:"달걀귀", description:"악귀 : 달걀귀신", thumbnail:"testnet-media/thumb-egg_1_updated.webp", hash:"#egg"},
+  {name:"빼빼아귀(Skinny Hungry Monster)", description:"악귀 : 빼빼아귀", thumbnail:"testnet-media/thumb-bbeaq_thumbnail_1.webp", hash:"#bbeaq"},
+  {name:"동자(Ghost of a Little Boy)", description:"요괴 : 동자", thumbnail:"testnet-media/thumb-dong_boy_thumbnail_1.webp", hash:"#dong_boy"},
+  {name:"그슨대 (Geusundae)", description:"악귀 : 그슨대", thumbnail:"testnet-media/thumb-geuseundae_thumbnail_1.webp", hash:"#geuseundae"},
+  {name:"도깨비 (Dokkaebi)", description:"선귀 : 도깨비", thumbnail:"testnet-media/thumb-dokkaebi_thumbnail_1.webp", hash:"#dokkaebi"},
+  {name:"구미호 (Gumiho)", description:"요괴 : 구미호", thumbnail:"testnet-media/thumb-gumiho_thumbnail_1.webp", hash:"#gumiho"},
+  {"name":"강시 (Jiangshi)","description":"중국 요괴 : 강시","thumbnail":"testnet-media/thumb-Jiangshi_thumbnail_1.webp","hash":"#jiangshi"},
+  {"name":"드라큘라 (Dracula)","description":"루마니아 흡혈귀 : 드라큘라","thumbnail":"testnet-media/thumb-dracula_thumbnail_1.webp","hash":"#dracula"},
+  {"name":"프랑켄슈타인 (Frankenstein)","description":"영국의 인조 괴물 : 프랑켄슈타인","thumbnail":"testnet-media/thumb-frankenstein_thumbnail_1.webp","hash":"#frankenstein"},
+  {"name":"오니 (Oni)","description":"일본 요괴 : 오니","thumbnail":"testnet-media/thumb-oni_thumbnail_1.webp","hash":"#oni"}
 ];
 const MONSTERS_PER_PAGE = 12;
 let monsterIndexPage = 1;
+let renderedMonsterLanguage;
 
 function renderMonsterIndex(page=1) {
   const grid = document.getElementById("monster-index-grid");
   const pagination = document.getElementById("monster-pagination");
   if (!grid || !pagination) return;
   const pageCount = Math.max(1,Math.ceil(monsters.length/MONSTERS_PER_PAGE));
-  monsterIndexPage = Math.min(Math.max(1,page),pageCount);
+  const pageToRender = Math.min(Math.max(1,page),pageCount);
+  if (pageToRender === monsterIndexPage && renderedMonsterLanguage === activeLanguage) return;
+  monsterIndexPage = pageToRender;
+  renderedMonsterLanguage = activeLanguage;
   grid.innerHTML = "";
   const start = (monsterIndexPage-1)*MONSTERS_PER_PAGE;
   const visible = monsters.slice(start,start+MONSTERS_PER_PAGE);
@@ -2206,9 +2234,10 @@ function renderMonsterIndex(page=1) {
     const art = document.createElement("div");
     art.className = "card-art";
     const image = document.createElement("img");
-    image.src = monster.thumbnail;
     image.alt = localizedMonster[0];
-    image.loading = "lazy"; image.decoding = "async";
+    image.loading = visibleIndex < 3 ? "eager" : "lazy";
+    image.decoding = "async";
+    image.src = monster.thumbnail;
     art.appendChild(image);
     const title = document.createElement("h3");
     title.textContent = localizedMonster[0];
@@ -2250,7 +2279,7 @@ function renderMonsterIndex(page=1) {
     const j = Math.floor(Math.random() * (i + 1));
     [eligible[i], eligible[j]] = [eligible[j], eligible[i]];
   }
-  grid.replaceChildren(...eligible.slice(0, 6).map(({monster, index}) => {
+  grid.replaceChildren(...eligible.slice(0, 6).map(({monster, index}, position) => {
     const card = document.createElement("article");
     card.className = "card";
     card.dataset.monsterIndex = String(index);
@@ -2260,8 +2289,10 @@ function renderMonsterIndex(page=1) {
     const art = document.createElement("div");
     art.className = "card-art";
     const img = document.createElement("img");
-    img.src = monster.thumbnail;
     img.alt = monster.name;
+    img.loading = position < 2 ? "eager" : "lazy";
+    img.decoding = "async";
+    img.src = monster.thumbnail;
     art.appendChild(img);
     const heading = document.createElement("h3");
     heading.textContent = monster.name;
@@ -4164,6 +4195,14 @@ function updatePage() {
   document.getElementById("page-footer").style.display = (isDetailPage || isIndexPage || isCardCollection) ? "none" : "block";
   document.getElementById("bottom-nav").style.display = (isDetailPage || isIndexPage || isCardCollection) ? "none" : "grid";
   if (isIndexPage) renderMonsterIndex(monsterIndexPage);
+  if (selectedPage) {
+    const galleryId = selectedPage.replace(/-detail$/, "-gallery");
+    const loadGallery = kmonGalleries.get(galleryId);
+    if (loadGallery) {
+      kmonGalleries.delete(galleryId);
+      loadGallery();
+    }
+  }
   if (changed && kmonIsList(hash) && kmonListScroll.has(hash)) {
     const position = kmonListScroll.get(hash);
     kmonRestoreFrame = requestAnimationFrame(() => {
@@ -4235,11 +4274,6 @@ if (piLoginButton) {
       return;
     }
 
-    if (!window.Pi || typeof window.Pi.authenticate !== "function") {
-      alert(kmonLocalizedNotice("Pi 로그인 SDK를 불러오지 못했습니다. Pi Browser에서 다시 접속해 주세요."));
-      return;
-    }
-
     // Desktop Chrome uses Pi Sign-in; Pi Browser retains native SDK authentication.
     if (!isPiBrowser) {
       const state = crypto.randomUUID();
@@ -4269,18 +4303,12 @@ async function kmonAuthenticatePi(automatic) {
     if (piLoginButton.disabled) return;
     kmonAuthInProgress = true;
     piLoginButton.disabled = true;
-    const overlay = document.createElement("div");
-    overlay.setAttribute("role", "status");
-    overlay.style.cssText = "position:fixed!important;inset:0!important;width:100vw!important;height:100vh!important;height:100dvh!important;max-width:none!important;max-height:none!important;margin:0!important;padding:0!important;z-index:2147483647;background:#b9e2fa url('./kmon-auth-bg.png') center center / cover no-repeat!important;display:grid!important;place-items:center!important;overflow:hidden!important";
-    overlay.setAttribute("role","status");
-    overlay.setAttribute("aria-label","Pi Network Authentication. Logging in...");
-    overlay.innerHTML = '<style>@keyframes kmonAuthSpin{to{transform:rotate(360deg)}} @media(prefers-reduced-motion:reduce){.kmon-auth-spinner{animation:none!important}}</style><div style="width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(12px,2.2vh,24px);text-align:center;transform:translateY(-2vh);box-sizing:border-box;padding:0 12px"><img src="./kmon-auth-logo.webp" alt="Kmon" style="display:block;width:62vw;max-width:320px;height:auto;object-fit:contain"><strong style="font-family:Arial,sans-serif;font-size:clamp(15px,4.1vw,24px);line-height:1.2;color:#243B60;white-space:nowrap">Pi Network Authentication</strong><span class="kmon-auth-spinner" aria-hidden="true" style="display:block;width:clamp(48px,16vw,78px);aspect-ratio:1;border-radius:50%;background:conic-gradient(from 0deg,#ff9900,#ffd36a 65%,transparent 90%);-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 7px),#000 calc(100% - 6px));mask:radial-gradient(farthest-side,transparent calc(100% - 7px),#000 calc(100% - 6px));animation:kmonAuthSpin 1s linear infinite;margin-top:8px"></span><span style="font-family:Arial,sans-serif;font-weight:700;font-size:clamp(15px,4vw,22px);color:#243B60">Logging in...</span></div>';
-    document.body.appendChild(overlay);
-    const releaseOverlay = () => {
-      overlay.remove();
+    piLoginButton.setAttribute("aria-busy", "true");
+    const unlockLoginButton = () => {
       piLoginButton.disabled = false;
+      piLoginButton.removeAttribute("aria-busy");
     };
-    const overlayTimer = setTimeout(releaseOverlay, 10000);
+    const unlockTimer = setTimeout(unlockLoginButton, 10000);
     try {
       await window.kmonPiReady;
       const pendingPayments = [];
@@ -4303,11 +4331,11 @@ async function kmonAuthenticatePi(automatic) {
       }
     } catch (error) {
       console.error("Pi 로그인 오류:", error);
-      alert(kmonLocalizedNotice("Pi 로그인에 실패했습니다. ") + (error?.message || kmonLocalizedNotice("Pi Browser와 앱 등록 설정을 확인해 주세요.")));
+      if (!automatic) alert(kmonLocalizedNotice("Pi 로그인에 실패했습니다. ") + (error?.message || kmonLocalizedNotice("Pi Browser와 앱 등록 설정을 확인해 주세요.")));
     } finally {
-      clearTimeout(overlayTimer);
+      clearTimeout(unlockTimer);
       kmonAuthInProgress = false;
-      releaseOverlay();
+      unlockLoginButton();
     }
 }
 
@@ -5737,5 +5765,24 @@ de:["Unterstütze KMONs Wachstum!","Deine Unterstützung hilft uns, neue Figuren
 pt:["Apoie o crescimento do KMON!","Seu apoio nos ajuda a criar novos personagens e episódios mais divertidos.","Assistir a um anúncio para apoiar","Obrigado pelo apoio!","Traremos mais histórias especiais do KMON.","OK","Procurando anúncio…","Nenhum anúncio disponível."],
 zh:["请支持 KMON 的成长！","您的支持帮助我们创作新角色和更精彩的故事。","观看广告支持我们","感谢您的支持！","我们将带来更多精彩的 KMON 故事。","确定","正在检查广告…","暂无可观看的广告。"],
 ja:["KMONの成長を応援してください！","皆さまの応援が、新しいキャラクターや楽しいエピソード制作の力になります。","広告を見て応援する","応援ありがとうございます！","さらに楽しいKMONの物語をお届けします。","確認","広告を確認中…","現在視聴できる広告はありません。"],
-vi:["Hãy ủng hộ sự phát triển của KMON!","Sự ủng hộ của bạn giúp chúng tôi tạo nhân vật mới và các tập phim thú vị hơn.","Xem quảng cáo để ủng hộ","Cảm ơn bạn đã ủng hộ!","Chúng tôi sẽ mang đến nhiều câu chuyện KMON đặc biệt hơn.","OK","Đang kiểm tra quảng cáo…","Hiện chưa có quảng cáo."]};let busy=false;const panels=[];const lang=()=>rows[activeLanguage]||rows.en;function paint(){for(const p of panels){const l=lang(),done=p.dataset.done==="1";p.querySelector("h2").textContent=l[done?3:0];p.querySelector("p").textContent=l[done?4:1];const b=p.querySelector("button");b.textContent=done?l[5]:"▷ "+l[2];b.classList.toggle("support-done",done);b.disabled=busy;const out=p.querySelector(".support-status");out.textContent=p.dataset.status?l[Number(p.dataset.status)]:"";}}for(const host of document.querySelectorAll('#home-page,main[id$="-episode-detail"]')){const p=document.createElement("section");p.className="kmon-support";p.innerHTML='<h2></h2><p></p><button type="button"></button><p class="support-status" role="status"></p>';host.append(p);panels.push(p);p.querySelector("button").onclick=async()=>{if(busy)return;if(p.dataset.done==="1"){p.dataset.done="";paint();return;}busy=true;p.dataset.status="6";paint();try{await window.kmonPiReady;if(!window.Pi?.Ads?.showAd)throw Error();const type="interstitial";const unauth=x=>x?.result==="USER_UNAUTHENTICATED"||x?.code==="USER_UNAUTHENTICATED"||x?.message==="USER_UNAUTHENTICATED"||x==="USER_UNAUTHENTICATED";async function play(){const ready=await Pi.Ads.isAdReady(type);if(unauth(ready))return ready;if(!ready.ready){const q=await Pi.Ads.requestAd(type);if(q.result!=="AD_LOADED")return q;}return await Pi.Ads.showAd(type);}async function attempt(){try{return await play();}catch(e){if(unauth(e))return {result:"USER_UNAUTHENTICATED"};throw e;}}let result=await attempt();if(unauth(result)){const auth=await Pi.authenticate(["username"],()=>{});if(!auth?.accessToken)throw Error();const user=await verifyPiToken(auth.accessToken);if(!user?.username||(sessionStorage.getItem("pi_username")&&user.username!==sessionStorage.getItem("pi_username")))throw Error();result=await attempt();}if(result.result==="AD_CLOSED"){p.dataset.done="1";p.dataset.status="";}else{throw Error();}}catch(e){p.dataset.status="7";}finally{busy=false;paint();}};}paint();new MutationObserver(paint).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});})();</script></body>
+vi:["Hãy ủng hộ sự phát triển của KMON!","Sự ủng hộ của bạn giúp chúng tôi tạo nhân vật mới và các tập phim thú vị hơn.","Xem quảng cáo để ủng hộ","Cảm ơn bạn đã ủng hộ!","Chúng tôi sẽ mang đến nhiều câu chuyện KMON đặc biệt hơn.","OK","Đang kiểm tra quảng cáo…","Hiện chưa có quảng cáo."]};let busy=false;const panels=[];const lang=()=>rows[activeLanguage]||rows.en;function paint(){for(const p of panels){const l=lang(),done=p.dataset.done==="1";p.querySelector("h2").textContent=l[done?3:0];p.querySelector("p").textContent=l[done?4:1];const b=p.querySelector("button");b.textContent=done?l[5]:"▷ "+l[2];b.classList.toggle("support-done",done);b.disabled=busy;const out=p.querySelector(".support-status");out.textContent=p.dataset.status?l[Number(p.dataset.status)]:"";}}for(const host of document.querySelectorAll('#home-page,main[id$="-episode-detail"]')){const p=document.createElement("section");p.className="kmon-support";p.innerHTML='<h2></h2><p></p><button type="button"></button><p class="support-status" role="status"></p>';host.append(p);panels.push(p);p.querySelector("button").onclick=async()=>{if(busy)return;if(p.dataset.done==="1"){p.dataset.done="";paint();return;}busy=true;p.dataset.status="6";paint();try{await window.kmonPiReady;if(!window.Pi?.Ads?.showAd)throw Error();const type="interstitial";const unauth=x=>x?.result==="USER_UNAUTHENTICATED"||x?.code==="USER_UNAUTHENTICATED"||x?.message==="USER_UNAUTHENTICATED"||x==="USER_UNAUTHENTICATED";async function play(){const ready=await Pi.Ads.isAdReady(type);if(unauth(ready))return ready;if(!ready.ready){const q=await Pi.Ads.requestAd(type);if(q.result!=="AD_LOADED")return q;}return await Pi.Ads.showAd(type);}async function attempt(){try{return await play();}catch(e){if(unauth(e))return {result:"USER_UNAUTHENTICATED"};throw e;}}let result=await attempt();if(unauth(result)){const auth=await Pi.authenticate(["username"],()=>{});if(!auth?.accessToken)throw Error();const user=await verifyPiToken(auth.accessToken);if(!user?.username||(sessionStorage.getItem("pi_username")&&user.username!==sessionStorage.getItem("pi_username")))throw Error();result=await attempt();}if(result.result==="AD_CLOSED"){p.dataset.done="1";p.dataset.status="";}else{throw Error();}}catch(e){p.dataset.status="7";}finally{busy=false;paint();}};}paint();new MutationObserver(paint).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});})();</script><script>
+(() => {
+  const videos = document.querySelectorAll("video[data-poster]");
+  const showPoster = video => { video.poster = video.dataset.poster; };
+  if (!("IntersectionObserver" in window)) {
+    videos.forEach(showPoster);
+    return;
+  }
+  const observer = new IntersectionObserver(entries => {
+    for (const { target, isIntersecting } of entries) {
+      if (!isIntersecting) continue;
+      showPoster(target);
+      observer.unobserve(target);
+    }
+  }, { rootMargin: "380px 0px" });
+  videos.forEach(video => observer.observe(video));
+})();
+</script>
+<script src="./testnet-game-transition.js" defer></script>
+</body>
 </html>
