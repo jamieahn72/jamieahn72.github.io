@@ -291,9 +291,16 @@ html[data-kmon-auth="fallback"] .kmon-auth-logo { display:none; }
 @keyframes kmonAuthSpin { to { transform:rotate(360deg); } }
 @media (prefers-reduced-motion:reduce) { .kmon-auth-spinner { animation:none; } }
 </style>
-  <script src="https://sdk.minepi.com/pi-sdk.js"></script>
-  <script>
-  window.kmonPiReady = Promise.resolve().then(() => window.Pi.init({ version: "2.0", sandbox: false }));
+<script>
+  // Start the SDK early without making public page rendering wait for it.
+  window.kmonPiReady = new Promise((resolve, reject) => {
+    const sdk = document.createElement("script");
+    sdk.src = "https://sdk.minepi.com/pi-sdk.js";
+    sdk.async = true;
+    sdk.addEventListener("load", resolve, {once:true});
+    sdk.addEventListener("error", () => reject(new Error("Pi SDK could not load")), {once:true});
+    document.head.appendChild(sdk);
+  }).then(() => window.Pi.init({ version: "2.0", sandbox: false }));
   window.kmonPiReady.catch(() => {});
 </script>
 <style>
@@ -3445,6 +3452,12 @@ if (piLoginButton) {
       return;
     }
 
+    if (!window.Pi) {
+      if (piLoginButton.hasAttribute("aria-busy")) return;
+      piLoginButton.setAttribute("aria-busy", "true");
+      await window.kmonPiReady.catch(() => {});
+      piLoginButton.removeAttribute("aria-busy");
+    }
     if (!window.Pi || typeof window.Pi.authenticate !== "function") {
       alert(kmonLocalizedNotice("Pi 로그인 SDK를 불러오지 못했습니다. Pi Browser에서 다시 접속해 주세요."));
       return;
@@ -3621,6 +3634,7 @@ async function verifyPiToken(token) {
     }
   }
   if (isPiBrowser && piLoginButton) {
+    await window.kmonPiReady.catch(() => {});
     await kmonAuthenticatePi(true);
   } else {
     updatePiLoginButton(null);
@@ -3988,6 +4002,9 @@ async function kmonDownloadTestCard(cardId,button,kp=false,copyOnly=false) {
 }
 let kmonPaymentBusy = false;
 async function kmonSandboxPurchase(card, button) {
+  if (!window.Pi && sessionStorage.getItem("pi_access_token")) {
+    await window.kmonPiReady.catch(() => {});
+  }
   if (kmonPaymentBusy) {
     alert(kmonLocalizedNotice("이전 결제 요청이 아직 처리 중입니다. Pi 결제창에서 취소하거나 완료한 뒤 다시 시도해 주세요."));
     return;
@@ -4084,6 +4101,7 @@ const kmonShareStatus = document.getElementById("kmon-share-status");
 document.getElementById("kmon-share-button").addEventListener("click", async () => {
   kmonShareStatus.hidden = true;
   try {
+    await window.kmonPiReady;
     await window.Pi.openShareDialog("Kmon", "https://jamieahn72.github.io/sandbox.html");
   } catch (error) {
     if (error?.name === "AbortError") return;
