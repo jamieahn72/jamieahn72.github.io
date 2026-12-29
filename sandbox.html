@@ -2252,7 +2252,7 @@ function createGallery(galleryId, images, description, loadManifest = true) {
 function createKmonStill(fileName, index) {
   const image = document.createElement("img");
   image.alt = "캐릭터 이미지 " + (index + 1);
-  image.loading = index === 0 ? "eager" : "lazy";
+  image.loading = index < 2 ? "eager" : "lazy";
   image.decoding = "async";
 
   const dimensions = kmonMobileStills[fileName];
@@ -2268,8 +2268,16 @@ function createKmonStill(fileName, index) {
       image.src = fileName;
     }, {once:true});
   }
-  if (index === 0) image.fetchPriority = "high";
-  image.src = source;
+  image.fetchPriority = index === 0 ? "high" : index === 1 ? "auto" : "low";
+  if (index >= 2 && "IntersectionObserver" in window) {
+    const observer = new IntersectionObserver(entries => {
+      if (!entries.some(entry => entry.isIntersecting)) return;
+      observer.disconnect();
+      image.loading = "eager";
+      image.src = source;
+    }, {rootMargin:"800px 0px"});
+    observer.observe(image);
+  } else image.src = source;
   return image;
 }
 
@@ -5489,9 +5497,11 @@ function renderRelatedPreviews(slot, cards) {
       button.className = "sero-related-card";
       button.addEventListener("click", () => openKmonCard(card));
       const thumbnail = document.createElement("img");
+      thumbnail.loading = "lazy";
+      thumbnail.decoding = "async";
+      thumbnail.fetchPriority = "low";
       thumbnail.src = image;
       thumbnail.alt = "";
-      thumbnail.loading = "lazy";
       const copy = document.createElement("span");
       const name = document.createElement("strong");
       const tier = document.createElement("span");
