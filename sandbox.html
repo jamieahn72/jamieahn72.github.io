@@ -43,25 +43,63 @@ function kmonStillPreview(fileName, index) {
   return kmonMobileGallery() ? kmonMobileStills[fileName] : index === 0 && kmonLeadStills[fileName];
 }
 
-(() => {
-  const route = location.hash.slice(1);
-  let sources;
+const kmonPreviewSheets = {"thumbs":{"testnet-media/thumb-Jiangshi_thumbnail_1.webp":0,"testnet-media/thumb-bbeaq_thumbnail_1.webp":1,"testnet-media/thumb-chemi_thumbnail_1.webp":2,"testnet-media/thumb-chery_thumbnail_1.webp":3,"testnet-media/thumb-chesy_thumbnail_1.webp":4,"testnet-media/thumb-ddboaq_thumbnail_1.webp":5,"testnet-media/thumb-dokkaebi_thumbnail_1.webp":6,"testnet-media/thumb-dong_boy_thumbnail_1.webp":7,"testnet-media/thumb-dong_girl_thumbnail_1.webp":8,"testnet-media/thumb-dracula_thumbnail_1.webp":9,"testnet-media/thumb-dumboo_thumbnail_1.webp":10,"testnet-media/thumb-egg_1_updated.webp":11,"testnet-media/thumb-frankenstein_thumbnail_1.webp":12,"testnet-media/thumb-geuseundae_thumbnail_1.webp":13,"testnet-media/thumb-gumiho_thumbnail_1.webp":14,"testnet-media/thumb-oni_thumbnail_1.webp":15,"testnet-media/thumb-sero_thumbnail_1.webp":16,"testnet-media/thumb-water_ghost_thumbnail_1.webp":17},"stills":{"Jiangshi_1.webp":0,"Jiangshi_2.webp":1,"Jiangshi_3.webp":2,"Jiangshi_4.webp":3,"bbeaq_1.webp":4,"bbeaq_2.webp":5,"bbeaq_3.webp":6,"chemi_1.webp":7,"chemi_2.webp":8,"chemi_3.webp":9,"chery_1.webp":10,"chery_2.webp":11,"chery_3.webp":12,"chesy_0.webp":13,"chesy_1.webp":14,"chesy_2.webp":15,"chesy_3.webp":16,"ddboaq_1.webp":17,"ddboaq_2.webp":18,"ddboaq_3.webp":19,"dokkaebi_1.png":20,"dokkaebi_2.png":21,"dokkaebi_3.png":22,"dokkaebi_4.png":23,"dong_boy_1.webp":24,"dong_boy_2.webp":25,"dong_boy_3.webp":26,"dong_girl_1.webp":27,"dong_girl_2.webp":28,"dong_girl_3.webp":29,"dracula_1.webp":30,"dracula_2.webp":31,"dracula_3.webp":32,"dracula_4.webp":33,"dumboo_1.webp":34,"dumboo_2.webp":35,"dumboo_3.webp":36,"dumboo_4.webp":37,"egg_1.webp":38,"frankenstein_1.webp":39,"frankenstein_2.webp":40,"frankenstein_3.webp":41,"frankenstein_4.webp":42,"geuseundae_1.png":43,"geuseundae_2.png":44,"geuseundae_3.png":45,"geuseundae_4.png":46,"gumiho_1.png":47,"gumiho_2.png":48,"gumiho_3.png":49,"gumiho_4.png":50,"oni_1.webp":51,"oni_2.webp":52,"oni_3.webp":53,"oni_4.webp":54,"sero_1.webp":55,"sero_2.webp":56,"sero_3.webp":57,"sero_4.webp":58,"water_ghost_1.webp":59,"water_ghost_2.webp":60,"water_ghost_3.webp":61,"water_ghost_4.webp":62}};
+const kmonPreviewSources = {
+  thumbs: "testnet-media/gallery-thumbs-preview.webp",
+  stills: "testnet-media/gallery-stills-preview.webp"
+};
+const kmonPreloadedImages = new Set();
+
+function kmonPreloadImage(source, priority = "auto") {
+  if (kmonPreloadedImages.has(source)) return;
+  kmonPreloadedImages.add(source);
+  const link = document.createElement("link");
+  link.rel = "preload";
+  link.as = "image";
+  link.fetchPriority = priority;
+  link.href = source;
+  document.head.append(link);
+}
+
+function kmonPrepareBestiary(route, start = 0, priority = "auto") {
   if (route === "monster-index") {
-    sources = monsters.slice(0, 3).map(monster => kmonIndexThumbnail(monster.thumbnail));
+    if (kmonMobileGallery()) kmonPreloadImage(kmonPreviewSources.thumbs, priority);
+    for (const monster of monsters.slice(start, start + 3)) {
+      kmonPreloadImage(kmonIndexThumbnail(monster.thumbnail), priority);
+    }
   } else if (Object.prototype.hasOwnProperty.call(kmonGalleryFirstFiles, route)) {
-    const firstFile = kmonGalleryFirstFiles[route];
-    sources = [kmonStillPreview(firstFile, 0)?.[0] || firstFile];
-  } else {
-    return;
+    if (kmonMobileGallery()) kmonPreloadImage(kmonPreviewSources.stills, priority);
+    const file = kmonGalleryFirstFiles[route];
+    kmonPreloadImage(kmonStillPreview(file, 0)?.[0] || file, priority);
   }
-  for (const source of sources) {
-    const link = document.createElement("link");
-    link.rel = "preload";
-    link.as = "image";
-    link.href = source;
-    document.head.append(link);
-  }
-})();
+}
+
+function kmonShowImagePreview(image, group, source) {
+  if (!kmonMobileGallery()) return;
+  const positions = kmonPreviewSheets[group];
+  const index = positions[source];
+  if (typeof index !== "number") return;
+
+  const cols = 9;
+  const rows = Math.ceil(Object.keys(positions).length / cols);
+  image.style.backgroundImage = `url("${kmonPreviewSources[group]}")`;
+  image.style.backgroundRepeat = "no-repeat";
+  image.style.backgroundSize = `${cols * 100}% ${rows * 100}%`;
+  image.style.backgroundPosition = `${(index % cols) * 100 / (cols - 1)}% ${Math.floor(index / cols) * 100 / (rows - 1)}%`;
+  image.addEventListener("load", function removePreview() {
+    const clear = () => {
+      image.style.removeProperty("background-image");
+      image.style.removeProperty("background-repeat");
+      image.style.removeProperty("background-size");
+      image.style.removeProperty("background-position");
+      image.removeEventListener("load", removePreview);
+    };
+    if (typeof image.decode === "function") image.decode().then(clear, () => {});
+    else clear();
+  });
+}
+
+kmonPrepareBestiary(location.hash.slice(1));
 </script>
 <style>
 .kmon-game-dialog { position:fixed; inset:0; width:100%; height:100%; max-width:none; max-height:none; padding:0; margin:0; border:0; background:transparent; }
@@ -2232,6 +2270,8 @@ function createKmonStill(fileName, index) {
       image.src = fileName;
     }, {once:true});
   }
+  kmonShowImagePreview(image, "stills", fileName);
+  if (index === 0) image.fetchPriority = "high";
   image.src = source;
   return image;
 }
@@ -2331,8 +2371,10 @@ function renderMonsterIndex(page=1) {
     art.className = "card-art";
     const image = document.createElement("img");
     image.alt = localizedMonster[0];
-    image.loading = visibleIndex < 3 ? "eager" : "lazy";
+    image.loading = visibleIndex < 6 ? "eager" : "lazy";
     image.decoding = "async";
+    if (visibleIndex < 3) image.fetchPriority = "high";
+    kmonShowImagePreview(image, "thumbs", monster.thumbnail);
     const source = kmonIndexThumbnail(monster.thumbnail);
     if (source !== monster.thumbnail) {
       image.addEventListener("error", () => { image.src = monster.thumbnail; }, {once:true});
@@ -2392,7 +2434,12 @@ function renderMonsterIndex(page=1) {
     img.alt = monster.name;
     img.loading = position < 2 ? "eager" : "lazy";
     img.decoding = "async";
-    img.src = monster.thumbnail;
+    kmonShowImagePreview(img, "thumbs", monster.thumbnail);
+    const source = kmonIndexThumbnail(monster.thumbnail);
+    if (source !== monster.thumbnail) {
+      img.addEventListener("error", () => { img.src = monster.thumbnail; }, {once:true});
+    }
+    img.src = source;
     art.appendChild(img);
     const heading = document.createElement("h3");
     heading.textContent = monster.name;
@@ -5893,6 +5940,33 @@ vi:["Hãy ủng hộ sự phát triển của KMON!","Sự ủng hộ của bạ
     }
   }, { rootMargin: "380px 0px" });
   videos.forEach(video => observer.observe(video));
+})();
+</script>
+<script>
+(() => {
+  if (navigator.connection?.saveData) return;
+
+  function prepareFromLink(event) {
+    const link = event.target.closest?.('a[href^="#"]');
+    if (!link || link.hash === location.hash) return;
+    const start = (monsterIndexPage - 1) * MONSTERS_PER_PAGE;
+    kmonPrepareBestiary(link.hash.slice(1), start, "low");
+  }
+
+  document.addEventListener("pointerdown", prepareFromLink, {passive:true});
+  document.addEventListener("focusin", prepareFromLink);
+  document.addEventListener("pointerover", event => {
+    if (event.pointerType === "mouse") prepareFromLink(event);
+  }, {passive:true});
+
+  const bestiaryLink = document.querySelector('#bestiary a[href="#monster-index"]');
+  if (!bestiaryLink || !("IntersectionObserver" in window)) return;
+  const observer = new IntersectionObserver(entries => {
+    if (!entries.some(entry => entry.isIntersecting)) return;
+    kmonPrepareBestiary("monster-index", (monsterIndexPage - 1) * MONSTERS_PER_PAGE, "low");
+    observer.disconnect();
+  }, {rootMargin:"0px 0px 160px 0px"});
+  observer.observe(bestiaryLink);
 })();
 </script>
 <script src="./testnet-game-transition.js?v=4" defer></script>
