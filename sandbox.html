@@ -68,7 +68,6 @@ function kmonPrepareBestiary(route, start = 0, priority = "auto") {
       kmonPreloadImage(kmonIndexThumbnail(monster.thumbnail), priority);
     }
   } else if (Object.prototype.hasOwnProperty.call(kmonGalleryFirstFiles, route)) {
-    if (kmonMobileGallery()) kmonPreloadImage(kmonPreviewSources.stills, priority);
     const file = kmonGalleryFirstFiles[route];
     kmonPreloadImage(kmonStillPreview(file, 0)?.[0] || file, priority);
   }
@@ -2270,7 +2269,6 @@ function createKmonStill(fileName, index) {
       image.src = fileName;
     }, {once:true});
   }
-  kmonShowImagePreview(image, "stills", fileName);
   if (index === 0) image.fetchPriority = "high";
   image.src = source;
   return image;
@@ -5950,7 +5948,9 @@ vi:["Hãy ủng hộ sự phát triển của KMON!","Sự ủng hộ của bạ
     const link = event.target.closest?.('a[href^="#"]');
     if (!link || link.hash === location.hash) return;
     const start = (monsterIndexPage - 1) * MONSTERS_PER_PAGE;
-    kmonPrepareBestiary(link.hash.slice(1), start, "low");
+    const route = link.hash.slice(1);
+    const selectedDetail = event.type === "pointerdown" && Object.prototype.hasOwnProperty.call(kmonGalleryFirstFiles, route);
+    kmonPrepareBestiary(route, start, selectedDetail ? "high" : "low");
   }
 
   document.addEventListener("pointerdown", prepareFromLink, {passive:true});
