@@ -2148,13 +2148,16 @@ function createGallery(galleryId, images, description, loadManifest = true) {
   kmonGalleries.set(galleryId, () => loadKmonGallery(galleryId, images, description, loadManifest));
 }
 
+const kmonMobileStills = {"Jiangshi_1.webp":["testnet-media/still-Jiangshi_1-640.webp",640,427],"bbeaq_1.webp":["testnet-media/still-bbeaq_1-640.webp",640,427],"chemi_1.webp":["testnet-media/still-chemi_1-640.webp",640,427],"chery_1.webp":["testnet-media/still-chery_1-640.webp",640,427],"chesy_0.webp":["testnet-media/still-chesy_0-640.webp",640,427],"ddboaq_1.webp":["testnet-media/still-ddboaq_1-640.webp",640,427],"dokkaebi_1.png":["testnet-media/still-dokkaebi_1-640.webp",640,427],"dong_boy_1.webp":["testnet-media/still-dong_boy_1-640.webp",640,427],"dong_girl_1.webp":["testnet-media/still-dong_girl_1-640.webp",640,427],"dracula_1.webp":["testnet-media/still-dracula_1-640.webp",640,427],"dumboo_1.webp":["testnet-media/still-dumboo_1-640.webp",640,427],"egg_1.webp":["testnet-media/still-egg_1-640.webp",640,427],"frankenstein_1.webp":["testnet-media/still-frankenstein_1-640.webp",640,427],"geuseundae_1.png":["testnet-media/still-geuseundae_1-640.webp",640,427],"gumiho_1.png":["testnet-media/still-gumiho_1-640.webp",640,427],"oni_1.webp":["testnet-media/still-oni_1-640.webp",640,427],"sero_1.webp":["testnet-media/still-sero_1-640.webp",640,427],"water_ghost_1.webp":["testnet-media/still-water_ghost_1-640.webp",640,427]};
+
 function createKmonStill(fileName, index) {
   const image = document.createElement("img");
   image.alt = "캐릭터 이미지 " + (index + 1);
   image.loading = index === 0 ? "eager" : "lazy";
   image.decoding = "async";
 
-  const preview = index === 0 && kmonLeadStills[fileName];
+  const mobilePreview = matchMedia("(max-width: 600px)").matches && kmonMobileStills[fileName];
+  const preview = index === 0 && (mobilePreview || kmonLeadStills[fileName]);
   if (preview) {
     const [src, width, height] = preview;
     image.width = width;
@@ -2246,6 +2249,8 @@ const MONSTERS_PER_PAGE = 12;
 let monsterIndexPage = 1;
 let renderedMonsterLanguage;
 
+const kmonMobileIndexThumbnails = {"testnet-media/thumb-Jiangshi_thumbnail_1.webp":"testnet-media/thumb-Jiangshi_thumbnail_1-256.webp","testnet-media/thumb-bbeaq_thumbnail_1.webp":"testnet-media/thumb-bbeaq_thumbnail_1-256.webp","testnet-media/thumb-chemi_thumbnail_1.webp":"testnet-media/thumb-chemi_thumbnail_1-256.webp","testnet-media/thumb-chery_thumbnail_1.webp":"testnet-media/thumb-chery_thumbnail_1-256.webp","testnet-media/thumb-chesy_thumbnail_1.webp":"testnet-media/thumb-chesy_thumbnail_1-256.webp","testnet-media/thumb-ddboaq_thumbnail_1.webp":"testnet-media/thumb-ddboaq_thumbnail_1-256.webp","testnet-media/thumb-dokkaebi_thumbnail_1.webp":"testnet-media/thumb-dokkaebi_thumbnail_1-256.webp","testnet-media/thumb-dong_boy_thumbnail_1.webp":"testnet-media/thumb-dong_boy_thumbnail_1-256.webp","testnet-media/thumb-dong_girl_thumbnail_1.webp":"testnet-media/thumb-dong_girl_thumbnail_1-256.webp","testnet-media/thumb-dracula_thumbnail_1.webp":"testnet-media/thumb-dracula_thumbnail_1-256.webp","testnet-media/thumb-dumboo_thumbnail_1.webp":"testnet-media/thumb-dumboo_thumbnail_1-256.webp","testnet-media/thumb-egg_1_updated.webp":"testnet-media/thumb-egg_1_updated-256.webp","testnet-media/thumb-frankenstein_thumbnail_1.webp":"testnet-media/thumb-frankenstein_thumbnail_1-256.webp","testnet-media/thumb-geuseundae_thumbnail_1.webp":"testnet-media/thumb-geuseundae_thumbnail_1-256.webp","testnet-media/thumb-gumiho_thumbnail_1.webp":"testnet-media/thumb-gumiho_thumbnail_1-256.webp","testnet-media/thumb-oni_thumbnail_1.webp":"testnet-media/thumb-oni_thumbnail_1-256.webp","testnet-media/thumb-sero_thumbnail_1.webp":"testnet-media/thumb-sero_thumbnail_1-256.webp","testnet-media/thumb-water_ghost_thumbnail_1.webp":"testnet-media/thumb-water_ghost_thumbnail_1-256.webp"};
+
 function renderMonsterIndex(page=1) {
   const grid = document.getElementById("monster-index-grid");
   const pagination = document.getElementById("monster-pagination");
@@ -2283,7 +2288,9 @@ function renderMonsterIndex(page=1) {
     image.alt = localizedMonster[0];
     image.loading = visibleIndex < 3 ? "eager" : "lazy";
     image.decoding = "async";
-    image.src = monster.thumbnail;
+    const compact = matchMedia("(max-width: 600px)").matches && kmonMobileIndexThumbnails[monster.thumbnail];
+    if (compact) image.addEventListener("error", () => { image.src = monster.thumbnail; }, {once:true});
+    image.src = compact || monster.thumbnail;
     art.appendChild(image);
     const title = document.createElement("h3");
     title.textContent = localizedMonster[0];
@@ -4086,7 +4093,8 @@ const kmonListScroll = new Map();
 let kmonRenderedHash = null;
 let kmonLastScroll = 0;
 let kmonRestoreFrame = 0;
-const kmonIsList = hash => /^(#monster-index|#episodes|#bestiary|#videos|#cards|#card-collection(?:-[a-z]+)?)$/.test(hash || "");
+const kmonIsList = hash => typeof hash === "string" &&
+  /^(?:#(?:world|signal|play|monster-index|episodes|bestiary|videos|cards|card-collection(?:-[a-z]+)?))?$/.test(hash);
 if ("scrollRestoration" in history) history.scrollRestoration = "manual";
 window.addEventListener("scroll", () => {
   if (kmonRenderedHash === location.hash) kmonLastScroll = window.scrollY;
@@ -4219,6 +4227,7 @@ function updatePage() {
   document.getElementById("page-footer").style.display = (isDetailPage || isIndexPage || isCardCollection) ? "none" : "block";
   document.getElementById("bottom-nav").style.display = (isDetailPage || isIndexPage || isCardCollection) ? "none" : "grid";
   if (isIndexPage) renderMonsterIndex(monsterIndexPage);
+  if (isCardCollection && window.kmonCardsReady) renderKmonCollection();
   if (selectedPage) {
     const galleryId = selectedPage.replace(/-detail$/, "-gallery");
     const loadGallery = kmonGalleries.get(galleryId);
@@ -4242,7 +4251,7 @@ function updatePage() {
       if (section) section.scrollIntoView({block:"start",behavior:"instant"});
     });
   } else {
-    window.scrollTo(0,0);
+    window.scrollTo({top:0,left:0,behavior:"instant"});
   }
 }
 window.addEventListener("hashchange",updatePage);
@@ -5298,12 +5307,22 @@ function renderKmonCards(){
  const collectionTitle=document.querySelector("#card-collection-page h1");if(collectionTitle)collectionTitle.textContent=ui.collection;
  document.querySelectorAll("#card-collection-page .kmon-collection-back").forEach(collectionBack=>{collectionBack.textContent=(kmonExtraTranslations[activeLanguage]||kmonExtraTranslations.ko).back;});
  
- const home=document.getElementById("kmon-home-cards");const collection=document.getElementById("kmon-collection-cards");
+ const home=document.getElementById("kmon-home-cards");
  if(home){const byCharacter=new Map();kmonCards.filter(card=>!card.collectionOnly).forEach(card=>{if(!byCharacter.has(card.character))byCharacter.set(card.character,[]);byCharacter.get(card.character).push(card);});const characters=[...byCharacter.keys()];for(let i=characters.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[characters[i],characters[j]]=[characters[j],characters[i]];}const chosen=characters.slice(0,4).map(character=>{const cards=byCharacter.get(character);return cards[Math.floor(Math.random()*cards.length)];});home.replaceChildren(...chosen.map(kmonCardNode));}
- if(collection){const groups=new Map();const sorted=[...kmonCards].sort((a,b)=>(kmonCharacterOrder.indexOf(a.character)-kmonCharacterOrder.indexOf(b.character))||(kmonRarityOrder[a.rarity]-kmonRarityOrder[b.rarity]));
- sorted.forEach(card=>{if(!groups.has(card.character))groups.set(card.character,[]);groups.get(card.character).push(card);});
- collection.replaceChildren();groups.forEach((cards,name)=>{const section=document.createElement("section");section.className="kmon-collection-group";section.id=cards[0].id.split("-")[0]+"-card-group";const h=document.createElement("h2");h.textContent=kmonTranslated(cards[0]).character;section.appendChild(h);const summary=document.createElement("p");summary.className="kmon-character-summary";summary.textContent=(kmonCharacterSummaries[activeLanguage]||kmonCharacterSummaries.ko)[cards[0].id.split("-")[0]]||"";if(summary.textContent)section.appendChild(summary);const rule=document.createElement("div");rule.className="kmon-character-divider";section.appendChild(rule);const grid=document.createElement("div");grid.className="kmon-card-grid";cards.forEach(card=>grid.appendChild(kmonCardNode(card)));section.appendChild(grid);collection.appendChild(section);});}
+ if (document.getElementById("card-collection-page").style.display === "block") renderKmonCollection();
 }
+
+let kmonCollectionLanguage;
+function renderKmonCollection() {
+ if (kmonCollectionLanguage === activeLanguage) return;
+ const collection = document.getElementById("kmon-collection-cards");
+ const groups=new Map();const sorted=[...kmonCards].sort((a,b)=>(kmonCharacterOrder.indexOf(a.character)-kmonCharacterOrder.indexOf(b.character))||(kmonRarityOrder[a.rarity]-kmonRarityOrder[b.rarity]));
+ sorted.forEach(card=>{if(!groups.has(card.character))groups.set(card.character,[]);groups.get(card.character).push(card);});
+ collection.replaceChildren();groups.forEach((cards,name)=>{const section=document.createElement("section");section.className="kmon-collection-group";section.id=cards[0].id.split("-")[0]+"-card-group";const h=document.createElement("h2");h.textContent=kmonTranslated(cards[0]).character;section.appendChild(h);const summary=document.createElement("p");summary.className="kmon-character-summary";summary.textContent=(kmonCharacterSummaries[activeLanguage]||kmonCharacterSummaries.ko)[cards[0].id.split("-")[0]]||"";if(summary.textContent)section.appendChild(summary);const rule=document.createElement("div");rule.className="kmon-character-divider";section.appendChild(rule);const grid=document.createElement("div");grid.className="kmon-card-grid";cards.forEach(card=>grid.appendChild(kmonCardNode(card)));section.appendChild(grid);collection.appendChild(section);});
+ kmonCollectionLanguage = activeLanguage;
+ renderKmonCollectionNavigation();
+}
+
 const seroCardNavigation = document.getElementById("sero-card-navigation");
 
 
@@ -5412,6 +5431,9 @@ function renderSeroRelated() {
     const prefix = slot.dataset.relatedPreviews || "sero";
     renderRelatedPreviews(slot, kmonCards.filter(({id}) => id.startsWith(prefix + "-")));
   });
+}
+
+function renderKmonCollectionNavigation() {
   for (const cardKey of Object.keys(relatedCardRoutes)) {
     const group = document.getElementById(cardKey + "-card-group");
     if (!group) continue;
@@ -5604,6 +5626,14 @@ function markKmonStoryOpened() {
 window.addEventListener("hashchange", markKmonStoryOpened);
 window.kmonCardsReady=true;
 renderKmonCards();
+const initialCardGroup = location.hash.match(/^#card-collection-([a-z]+)$/);
+if (initialCardGroup) {
+  requestAnimationFrame(() => {
+    if (location.hash === initialCardGroup[0]) {
+      document.getElementById(initialCardGroup[1] + "-card-group")?.scrollIntoView({block:"start",behavior:"instant"});
+    }
+  });
+}
 renderSeroRelated();
 renderKmonFollows();
 markKmonStoryOpened();
