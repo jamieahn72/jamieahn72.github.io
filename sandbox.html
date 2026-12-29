@@ -2141,14 +2141,14 @@ function renderCharacterDescription(element, description, characterName) {
 }
 
 const kmonGalleries = new Map();
-const kmonGalleryLeadFiles = {"sero": "sero_1.webp","chesy": "chesy_0.webp","chery": "chery_1.webp","chemi": "chemi_1.webp","egg": "egg_1.webp","dumboo": "dumboo_1.webp","ddboaq": "ddboaq_1.webp","geuseundae": "geuseundae_1.png"};
+const kmonPublishedGalleries = {"sero":["sero_1.webp","sero_2.webp","sero_3.webp","sero_4.webp"],"chesy":["chesy_0.webp","chesy_1.webp","chesy_2.webp","chesy_3.webp"],"chery":["chery_1.webp","chery_2.webp","chery_3.webp"],"chemi":["chemi_1.webp","chemi_2.webp","chemi_3.webp"],"egg":["egg_1.webp"],"dumboo":["dumboo_1.webp","dumboo_2.webp","dumboo_3.webp","dumboo_4.webp"],"ddboaq":["ddboaq_1.webp","ddboaq_2.webp","ddboaq_3.webp"],"geuseundae":["geuseundae_1.png","geuseundae_2.png","geuseundae_3.png","geuseundae_4.png"]};
 const kmonLeadStills = {"Jiangshi_1.webp":["testnet-media/still-Jiangshi_1.webp",960,640],"bbeaq_1.webp":["testnet-media/still-bbeaq_1.webp",960,640],"chemi_1.webp":["testnet-media/still-chemi_1.webp",960,640],"chery_1.webp":["testnet-media/still-chery_1.webp",960,640],"chesy_0.webp":["testnet-media/still-chesy_0.webp",960,640],"ddboaq_1.webp":["testnet-media/still-ddboaq_1.webp",960,640],"dokkaebi_1.png":["testnet-media/still-dokkaebi_1.webp",960,640],"dong_boy_1.webp":["testnet-media/still-dong_boy_1.webp",960,640],"dong_girl_1.webp":["testnet-media/still-dong_girl_1.webp",960,640],"dracula_1.webp":["testnet-media/still-dracula_1.webp",960,640],"dumboo_1.webp":["testnet-media/still-dumboo_1.webp",960,640],"egg_1.webp":["testnet-media/still-egg_1.webp",960,640],"frankenstein_1.webp":["testnet-media/still-frankenstein_1.webp",960,640],"geuseundae_1.png":["testnet-media/still-geuseundae_1.webp",960,640],"gumiho_1.png":["testnet-media/still-gumiho_1.webp",960,640],"oni_1.webp":["testnet-media/still-oni_1.webp",960,640],"sero_1.webp":["testnet-media/still-sero_1.webp",960,640],"water_ghost_1.webp":["testnet-media/still-water_ghost_1.webp",960,640]};
 
 function createGallery(galleryId, images, description, loadManifest = true) {
   kmonGalleries.set(galleryId, () => loadKmonGallery(galleryId, images, description, loadManifest));
 }
 
-const kmonMobileStills = {"Jiangshi_1.webp":["testnet-media/still-Jiangshi_1-640.webp",640,427],"bbeaq_1.webp":["testnet-media/still-bbeaq_1-640.webp",640,427],"chemi_1.webp":["testnet-media/still-chemi_1-640.webp",640,427],"chery_1.webp":["testnet-media/still-chery_1-640.webp",640,427],"chesy_0.webp":["testnet-media/still-chesy_0-640.webp",640,427],"ddboaq_1.webp":["testnet-media/still-ddboaq_1-640.webp",640,427],"dokkaebi_1.png":["testnet-media/still-dokkaebi_1-640.webp",640,427],"dong_boy_1.webp":["testnet-media/still-dong_boy_1-640.webp",640,427],"dong_girl_1.webp":["testnet-media/still-dong_girl_1-640.webp",640,427],"dracula_1.webp":["testnet-media/still-dracula_1-640.webp",640,427],"dumboo_1.webp":["testnet-media/still-dumboo_1-640.webp",640,427],"egg_1.webp":["testnet-media/still-egg_1-640.webp",640,427],"frankenstein_1.webp":["testnet-media/still-frankenstein_1-640.webp",640,427],"geuseundae_1.png":["testnet-media/still-geuseundae_1-640.webp",640,427],"gumiho_1.png":["testnet-media/still-gumiho_1-640.webp",640,427],"oni_1.webp":["testnet-media/still-oni_1-640.webp",640,427],"sero_1.webp":["testnet-media/still-sero_1-640.webp",640,427],"water_ghost_1.webp":["testnet-media/still-water_ghost_1-640.webp",640,427]};
+const kmonMobileStills = {"Jiangshi_1.webp":["testnet-media/still-Jiangshi_1-640.webp",640,427],"Jiangshi_2.webp":["testnet-media/gallery-Jiangshi_2-640.webp",640,427],"Jiangshi_3.webp":["testnet-media/gallery-Jiangshi_3-640.webp",640,427],"Jiangshi_4.webp":["testnet-media/gallery-Jiangshi_4-640.webp",640,427],"bbeaq_1.webp":["testnet-media/still-bbeaq_1-640.webp",640,427],"bbeaq_2.webp":["testnet-media/gallery-bbeaq_2-640.webp",640,427],"bbeaq_3.webp":["testnet-media/gallery-bbeaq_3-640.webp",640,427],"chemi_1.webp":["testnet-media/still-chemi_1-640.webp",640,427],"chemi_2.webp":["testnet-media/gallery-chemi_2-640.webp",640,426],"chemi_3.webp":["testnet-media/gallery-chemi_3-640.webp",640,427],"chery_1.webp":["testnet-media/still-chery_1-640.webp",640,427],"chery_2.webp":["testnet-media/gallery-chery_2-640.webp",640,427],"chery_3.webp":["testnet-media/gallery-chery_3-640.webp",640,427],"chesy_0.webp":["testnet-media/still-chesy_0-640.webp",640,427],"chesy_1.webp":["testnet-media/gallery-chesy_1-640.webp",640,427],"chesy_2.webp":["testnet-media/gallery-chesy_2-640.webp",640,427],"chesy_3.webp":["testnet-media/gallery-chesy_3-640.webp",640,427],"ddboaq_1.webp":["testnet-media/still-ddboaq_1-640.webp",640,427],"ddboaq_2.webp":["testnet-media/gallery-ddboaq_2-640.webp",640,427],"ddboaq_3.webp":["testnet-media/gallery-ddboaq_3-640.webp",640,427],"dokkaebi_1.png":["testnet-media/still-dokkaebi_1-640.webp",640,427],"dokkaebi_2.png":["testnet-media/gallery-dokkaebi_2-640.webp",640,427],"dokkaebi_3.png":["testnet-media/gallery-dokkaebi_3-640.webp",640,427],"dokkaebi_4.png":["testnet-media/gallery-dokkaebi_4-640.webp",640,427],"dong_boy_1.webp":["testnet-media/still-dong_boy_1-640.webp",640,427],"dong_boy_2.webp":["testnet-media/gallery-dong_boy_2-640.webp",640,427],"dong_boy_3.webp":["testnet-media/gallery-dong_boy_3-640.webp",640,427],"dong_girl_1.webp":["testnet-media/still-dong_girl_1-640.webp",640,427],"dong_girl_2.webp":["testnet-media/gallery-dong_girl_2-640.webp",640,427],"dong_girl_3.webp":["testnet-media/gallery-dong_girl_3-640.webp",640,427],"dracula_1.webp":["testnet-media/still-dracula_1-640.webp",640,427],"dracula_2.webp":["testnet-media/gallery-dracula_2-640.webp",640,427],"dracula_3.webp":["testnet-media/gallery-dracula_3-640.webp",640,427],"dracula_4.webp":["testnet-media/gallery-dracula_4-640.webp",640,427],"dumboo_1.webp":["testnet-media/still-dumboo_1-640.webp",640,427],"dumboo_2.webp":["testnet-media/gallery-dumboo_2-640.webp",640,427],"dumboo_3.webp":["testnet-media/gallery-dumboo_3-640.webp",640,427],"dumboo_4.webp":["testnet-media/gallery-dumboo_4-640.webp",640,427],"egg_1.webp":["testnet-media/still-egg_1-640.webp",640,427],"frankenstein_1.webp":["testnet-media/still-frankenstein_1-640.webp",640,427],"frankenstein_2.webp":["testnet-media/gallery-frankenstein_2-640.webp",640,427],"frankenstein_3.webp":["testnet-media/gallery-frankenstein_3-640.webp",640,427],"frankenstein_4.webp":["testnet-media/gallery-frankenstein_4-640.webp",640,427],"geuseundae_1.png":["testnet-media/still-geuseundae_1-640.webp",640,427],"geuseundae_2.png":["testnet-media/gallery-geuseundae_2-640.webp",640,427],"geuseundae_3.png":["testnet-media/gallery-geuseundae_3-640.webp",640,427],"geuseundae_4.png":["testnet-media/gallery-geuseundae_4-640.webp",640,427],"gumiho_1.png":["testnet-media/still-gumiho_1-640.webp",640,427],"gumiho_2.png":["testnet-media/gallery-gumiho_2-640.webp",640,427],"gumiho_3.png":["testnet-media/gallery-gumiho_3-640.webp",640,427],"gumiho_4.png":["testnet-media/gallery-gumiho_4-640.webp",640,427],"oni_1.webp":["testnet-media/still-oni_1-640.webp",640,427],"oni_2.webp":["testnet-media/gallery-oni_2-640.webp",640,427],"oni_3.webp":["testnet-media/gallery-oni_3-640.webp",640,427],"oni_4.webp":["testnet-media/gallery-oni_4-640.webp",640,427],"sero_1.webp":["testnet-media/still-sero_1-640.webp",640,427],"sero_2.webp":["testnet-media/gallery-sero_2-640.webp",640,427],"sero_3.webp":["testnet-media/gallery-sero_3-640.webp",640,427],"sero_4.webp":["testnet-media/gallery-sero_4-640.webp",640,427],"water_ghost_1.webp":["testnet-media/still-water_ghost_1-640.webp",640,427],"water_ghost_2.webp":["testnet-media/gallery-water_ghost_2-640.webp",640,427],"water_ghost_3.webp":["testnet-media/gallery-water_ghost_3-640.webp",640,427],"water_ghost_4.webp":["testnet-media/gallery-water_ghost_4-640.webp",640,361]};
 
 function createKmonStill(fileName, index) {
   const image = document.createElement("img");
@@ -2156,20 +2156,22 @@ function createKmonStill(fileName, index) {
   image.loading = index === 0 ? "eager" : "lazy";
   image.decoding = "async";
 
-  const mobilePreview = matchMedia("(max-width: 600px)").matches && kmonMobileStills[fileName];
-  const preview = index === 0 && (mobilePreview || kmonLeadStills[fileName]);
-  if (preview) {
-    const [src, width, height] = preview;
-    image.width = width;
-    image.height = height;
+  const dimensions = kmonMobileStills[fileName];
+  const preview = matchMedia("(max-width: 600px)").matches
+    ? dimensions
+    : index === 0 && kmonLeadStills[fileName];
+  const size = preview || dimensions;
+  if (size) {
+    image.width = size[1];
+    image.height = size[2];
+  }
+  const source = preview?.[0] || fileName;
+  if (source !== fileName) {
     image.addEventListener("error", () => {
-      image.srcset = "";
       image.src = fileName;
     }, {once:true});
-    image.src = src;
-  } else {
-    image.src = fileName;
   }
+  image.src = source;
   return image;
 }
 
@@ -2178,37 +2180,41 @@ async function loadKmonGallery(galleryId, images, description, loadManifest) {
   if (!gallery) return;
 
   const characterName = galleryId.replace("-gallery", "");
-  const publishedLead = loadManifest && kmonGalleryLeadFiles[characterName];
-  const firstFile = publishedLead || images[0];
-  const firstImage = createKmonStill(firstFile, 0);
-  gallery.append(firstImage);
+  const publishedImages = loadManifest && kmonPublishedGalleries[characterName];
+  const initialImages = publishedImages || images;
+  const stills = initialImages.map(createKmonStill);
+  gallery.append(stills[0]);
 
+  let descriptionBox;
   if (description) {
     const localized = (pageTranslations[activeLanguage] || pageTranslations.ko).details[characterName];
-    const descriptionBox = document.createElement("div");
+    descriptionBox = document.createElement("div");
     descriptionBox.className = "character-description";
     renderCharacterDescription(descriptionBox, localized ? localized[2] : description, characterName);
     gallery.append(descriptionBox);
   }
+  gallery.append(...stills.slice(1));
 
-  let imageFiles = images;
-  if (publishedLead) {
-    try {
-      const response = await fetch(`${characterName}_images.json`);
-      if (!response.ok) throw new Error("Could not load gallery manifest");
-      const loadedImages = await response.json();
-      if (!Array.isArray(loadedImages) || !loadedImages.length ||
-          !loadedImages.every(file => typeof file === "string" && file.trim())) {
-        throw new Error("Invalid gallery manifest");
-      }
-      imageFiles = loadedImages;
-    } catch (error) {
-      console.error("갤러리 이미지 목록 오류:", characterName, error);
+  if (!publishedImages) return;
+
+  try {
+    const response = await fetch(`${characterName}_images.json`);
+    if (!response.ok) throw new Error("Could not load gallery manifest");
+
+    const updated = await response.json();
+    if (!Array.isArray(updated) || !updated.length ||
+        !updated.every(file => typeof file === "string" && file.trim())) {
+      throw new Error("Invalid gallery manifest");
     }
-  }
+    if (updated.length === initialImages.length && updated.every((file, i) => file === initialImages[i])) return;
 
-  if (imageFiles[0] !== firstFile) firstImage.replaceWith(createKmonStill(imageFiles[0], 0));
-  gallery.append(...imageFiles.slice(1).map((file, index) => createKmonStill(file, index + 1)));
+    const nextStills = updated.map((file, i) => file === initialImages[i] ? stills[i] : createKmonStill(file, i));
+    const content = [nextStills[0]];
+    if (descriptionBox) content.push(descriptionBox);
+    gallery.replaceChildren(...content, ...nextStills.slice(1));
+  } catch (error) {
+    console.error("갤러리 이미지 목록 오류:", characterName, error);
+  }
 }
 
 createGallery("sero-gallery",seroImages,seroDescription);
