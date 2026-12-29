@@ -63,7 +63,6 @@ function kmonPreloadImage(source, priority = "auto") {
 
 function kmonPrepareBestiary(route, start = 0, priority = "auto") {
   if (route === "monster-index") {
-    if (kmonMobileGallery()) kmonPreloadImage(kmonPreviewSources.thumbs, priority);
     for (const monster of monsters.slice(start, start + 3)) {
       kmonPreloadImage(kmonIndexThumbnail(monster.thumbnail), priority);
     }
@@ -2372,7 +2371,6 @@ function renderMonsterIndex(page=1) {
     image.loading = visibleIndex < 6 ? "eager" : "lazy";
     image.decoding = "async";
     if (visibleIndex < 3) image.fetchPriority = "high";
-    kmonShowImagePreview(image, "thumbs", monster.thumbnail);
     const source = kmonIndexThumbnail(monster.thumbnail);
     if (source !== monster.thumbnail) {
       image.addEventListener("error", () => { image.src = monster.thumbnail; }, {once:true});
@@ -2432,7 +2430,6 @@ function renderMonsterIndex(page=1) {
     img.alt = monster.name;
     img.loading = position < 2 ? "eager" : "lazy";
     img.decoding = "async";
-    kmonShowImagePreview(img, "thumbs", monster.thumbnail);
     const source = kmonIndexThumbnail(monster.thumbnail);
     if (source !== monster.thumbnail) {
       img.addEventListener("error", () => { img.src = monster.thumbnail; }, {once:true});
