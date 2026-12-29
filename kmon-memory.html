@@ -73,6 +73,9 @@ $("levels").setAttribute("aria-label",dt[0]);for(const button of $("levels").que
 function updateDifficulty(){for(const button of $("levels").querySelectorAll(".level"))button.setAttribute("aria-pressed",String(button.dataset.level===selectedLevel));$("board").dataset.level=selectedLevel;$("instructions").textContent=selectedLevel==="HARD"?jc[1]:selectedLevel==="MASTER"?jc[2]:t[9];}
 const format=ms=>{const seconds=Math.floor(ms/1000);return String(Math.floor(seconds/60)).padStart(2,"0")+":"+String(seconds%60).padStart(2,"0")};
 function shuffled(values){const a=values.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+const embeddedGame = window.parent !== window && new URLSearchParams(location.search).get("embedded") === "1";
+let boardPainted = !embeddedGame;
+
 let deck=[],first=null,locked=false,moves=0,pairs=0,started=null,elapsed=0,timer=null,flipTimer=null,round=0,finished=false;
 function showBest(){ $("best").textContent=best?format(best.time)+" · "+best.moves+" "+t[5]:t[15] }
 function updateStats(){ $("moves").textContent=moves; $("pairs").textContent=pairs+" / "+pairCount; $("time").textContent=format(elapsed);$("progress").style.width=(pairs/pairCount*100)+"%"; }
@@ -82,10 +85,24 @@ function label(tile,i,status,card){tile.setAttribute("aria-label",t[12]+" "+(i+1
 function makeTile(card,i){const tile=document.createElement("button"); tile.type="button";tile.className="tile";label(tile,i,"",card);
 const inner=document.createElement("span");inner.className="tile-inner";
 const back=document.createElement("span");back.className="face back-face";back.setAttribute("aria-hidden","true");const crest=document.createElement("span");crest.className="crest";crest.textContent="K";back.append(crest);
-const front=document.createElement("span");front.className="face front-face"+(card.joker?" joker-face":"");front.setAttribute("aria-hidden","true");const img=document.createElement("img");img.src=card.image;img.alt="";img.decoding="async";img.setAttribute("fetchpriority","low");img.draggable=false;const fallback=document.createElement("span");fallback.className="fallback";fallback.textContent=card.name;fallback.hidden=true;img.addEventListener("error",()=>{img.hidden=true;fallback.hidden=false});const badge=document.createElement("span");badge.className="matched-badge";badge.innerHTML='<svg viewBox="15 15 70 70" width="19" height="19" aria-hidden="true" focusable="false"><path d="M35 50 L45 60 L65 40" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg>';front.append(img,fallback,badge);inner.append(back,front);tile.append(inner);tile.addEventListener("click",()=>reveal(i));return tile}
-function newGame(){round++;stopTimer();if(flipTimer!==null)clearTimeout(flipTimer);flipTimer=null;started=null;elapsed=0;first=null;locked=false;finished=false;moves=0;pairs=0;const chosen=shuffled(cards).slice(0,selectedLevel==="MASTER"?pairCount-1:pairCount);const playing=[...chosen,...chosen];if(selectedLevel==="HARD")playing.push(joker);if(selectedLevel==="MASTER")playing.push(joker,joker);deck=shuffled(playing).map(card=>({card,open:false,matched:false}));$("board").replaceChildren(...deck.map((entry,i)=>makeTile(entry.card,i)));$("result").hidden=true;$("new").textContent=t[8];updateDifficulty();readBest();updateStats();showBest();scheduleBoardFit()}
+const front=document.createElement("span");front.className="face front-face"+(card.joker?" joker-face":"");front.setAttribute("aria-hidden","true");const img=document.createElement("img");img.dataset.src=card.image;img.alt="";img.decoding="async";img.setAttribute("fetchpriority","low");img.draggable=false;const fallback=document.createElement("span");fallback.className="fallback";fallback.textContent=card.name;fallback.hidden=true;img.addEventListener("error",()=>{img.hidden=true;fallback.hidden=false});const badge=document.createElement("span");badge.className="matched-badge";badge.innerHTML='<svg viewBox="15 15 70 70" width="19" height="19" aria-hidden="true" focusable="false"><path d="M35 50 L45 60 L65 40" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg>';front.append(img,fallback,badge);inner.append(back,front);tile.append(inner);tile.addEventListener("click",()=>reveal(i));return tile}
+function newGame(){round++;stopTimer();if(flipTimer!==null)clearTimeout(flipTimer);flipTimer=null;started=null;elapsed=0;first=null;locked=false;finished=false;moves=0;pairs=0;const chosen=shuffled(cards).slice(0,selectedLevel==="MASTER"?pairCount-1:pairCount);const playing=[...chosen,...chosen];if(selectedLevel==="HARD")playing.push(joker);if(selectedLevel==="MASTER")playing.push(joker,joker);deck=shuffled(playing).map(card=>({card,open:false,matched:false}));$("board").replaceChildren(...deck.map((entry,i)=>makeTile(entry.card,i)));$("result").hidden=true;$("new").textContent=t[8];updateDifficulty();readBest();updateStats();showBest();scheduleBoardFit();if(boardPainted) queueCardArtwork()}
+function loadCardArtwork(tile) {
+  const image = tile.querySelector("img[data-src]");
+  if (!image) return;
+  image.src = image.dataset.src;
+  delete image.dataset.src;
+}
+
+function queueCardArtwork() {
+  const currentRound = round;
+  requestAnimationFrame(() => {
+    if (round === currentRound) [...$("board").children].forEach(loadCardArtwork);
+  });
+}
+
 function tileAt(i){return $("board").children[i]}
-function show(i){const entry=deck[i];entry.open=true;tileAt(i).classList.add("is-open");label(tileAt(i),i,t[14],entry.card)}
+function show(i){const entry=deck[i];loadCardArtwork(tileAt(i));entry.open=true;tileAt(i).classList.add("is-open");label(tileAt(i),i,t[14],entry.card)}
 function hide(i){const entry=deck[i];entry.open=false;tileAt(i).classList.remove("is-open");label(tileAt(i),i,"",entry.card)}
 function mark(i){const entry=deck[i];entry.matched=true;tileAt(i).classList.add("is-matched");tileAt(i).disabled=true;label(tileAt(i),i,t[13],entry.card)}
 function finish(){finished=true;locked=true;stopTimer();updateStats();const previous=best;const isBest=!previous||elapsed<previous.time||(Math.floor(elapsed/1000)===Math.floor(previous.time/1000)&&elapsed<=previous.time&&moves<previous.moves);if(isBest){best={time:Math.round(elapsed),moves};try{localStorage.setItem(recordKey(),JSON.stringify(best))}catch(_){}}showBest();$("result-title").textContent=t[10];$("result-detail").textContent=format(elapsed)+" · "+moves+" "+t[5]+(isBest?" · "+t[11]:"");$("result").hidden=false;$("new").textContent=t[17];}
@@ -111,24 +128,31 @@ function fitBoard(){
 window.addEventListener("resize",scheduleBoardFit,{passive:true});
 window.visualViewport?.addEventListener("resize",scheduleBoardFit,{passive:true});
 if(document.fonts?.ready)document.fonts.ready.then(scheduleBoardFit);
-$("new").addEventListener("click",newGame);newGame();
-if (window.parent !== window && new URLSearchParams(location.search).get("embedded") === "1") {
+$("new").addEventListener("click",newGame);
+if (embeddedGame) {
+  let prepared = false;
   document.querySelector(".top .back").addEventListener("click", event => {
     event.preventDefault();
     window.parent.postMessage("kmon-memory-back", location.origin);
   });
   window.addEventListener("message", event => {
     if (event.origin !== location.origin || event.source !== window.parent ||
-        event.data !== "kmon-memory-prepare") return;
+        event.data !== "kmon-memory-prepare" || prepared) return;
+    prepared = true;
+    newGame();
 
     requestAnimationFrame(() => {
       fitBoard();
       requestAnimationFrame(() => {
         window.parent.postMessage("kmon-memory-painted", location.origin);
+        boardPainted = true;
+        queueCardArtwork();
       });
     });
   });
   window.parent.postMessage("kmon-memory-ready", location.origin);
+} else {
+  newGame();
 }
 </script>
 </body></html>

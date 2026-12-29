@@ -9,6 +9,9 @@
   const launchLinks = [...document.querySelectorAll("#play a[href='./kmon-memory.html']")];
   if (!launchLinks.length) return;
 
+  const gameURL = new URL(launchLinks[0].href);
+  gameURL.searchParams.set("embedded", "1");
+  gameURL.searchParams.set("transition", "5");
   const retryStatus = document.createElement("p");
   retryStatus.className = "kmon-game-status";
   retryStatus.setAttribute("role", "status");
@@ -29,6 +32,8 @@
   };
 
   let frame;
+  let frameLanguage;
+  let frameReady = false;
   let opener;
   let loadTimer = null;
 
@@ -42,6 +47,7 @@
     clearWaiting();
     frame?.remove();
     frame = null;
+    frameReady = false;
     dialog.classList.remove("is-preparing");
   }
 
@@ -63,37 +69,65 @@
     retryStatus.textContent = retryLabels[document.documentElement.lang] || retryLabels.en;
   }
 
+  function prepareFrame() {
+    if (frame) return;
+    frame = document.createElement("iframe");
+    frame.title = "KMON MEMORY";
+    frame.src = gameURL.href;
+    frameLanguage = document.documentElement.lang;
+    frame.addEventListener("error", () => {
+      if (loadTimer === null) removeFrame();
+      else showRetry();
+    }, {once:true});
+    dialog.append(frame);
+  }
+
+  function openWhenReady() {
+    if (!frameReady || loadTimer === null || dialog.open) return;
+    dialog.classList.add("is-preparing");
+    try {
+      dialog.showModal();
+      history.pushState({ ...history.state, kmonMemory: true }, "");
+      frame.contentWindow.postMessage("kmon-memory-prepare", location.origin);
+    } catch {
+      showRetry();
+    }
+  }
+
+  if ("IntersectionObserver" in window && !navigator.connection?.saveData &&
+      !/^(slow-)?2g$/.test(navigator.connection?.effectiveType || "")) {
+    const observer = new IntersectionObserver(entries => {
+      if (!entries.some(entry => entry.isIntersecting) ||
+          document.documentElement.dataset.kmonAuth) return;
+      observer.disconnect();
+      prepareFrame();
+    }, {threshold:0.2});
+    observer.observe(document.getElementById("play-start"));
+  }
+
   launchLinks.forEach(link => {
     link.addEventListener("click", event => {
       if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
-      if (frame) return;
+      if (dialog.open || loadTimer !== null) return;
+      if (frame && frameLanguage !== document.documentElement.lang) removeFrame();
       opener = link;
       retryStatus.hidden = true;
       retryStatus.textContent = "";
       for (const launchLink of launchLinks) launchLink.setAttribute("aria-busy", "true");
 
-      frame = document.createElement("iframe");
-      frame.title = "KMON MEMORY";
-      frame.src = link.href + "?embedded=1&transition=4";
-      frame.addEventListener("error", showRetry, { once: true });
       loadTimer = setTimeout(showRetry, 25000);
-      dialog.append(frame);
+      prepareFrame();
+      openWhenReady();
     });
   });
 
   window.addEventListener("message", event => {
     if (!frame || event.origin !== location.origin || event.source !== frame.contentWindow) return;
 
-    if (event.data === "kmon-memory-ready" && loadTimer !== null && !dialog.open) {
-      dialog.classList.add("is-preparing");
-      try {
-        dialog.showModal();
-        history.pushState({ ...history.state, kmonMemory: true }, "");
-        frame.contentWindow.postMessage("kmon-memory-prepare", location.origin);
-      } catch {
-        showRetry();
-      }
+    if (event.data === "kmon-memory-ready") {
+      frameReady = true;
+      openWhenReady();
     } else if (event.data === "kmon-memory-painted" && dialog.open &&
                dialog.classList.contains("is-preparing")) {
       clearWaiting();
