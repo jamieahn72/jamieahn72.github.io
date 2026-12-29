@@ -1369,7 +1369,8 @@ if (/Android/i.test(navigator.userAgent) &&
 <!-- 홈페이지 -->
 <main id="home-page">
   <section class="world-banner" id="world">
-    <img src="kmon-world-clean.webp" alt="" width="1600" height="800">
+    <img src="kmon-world-clean.webp" srcset="testnet-media/world-banner-768.webp 768w, kmon-world-clean.webp 1600w"
+      sizes="(max-width: 768px) 100vw, 900px" alt="" width="1600" height="800">
     <div class="world-banner-copy">
       <p class="world-banner-label">KMON 탐험</p>
       <h2 class="world-banner-title">Kmon의 세계</h2>
@@ -1390,7 +1391,7 @@ if (/Android/i.test(navigator.userAgent) &&
         aria-expanded="false"
         aria-controls="language-menu"
       >
-        English
+        <span id="kmon-language-label">English</span>
         <span aria-hidden="true">⌄</span>
       </button>
 
@@ -1417,6 +1418,36 @@ if (/Android/i.test(navigator.userAgent) &&
     >Pi 로그인</button>
     </div>
   </div>
+  <script>
+  const kmonLanguageOptions = new Map(
+    [...document.querySelectorAll("#language-menu [data-lang]")]
+      .map(option => [option.dataset.lang, option.textContent.trim()])
+  );
+  const kmonAttendanceLabels = {"ko":"출석 체크","en":"Check-in","id":"Presensi","es":"Registro diario","fr":"Présence","de":"Check-in","pt":"Check-in","zh":"每日签到","ja":"出席チェック","vi":"Điểm danh"};
+
+  function readKmonLanguage() {
+    try {
+      const stored = localStorage.getItem("kmon-language");
+      if (kmonLanguageOptions.has(stored)) return stored;
+    } catch {}
+    return "en";
+  }
+
+  function updateKmonToolbarLanguage(language) {
+    const label = document.getElementById("kmon-language-label");
+    const attendance = document.querySelector(".kmon-attendance-link");
+    const languageName = kmonLanguageOptions.get(language);
+    const attendanceLabel = kmonAttendanceLabels[language];
+    if (label.textContent !== languageName) label.textContent = languageName;
+    if (attendance.textContent !== attendanceLabel) {
+      attendance.textContent = attendanceLabel;
+      attendance.setAttribute("aria-label", attendanceLabel);
+    }
+  }
+
+  const savedLanguage = readKmonLanguage();
+  updateKmonToolbarLanguage(savedLanguage);
+  </script>
   <div class="label">DISCOVER THE UNKNOWN</div>
   <div class="bestiary-title-row">
     <h2 class="bestiary-title">
@@ -2094,11 +2125,33 @@ function renderCharacterDescription(element, description, characterName) {
 }
 
 const kmonGalleries = new Map();
-const kmonGalleryManifests = new Set(["sero","chesy","chery","chemi","egg","dumboo","ddboaq","geuseundae"]);
+const kmonGalleryLeadFiles = {"sero": "sero_1.webp","chesy": "chesy_0.webp","chery": "chery_1.webp","chemi": "chemi_1.webp","egg": "egg_1.webp","dumboo": "dumboo_1.webp","ddboaq": "ddboaq_1.webp","geuseundae": "geuseundae_1.png"};
 const kmonLeadStills = {"Jiangshi_1.webp":["testnet-media/still-Jiangshi_1.webp",960,640],"bbeaq_1.webp":["testnet-media/still-bbeaq_1.webp",960,640],"chemi_1.webp":["testnet-media/still-chemi_1.webp",960,640],"chery_1.webp":["testnet-media/still-chery_1.webp",960,640],"chesy_0.webp":["testnet-media/still-chesy_0.webp",960,640],"ddboaq_1.webp":["testnet-media/still-ddboaq_1.webp",960,640],"dokkaebi_1.png":["testnet-media/still-dokkaebi_1.webp",960,640],"dong_boy_1.webp":["testnet-media/still-dong_boy_1.webp",960,640],"dong_girl_1.webp":["testnet-media/still-dong_girl_1.webp",960,640],"dracula_1.webp":["testnet-media/still-dracula_1.webp",960,640],"dumboo_1.webp":["testnet-media/still-dumboo_1.webp",960,640],"egg_1.webp":["testnet-media/still-egg_1.webp",960,640],"frankenstein_1.webp":["testnet-media/still-frankenstein_1.webp",960,640],"geuseundae_1.png":["testnet-media/still-geuseundae_1.webp",960,640],"gumiho_1.png":["testnet-media/still-gumiho_1.webp",960,640],"oni_1.webp":["testnet-media/still-oni_1.webp",960,640],"sero_1.webp":["testnet-media/still-sero_1.webp",960,640],"water_ghost_1.webp":["testnet-media/still-water_ghost_1.webp",960,640]};
 
 function createGallery(galleryId, images, description, loadManifest = true) {
   kmonGalleries.set(galleryId, () => loadKmonGallery(galleryId, images, description, loadManifest));
+}
+
+function createKmonStill(fileName, index) {
+  const image = document.createElement("img");
+  image.alt = "캐릭터 이미지 " + (index + 1);
+  image.loading = index === 0 ? "eager" : "lazy";
+  image.decoding = "async";
+
+  const preview = index === 0 && kmonLeadStills[fileName];
+  if (preview) {
+    const [src, width, height] = preview;
+    image.width = width;
+    image.height = height;
+    image.addEventListener("error", () => {
+      image.srcset = "";
+      image.src = fileName;
+    }, {once:true});
+    image.src = src;
+  } else {
+    image.src = fileName;
+  }
+  return image;
 }
 
 async function loadKmonGallery(galleryId, images, description, loadManifest) {
@@ -2106,56 +2159,37 @@ async function loadKmonGallery(galleryId, images, description, loadManifest) {
   if (!gallery) return;
 
   const characterName = galleryId.replace("-gallery", "");
-  let imageFiles = images;
+  const publishedLead = loadManifest && kmonGalleryLeadFiles[characterName];
+  const firstFile = publishedLead || images[0];
+  const firstImage = createKmonStill(firstFile, 0);
+  gallery.append(firstImage);
 
-  if (loadManifest && kmonGalleryManifests.has(characterName)) {
+  if (description) {
+    const localized = (pageTranslations[activeLanguage] || pageTranslations.ko).details[characterName];
+    const descriptionBox = document.createElement("div");
+    descriptionBox.className = "character-description";
+    renderCharacterDescription(descriptionBox, localized ? localized[2] : description, characterName);
+    gallery.append(descriptionBox);
+  }
+
+  let imageFiles = images;
+  if (publishedLead) {
     try {
       const response = await fetch(`${characterName}_images.json`);
-
-      if (!response.ok) {
-        throw new Error("이미지 목록 파일을 불러오지 못했습니다.");
-      }
-
+      if (!response.ok) throw new Error("Could not load gallery manifest");
       const loadedImages = await response.json();
-
-      if (!Array.isArray(loadedImages) || loadedImages.length === 0) {
-        throw new Error("이미지 목록 형식이 올바르지 않습니다.");
+      if (!Array.isArray(loadedImages) || !loadedImages.length ||
+          !loadedImages.every(file => typeof file === "string" && file.trim())) {
+        throw new Error("Invalid gallery manifest");
       }
-
       imageFiles = loadedImages;
     } catch (error) {
       console.error("갤러리 이미지 목록 오류:", characterName, error);
     }
   }
 
-  gallery.innerHTML = "";
-
-  imageFiles.forEach((fileName, index) => {
-    const image = document.createElement("img");
-    image.alt = "캐릭터 이미지 " + (index + 1);
-    image.loading = index === 0 ? "eager" : "lazy";
-    image.decoding = "async";
-    const lead = index === 0 && kmonLeadStills[fileName];
-    if (lead) {
-      const [src, width, height] = lead;
-      image.width = width;
-      image.height = height;
-      image.srcset = src + " " + width + "w";
-      image.sizes = "(max-width: 700px) calc(100vw - 40px), 840px";
-    }
-    image.src = fileName;
-    gallery.appendChild(image);
-
-    if (index === 0 && description) {
-      const descriptionBox = document.createElement("div");
-      descriptionBox.className = "character-description";
-      renderCharacterDescription(descriptionBox, description, characterName);
-      gallery.appendChild(descriptionBox);
-    }
-  });
-  const localized = (pageTranslations[activeLanguage] || pageTranslations.ko).details[characterName];
-  const descriptionElement = gallery.querySelector(".character-description");
-  if (localized && descriptionElement) renderCharacterDescription(descriptionElement, localized[2], characterName);
+  if (imageFiles[0] !== firstFile) firstImage.replaceWith(createKmonStill(imageFiles[0], 0));
+  gallery.append(...imageFiles.slice(1).map((file, index) => createKmonStill(file, index + 1)));
 }
 
 createGallery("sero-gallery",seroImages,seroDescription);
@@ -3816,12 +3850,6 @@ createGallery("oni-gallery", ["oni_1.webp", "oni_2.webp", "oni_3.webp", "oni_4.w
 function applyPageTranslations(language) {
   const t = pageTranslations[language] || pageTranslations.ko;
   activeLanguage = pageTranslations[language] ? language : "ko";
-  const attendance = document.querySelector(".kmon-attendance-link");
-  if (attendance) {
-    const labels = {"ko":"출석 체크","en":"Check-in","id":"Presensi","es":"Registro diario","fr":"Présence","de":"Check-in","pt":"Check-in","zh":"每日签到","ja":"出席チェック","vi":"Điểm danh"};
-    attendance.textContent = labels[activeLanguage];
-    attendance.setAttribute("aria-label", labels[activeLanguage]);
-  }
   const setText = (selector, value) => document.querySelectorAll(selector).forEach(el => { el.textContent = value; });
   document.querySelectorAll(".detail-back").forEach(el => {
     el.textContent = ["#bestiary", "#world", "#cards", "#videos"].includes(el.getAttribute("href")) ? t.mainBack : t.indexBack;
@@ -3880,21 +3908,8 @@ function applyPageTranslations(language) {
 const languageButton = document.getElementById("language-button");
 const languageMenu = document.getElementById("language-menu");
 
-const languageNames = {
-  ko: "한국어",
-  en: "English",
-  zh: "简体中文",
-  ja: "日本語",
-  vi: "Tiếng Việt",
-  id: "Indonesia",
-  es: "Español",
-  fr: "Français",
-  de: "Deutsch",
-  pt: "Português"
-};
-
 function setLanguage(language) {
-  if (!languageNames[language]) return;
+  if (!kmonLanguageOptions.has(language)) return;
 
   const cardTaglines={ko:["당신만의 Kmon 카드,","특별한 능력이 당신의 것이 됩니다."],en:["Discover the special power you need,","with KMON cards."],zh:["发现你所需要的特别力量，","就在 KMON 卡片中。"],ja:["あなたに必要な特別な力を、","KMONカードで見つけよう。"],vi:["Khám phá sức mạnh đặc biệt bạn cần,","qua những thẻ KMON."],"id":["Temukan kekuatan khusus yang Anda butuhkan,","dengan kartu KMON."],"es":["Descubre el poder especial que necesitas,","con las cartas KMON."],"fr":["Découvrez le pouvoir spécial dont vous avez besoin,","avec les cartes KMON."],"de":["Entdecke die besondere Kraft, die du brauchst,","mit KMON-Karten."],"pt":["Descubra o poder especial de que você precisa,","com as cartas KMON."]};
   const cardTagline=cardTaglines[language]||cardTaglines.ko;
@@ -3969,7 +3984,7 @@ function setLanguage(language) {
   }
 
   // 선택한 언어 기억
-  localStorage.setItem("kmon-language", language);
+  try { localStorage.setItem("kmon-language", language); } catch {}
 
   // 홈페이지 언어 설정
   document.documentElement.lang = language;
@@ -3977,9 +3992,7 @@ function setLanguage(language) {
   const playLabels = playCopy[language] || playCopy.en;
   ["play-game-title","play-desc","play-start"].forEach((id,i)=>{const el=document.getElementById(id);if(el)el.textContent=playLabels[i];});
 
-  // 버튼 글자 변경
-  languageButton.innerHTML =
-    languageNames[language] + ' <span aria-hidden="true">⌄</span>';
+  updateKmonToolbarLanguage(language);
 
   // 메뉴 닫기
   languageMenu.classList.remove("open");
@@ -4017,7 +4030,6 @@ document.addEventListener("click", (event) => {
 });
 
 // 저장된 언어 불러오기
-const savedLanguage = localStorage.getItem("kmon-language") || "en";
 setLanguage(savedLanguage);
 /* 입장 버튼 */
 const introScreen = document.getElementById("intro-screen");
