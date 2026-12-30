@@ -41,10 +41,10 @@ button{font-family:inherit;cursor:pointer}
 .character button:focus-visible{outline-offset:2px}
 .character .art{width:100%;aspect-ratio:1;overflow:hidden;background:#faf8f4}
 .character img{display:block;width:100%;height:100%;object-fit:cover}
-.character .name{display:block;min-width:0;min-height:27px;padding:4px 2px;font-size:clamp(11px,2.8vw,14px);font-weight:700;line-height:19px}
+.character .name{display:block;min-width:0;min-height:24px;padding:3px 2px;font-size:clamp(11px,2.8vw,14px);font-weight:700;line-height:18px}
 .character .name,.rank-name{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .character .name.long-name{font-size:clamp(9px,2.7vw,13px);letter-spacing:-.045em}
-.ranking{scroll-margin-top:12px;margin:0 0 15px;padding:9px 10px 10px;border:1px solid var(--line);border-radius:11px;background:#fff}
+.ranking{scroll-margin-top:12px;margin:0 0 15px;padding:9px 10px 6px;border:1px solid var(--line);border-radius:11px;background:#fff}
 .guide-open{min-height:44px;padding:8px;border:0;background:none;color:var(--blue);font-size:13px;font-weight:700}
 .guide-open:hover{text-decoration:underline;text-underline-offset:3px}
 .guide-dialog{max-height:85vh;overflow:auto}
@@ -61,8 +61,8 @@ button{font-family:inherit;cursor:pointer}
 .rank-status{margin:5px 0 0;font-size:11px;font-weight:400}
 .ranking ol{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:0;margin:8px 0 0;gap:6px;list-style:none}
 .ranking li{display:flex;align-items:center;gap:5px;padding:6px;background:#f7f2e9;border:1px solid var(--line);border-radius:7px;color:var(--blue);font-size:13px}
-.ranking li.rank-entry{position:relative;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:repeat(3,auto);align-content:center;justify-items:center;gap:2px;text-align:center;padding:10px 3px}
-.rank-entry .rank{position:absolute;inset-block-start:10px;inset-inline-start:3px;font-size:10px;padding:0}
+.ranking li.rank-entry{position:relative;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:repeat(3,auto);align-content:center;justify-items:center;gap:2px;text-align:center;padding:8px 3px}
+.rank-entry .rank{position:absolute;inset-block-start:8px;inset-inline-start:3px;font-size:10px;padding:0}
 .rank-entry img{display:block;width:clamp(38px,11vw,44px);height:auto;aspect-ratio:1;margin-bottom:2px;border-radius:5px;object-fit:cover}
 .rank-name,.rank-total{min-width:0;max-width:100%}
 .rank-name{font-size:13px;font-weight:600}
