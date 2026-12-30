@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Kmon 캐릭터 투표</title>
+<style>
+:root{font-family:Arial,"Noto Sans KR",sans-serif;color:#5276A5;background:#F7F2E9;--blue:#5276A5;--orange:#E58A32;--line:#e5dccd;--ink:#202b4b}
+*{box-sizing:border-box}
+body{margin:0;background:#F7F2E9;padding:16px 16px calc(24px + env(safe-area-inset-bottom));line-height:1.4}
+button,a{-webkit-tap-highlight-color:transparent}
+button{font-family:inherit;cursor:pointer}
+[hidden]{display:none!important}
+.wrap{max-width:560px;margin:auto}
+.top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.back{display:inline-flex;gap:6px;align-items:center;padding:9px 12px;border:2px solid var(--orange);border-radius:9px;background:#fff;color:var(--blue);text-decoration:none;font-size:13px;font-weight:700}
+.brand{font-size:13px;font-weight:800;white-space:nowrap}
+.hero{text-align:center;margin:24px 0 16px}
+.hero h1{margin:0;color:var(--orange);font-size:clamp(29px,7vw,43px);letter-spacing:-1px;line-height:1.04}
+.hero h2{margin:7px 0;font-size:clamp(16px,4vw,22px);color:#202B4B}
+.hero p{margin:4px 0 0;color:#596d86;font-size:13px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:20px;padding:16px;box-shadow:0 5px 16px #3b315108}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-bottom:14px;text-align:center}
+.stat{padding:4px 3px;border-right:1px solid var(--line);min-width:0}
+.stat:last-child{border:0}
+.stat span{display:block;font-size:11px;line-height:1.25;font-weight:700;overflow-wrap:anywhere}
+.stat strong{display:block;font-size:clamp(19px,5vw,27px);color:#737D91;font-variant-numeric:tabular-nums;margin-top:3px}
+.board{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
+.new{width:100%;background:var(--orange);border:0;color:#fff;border-radius:10px;min-height:45px;padding:10px;font-weight:700;font-size:14px}
+.note{text-align:center;font-size:11px;color:#64758a;margin:12px 8px 0}
+:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+.hero h1{font-weight:800}
+.vote-panel{margin-top:16px}
+.stat strong{line-height:1.15}
+.stat .deadline{font-size:clamp(13px,3.2vw,18px);color:var(--ink)}
+.kp-value{display:flex!important;align-items:center;justify-content:center;gap:5px}
+.kp-icon{height:24px;width:24px;flex:none;vertical-align:middle}
+.section-heading{margin:0 0 9px;font-size:17px;color:var(--ink)}
+.board{gap:8px}
+.character{min-width:0}
+.character button{display:grid;grid-template-rows:auto auto;width:100%;padding:0;min-height:44px;overflow:hidden;border:1px solid #385b86;border-radius:9px;background:var(--blue);color:#fff;text-align:center}
+.character button:hover{outline:2px solid var(--orange);outline-offset:2px}
+.character button:focus-visible{outline-offset:2px}
+.character .art{width:100%;aspect-ratio:1;overflow:hidden;background:#faf8f4}
+.character img{display:block;width:100%;height:100%;object-fit:cover}
+.character .name{display:grid;place-items:center;min-height:31px;padding:5px 2px;font-size:clamp(11px,2.8vw,14px);font-weight:700;word-break:keep-all;overflow-wrap:anywhere;line-height:1.2}
+.ranking{scroll-margin-top:12px;margin:0 0 15px;padding:9px 10px 10px;border:1px solid var(--line);border-radius:11px;background:#fff}
+.guide-open{min-height:44px;padding:8px;border:0;background:none;color:var(--blue);font-size:13px;font-weight:700}
+.guide-open:hover{text-decoration:underline;text-underline-offset:3px}
+.guide-dialog{max-height:85vh;overflow:auto}
+.guide-dialog h2{margin:0 0 14px;color:var(--blue);font-size:20px}
+.guide-dialog h3{margin:0 0 4px;color:var(--blue);font-size:15px}
+.guide-dialog .guide-section{margin:0 0 14px}
+.guide-dialog p{margin:0;color:#555;font-size:13px;line-height:1.6}
+.guide-dialog .guide-note{margin:0 0 13px;padding-top:9px;border-top:1px solid var(--line);font-size:12px}
+.rank-switch{display:flex;gap:4px;flex-wrap:wrap}
+.rank-switch button{padding:5px 7px;border:1px solid var(--line);border-radius:6px;background:#fff;color:var(--blue);font-size:11px;font-weight:700}
+.rank-switch button[aria-pressed="true"]{color:#fff;background:var(--blue);border-color:var(--blue)}
+.rank-title{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.rank-title h2{font-size:16px;margin:0;color:var(--ink)}
+.rank-status{margin:5px 0 0;font-size:11px;font-weight:400}
+.ranking ol{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:0;margin:8px 0 0;gap:6px;list-style:none}
+.ranking li{display:flex;align-items:center;gap:5px;padding:6px;background:#f7f2e9;border:1px solid var(--line);border-radius:7px;color:var(--blue);font-size:13px}
+.rank{font-size:12px;font-weight:700;padding:0 2px}
+.rank-empty{font-weight:400}
+.vote-dialog{width:min(90%,420px);border:0;border-radius:20px;padding:20px;background:#fff;color:var(--blue)}
+.vote-dialog::backdrop{background:#0006}
+.dialog-head{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.dialog-head img{width:64px;height:64px;border-radius:9px;object-fit:cover;border:1px solid var(--line)}
+.dialog-head h2{margin:0;color:var(--ink);font-size:20px}
+.dialog-head p{margin:3px 0 0;font-size:13px}
+.dialog-body label{display:block;font-size:14px;font-weight:700;margin:0 0 6px}
+.dialog-body input{width:100%;min-height:43px;border:1px solid var(--line);border-radius:9px;padding:8px 10px;color:var(--ink);background:#fff;font:inherit}
+.dialog-body .explain{font-size:13px;margin:10px 0;line-height:1.5}
+.dialog-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.dialog-actions .back{justify-content:center}
+.new:disabled{opacity:.55;cursor:default}
+@media(max-width:360px){body{padding:12px}.panel{padding:12px}.board{gap:6px}.hero{margin-top:18px}.top .brand{font-size:11px}.back{font-size:12px;padding:8px}}
+</style>
+</head>
+<body>
+<main class="wrap" id="vote-view">
+  <div class="top">
+    <a class="back" href="./attendance-test.html?v=20261230-vote">← 출석으로 돌아가기</a>
+    <button type="button" class="brand guide-open" id="guide-open" aria-haspopup="dialog" aria-controls="vote-guide">안내</button>
+  </div>
+  <header class="hero">
+    <h1>KMON VOTE</h1>
+    <h2>캐릭터 투표</h2>
+    <p>응원할 캐릭터를 골라 주세요.</p>
+  </header>
+  <section class="panel vote-panel" aria-labelledby="choices">
+    <div class="stats">
+      <div class="stat"><span>내 KP</span><strong class="kp-value"><svg class="kp-icon" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 3L58 18V46L32 61L6 46V18Z" fill="#E58A32"/><text x="32" y="45" text-anchor="middle" font-size="38" font-weight="bold" fill="white">K</text></svg> <span id="kp-balance">—</span></strong></div>
+      <div class="stat"><span>마감 (UTC)</span><strong class="deadline">월요일 00:00</strong></div>
+      <div class="stat"><span>1표</span><strong>1 KP</strong></div>
+    </div>
+    <section class="ranking" id="rankings" aria-labelledby="ranking-title">
+      <div class="rank-title">
+        <h2 id="ranking-title">투표 순위</h2>
+        <div class="rank-switch" aria-label="순위 기간">
+          <button type="button" data-ranking="current" aria-pressed="true" aria-controls="current-ranking">이번 주</button>
+          <button type="button" data-ranking="previous" aria-pressed="false" aria-controls="previous-ranking">지난주 TOP 3</button>
+        </div>
+      </div>
+      <div id="current-ranking">
+        <ol aria-label="이번 주 1위부터 3위">
+          <li><span class="rank" aria-hidden="true">1</span><span class="rank-empty">—</span></li>
+          <li><span class="rank" aria-hidden="true">2</span><span class="rank-empty">—</span></li>
+          <li><span class="rank" aria-hidden="true">3</span><span class="rank-empty">—</span></li>
+        </ol>
+        <p class="rank-status">이번 주 득표는 집계 후 표시돼요.</p>
+      </div>
+      <div id="previous-ranking" hidden>
+        <ol aria-label="지난주 1위부터 3위">
+          <li><span class="rank" aria-hidden="true">1</span><span class="rank-empty">—</span></li>
+          <li><span class="rank" aria-hidden="true">2</span><span class="rank-empty">—</span></li>
+          <li><span class="rank" aria-hidden="true">3</span><span class="rank-empty">—</span></li>
+        </ol>
+        <p class="rank-status">지난주 결과는 집계 후 표시돼요.</p>
+      </div>
+    </section>
+    <h2 class="section-heading" id="choices">이번 주 투표</h2>
+    <p class="rank-status" id="vote-status" role="status"></p>
+    <div class="board" id="characters"></div>
+  </section>
+</main>
+<dialog class="vote-dialog guide-dialog" id="vote-guide" aria-labelledby="guide-title">
+  <h2 id="guide-title">캐릭터 투표 안내</h2>
+  <section class="guide-section" aria-labelledby="guide-how">
+    <h3 id="guide-how">투표 방법</h3>
+    <p>응원할 캐릭터를 선택하고 표 수를 입력하세요. 1 KP로 1표를 보낼 수 있으며, 투표를 확정하면 사용한 KP가 잔액에서 차감됩니다.</p>
+  </section>
+  <section class="guide-section" aria-labelledby="guide-rank">
+    <h3 id="guide-rank">순위 집계</h3>
+    <p>이번 주에 확정된 표를 캐릭터별로 합산해 득표가 많은 순서대로 표시합니다. 득표 수가 같으면 공동 순위입니다.</p>
+  </section>
+  <section class="guide-section" aria-labelledby="guide-close-time">
+    <h3 id="guide-close-time">주간 마감</h3>
+    <p>매주 월요일 00:00 UTC에 마감합니다. 확정 순위는 ‘지난주 TOP 3’에서 확인할 수 있고, 사용하지 않은 KP는 다음 주에도 사용할 수 있습니다.</p>
+  </section>
+  
+  <form method="dialog"><button class="new" type="submit" autofocus>확인</button></form>
+</dialog>
+<dialog class="vote-dialog" id="ballot" aria-labelledby="dialog-title">
+  <div class="dialog-head">
+    <img id="dialog-art" width="74" height="74" alt="">
+    <div><h2 id="dialog-title"></h2><p>1 KP = 1표</p></div>
+  </div>
+  <form method="dialog" class="dialog-body">
+    <label for="quantity">투표할 표 수</label>
+    <input type="number" inputmode="numeric" min="1" step="1" id="quantity" placeholder="예: 10">
+    <p class="explain" id="vote-cost" aria-live="polite"></p>
+    <div class="dialog-actions">
+      <button class="back" type="submit" id="vote-cancel" value="cancel" formnovalidate>닫기</button>
+      <button class="new" type="button" id="vote-confirm" disabled>투표 확정</button>
+    </div>
+  </form>
+</dialog>
+<script>
+const voteCharacters = [{"id":"sero","ko":"세로","en":"Sero","image":"testnet-media/thumb-sero_thumbnail_1-256.webp"},{"id":"chesy","ko":"체시","en":"Chesy","image":"testnet-media/thumb-chesy_thumbnail_1-256.webp"},{"id":"chery","ko":"체리","en":"Chery","image":"testnet-media/thumb-chery_thumbnail_1-256.webp"},{"id":"chemi","ko":"체미","en":"Chemi","image":"testnet-media/thumb-chemi_thumbnail_1-256.webp"},{"id":"dumboo","ko":"덤부","en":"Dumboo","image":"testnet-media/thumb-dumboo_thumbnail_1-256.webp"},{"id":"ddboaq","ko":"뚱보아귀","en":"Hungry Monster","image":"testnet-media/thumb-ddboaq_thumbnail_1-256.webp"},{"id":"water_ghost","ko":"물귀신","en":"Water Ghost","image":"testnet-media/thumb-water_ghost_thumbnail_1-256.webp"},{"id":"dong_girl","ko":"동녀","en":"Ghost of a Little Girl","image":"testnet-media/thumb-dong_girl_thumbnail_1-256.webp"},{"id":"egg","ko":"달걀귀신","en":"Egg Ghost","image":"testnet-media/thumb-egg_1_updated-256.webp"},{"id":"bbeaq","ko":"빼빼아귀","en":"Skinny Hungry Monster","image":"testnet-media/thumb-bbeaq_thumbnail_1-256.webp"},{"id":"dong_boy","ko":"동자","en":"Ghost of a Little Boy","image":"testnet-media/thumb-dong_boy_thumbnail_1-256.webp"},{"id":"geuseundae","ko":"그슨대","en":"Geusundae","image":"testnet-media/thumb-geuseundae_thumbnail_1-256.webp"},{"id":"dokkaebi","ko":"도깨비","en":"Dokkaebi","image":"testnet-media/thumb-dokkaebi_thumbnail_1-256.webp"},{"id":"gumiho","ko":"구미호","en":"Gumiho","image":"testnet-media/thumb-gumiho_thumbnail_1-256.webp"},{"id":"jiangshi","ko":"강시","en":"Jiangshi","image":"testnet-media/thumb-Jiangshi_thumbnail_1-256.webp"},{"id":"dracula","ko":"드라큘라","en":"Dracula","image":"testnet-media/thumb-dracula_thumbnail_1-256.webp"},{"id":"frankenstein","ko":"프랑켄슈타인","en":"Frankenstein","image":"testnet-media/thumb-frankenstein_thumbnail_1-256.webp"},{"id":"oni","ko":"오니","en":"Oni","image":"testnet-media/thumb-oni_thumbnail_1-256.webp"}];
+const $ = id => document.getElementById(id);
+const ballot = $("ballot");
+const quantity = $("quantity");
+const confirm = $("vote-confirm");
+const voteCost = $("vote-cost");
+const voteStatus = $("vote-status");
+const token = sessionStorage.getItem("pi_access_token");
+const voteEndpoint = "https://kmon-points-testnet.jamieahn72.workers.dev/vote";
+const locale = new Intl.NumberFormat("ko-KR");
+const charactersById = new Map(voteCharacters.map(character => [character.id, character]));
+let overview;
+let selected;
+let pending;
+let submitting = false;
+
+$("guide-open").addEventListener("click", () => $("vote-guide").showModal());
+const rankingButtons = document.querySelectorAll("[data-ranking]");
+for (const button of rankingButtons) {
+  button.addEventListener("click", () => {
+    for (const option of rankingButtons) {
+      const active = option === button;
+      option.setAttribute("aria-pressed", String(active));
+      $(option.getAttribute("aria-controls")).hidden = !active;
+    }
+  });
+}
+
+function renderRanking(id, entries) {
+  const wrapper = $(id);
+  const list = wrapper.querySelector("ol");
+  list.replaceChildren();
+  let rank = 0;
+  entries.forEach((row, index) => {
+    if (row.votes !== entries[index - 1]?.votes) rank = index + 1;
+    const character = charactersById.get(row.character_id);
+    if (!character || rank > 3) return;
+    const item = document.createElement("li");
+    const position = document.createElement("span");
+    position.className = "rank";
+    position.textContent = rank + "위";
+    const total = document.createElement("span");
+    total.textContent = character.ko + " · " + locale.format(row.votes) + "표";
+    item.append(position, total);
+    list.append(item);
+  });
+  wrapper.querySelector(".rank-status").textContent = list.children.length ? "" : "집계된 표가 없어요.";
+}
+
+function render(data) {
+  overview = data;
+  $("kp-balance").textContent = data.balance === null ? "—" : locale.format(data.balance);
+  renderRanking("current-ranking", data.current);
+  renderRanking("previous-ranking", data.previous);
+  voteStatus.textContent = data.balance === null ? "투표하려면 출석 화면에서 Pi 계정으로 로그인하세요." : "";
+}
+
+async function fetchVote(options = {}) {
+  const headers = token ? { Authorization: "Bearer " + token } : {};
+  if (options.body) headers["Content-Type"] = "application/json";
+  const response = await fetch(voteEndpoint, { ...options, headers, cache: "no-store" });
+  const body = await response.json();
+  if (!response.ok) {
+    const error = new Error(body.error);
+    error.status = response.status;
+    throw error;
+  }
+  if (body.network !== "testnet") throw new Error("invalid_network");
+  return body;
+}
+
+function pendingKey() {
+  return "kmon_testnet_pending_vote:" + overview.account_id;
+}
+
+async function loadVoting() {
+  try {
+    render(await fetchVote());
+    if (overview.account_id) {
+      pending = JSON.parse(sessionStorage.getItem(pendingKey()));
+    }
+    if (pending) voteStatus.textContent = "확인되지 않은 투표가 있어요. 카드를 눌러 그 투표부터 다시 확인하세요.";
+  } catch (error) {
+    voteStatus.textContent = error.status === 401
+      ? "출석 화면에서 다시 로그인하세요."
+      : "투표 정보를 불러오지 못했어요. 잠시 뒤 새로고침해 주세요.";
+  }
+}
+
+function showBallot(character) {
+  if (!overview?.account_id) {
+    voteStatus.textContent = "투표하려면 출석 화면에서 Pi 계정으로 로그인하세요.";
+    return;
+  }
+  selected = pending ? charactersById.get(pending.character_id) : character;
+  $("dialog-title").textContent = selected.ko + "에게 투표";
+  $("dialog-art").src = selected.image;
+  quantity.max = overview.balance;
+  quantity.value = pending ? pending.votes : "";
+  quantity.readOnly = Boolean(pending);
+  updateCost();
+  ballot.showModal();
+}
+
+const displayRoster = [...voteCharacters];
+for (let last = displayRoster.length - 1; last > 0; last--) {
+  const pick = Math.floor(Math.random() * (last + 1));
+  [displayRoster[last], displayRoster[pick]] = [displayRoster[pick], displayRoster[last]];
+}
+for (const character of displayRoster) {
+  const card = document.createElement("article");
+  card.className = "character";
+  const art = document.createElement("div");
+  art.className = "art";
+  const img = new Image();
+  img.src = character.image;
+  img.alt = "";
+  img.loading = "lazy";
+  img.decoding = "async";
+  art.append(img);
+  const button = document.createElement("button");
+  button.type = "button";
+  button.setAttribute("aria-label", character.ko + "에게 투표");
+  const name = document.createElement("span");
+  name.className = "name";
+  name.textContent = character.ko;
+  button.append(art, name);
+  button.addEventListener("click", () => showBallot(character));
+  card.append(button);
+  $("characters").append(card);
+}
+
+function updateCost() {
+  const count = quantity.valueAsNumber;
+  const valid = Number.isSafeInteger(count) && count > 0 && count <= overview.balance;
+  confirm.disabled = submitting || (!pending && !valid);
+  confirm.textContent = pending ? "다시 확인" : "투표 확정";
+  voteCost.textContent = pending ? "이전에 확정한 요청의 처리 결과를 다시 확인합니다."
+    : valid ? locale.format(count) + " KP 사용 · 투표 후 " + locale.format(overview.balance - count) + " KP"
+    : "보유 " + locale.format(overview.balance) + " KP";
+}
+
+quantity.addEventListener("input", updateCost);
+ballot.addEventListener("cancel", event => {
+  if (submitting) event.preventDefault();
+});
+confirm.addEventListener("click", async () => {
+  if (submitting || confirm.disabled) return;
+  if (!pending) {
+    pending = {
+      request_id: crypto.randomUUID(),
+      character_id: selected.id,
+      votes: quantity.valueAsNumber,
+      week_start: overview.week_start
+    };
+    sessionStorage.setItem(pendingKey(), JSON.stringify(pending));
+  }
+  submitting = true;
+  quantity.readOnly = true;
+  $("vote-cancel").disabled = true;
+  confirm.disabled = true;
+  voteCost.textContent = "투표를 확인하고 있어요.";
+  try {
+    const data = await fetchVote({ method: "POST", body: JSON.stringify(pending) });
+    sessionStorage.removeItem(pendingKey());
+    const name = charactersById.get(pending.character_id).ko;
+    const sent = pending.votes;
+    pending = null;
+    render(data);
+    voteStatus.textContent = name + "에게 " + locale.format(sent) + "표를 보냈어요.";
+    ballot.close();
+  } catch (error) {
+    if (error.status === 409 || error.status === 400) {
+      sessionStorage.removeItem(pendingKey());
+      pending = null;
+      ballot.close();
+      await loadVoting();
+      voteStatus.textContent = error.message === "round_closed" ? "투표 기간이 바뀌었어요. 새 회차에 투표해 주세요."
+        : error.message === "insufficient_kp" ? "KP가 부족해요." : "투표 요청을 다시 확인해 주세요.";
+    } else {
+      voteCost.textContent = error.status === 401 ? "출석 화면에서 다시 로그인한 뒤 투표 상태를 확인하세요."
+        : "처리 여부를 확인하지 못했어요. ‘다시 확인’을 누르면 같은 요청을 확인해요.";
+      confirm.textContent = "다시 확인";
+    }
+  } finally {
+    submitting = false;
+    $("vote-cancel").disabled = false;
+    if (ballot.open) confirm.disabled = false;
+  }
+});
+
+loadVoting();
+</script>
+</body>
+</html>
