@@ -195,16 +195,17 @@ const voteNames = {
   "de": {"sero":"Sero","chesy":"Chesy","chery":"Chery","chemi":"Chemi","dumboo":"Dumboo","ddboaq":"Hungriges Monster","water_ghost":"Wassergeist","dong_girl":"Dongnyeo","egg":"Eiergeist","bbeaq":"Dünnes hungriges Monster","dong_boy":"Dongja","geuseundae":"Geusundae","dokkaebi":"Dokkaebi","gumiho":"Gumiho","jiangshi":"Jiangshi","dracula":"Dracula","frankenstein":"Frankenstein","oni":"Oni"},
   "pt": {"sero":"Sero","chesy":"Chesy","chery":"Chery","chemi":"Chemi","dumboo":"Dumboo","ddboaq":"Monstro faminto","water_ghost":"Fantasma da água","dong_girl":"Dongnyeo","egg":"Fantasma ovo","bbeaq":"Monstro faminto magro","dong_boy":"Dongja","geuseundae":"Geusundae","dokkaebi":"Dokkaebi","gumiho":"Gumiho","jiangshi":"Jiangshi","dracula":"Drácula","frankenstein":"Frankenstein","oni":"Oni"}
 };
+const monsterVoteNames = { bbeaq: "S·K Monster", ddboaq: "H Monster" };
 const shortVoteNames = {
-  en: { dong_boy: "Boy Ghost", dong_girl: "Girl Ghost", bbeaq: "Bbaebbae", ddboaq: "Ttungbo" },
+  en: { dong_boy: "Boy Ghost", dong_girl: "Girl Ghost", ...monsterVoteNames },
   zh: { ddboaq: "胖饿鬼" },
   ja: { ddboaq: "大食い餓鬼", bbeaq: "やせ餓鬼", frankenstein: "フランケン" },
   vi: { ddboaq: "Quái Đói", bbeaq: "Quái Gầy", gumiho: "Hồ Ly" },
   id: { ddboaq: "Si Rakus", bbeaq: "Si Kurus", gumiho: "Gumiho" },
-  es: { ddboaq: "Ttungbo", bbeaq: "Bbaebbae", water_ghost: "Espectro", egg: "Huevo" },
-  fr: { ddboaq: "Ttungbo", bbeaq: "Bbaebbae", water_ghost: "Esprit d’eau", egg: "Œuf fantôme" },
-  de: { ddboaq: "Ttungbo", bbeaq: "Bbaebbae" },
-  pt: { ddboaq: "Ttungbo", bbeaq: "Bbaebbae", water_ghost: "Fantasma", egg: "Ovo Fantasma" }
+  es: { ...monsterVoteNames, water_ghost: "Espectro", egg: "Huevo" },
+  fr: { ...monsterVoteNames, water_ghost: "Esprit d’eau", egg: "Œuf fantôme" },
+  de: { ...monsterVoteNames },
+  pt: { ...monsterVoteNames, water_ghost: "Fantasma", egg: "Ovo Fantasma" }
 };
 const preferredLanguage = localStorage.getItem("kmon-language");
 const language = Object.hasOwn(voteCopy, preferredLanguage) ? preferredLanguage : "en";
