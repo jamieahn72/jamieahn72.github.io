@@ -6,65 +6,121 @@
 <meta name="robots" content="noindex,nofollow">
 <title>Kmon 캐릭터 투표</title>
 <style>
-:root{font-family:Arial,"Noto Sans KR",sans-serif;color:#173453;background:#f7f2e9;--blue:#305681;--orange:#a64e13;--border:#e4d9c6}
+:root {
+  font-family:Arial,"Noto Sans KR",sans-serif;
+  color:#5276A5;
+  background:#F7F2E9;
+  --paper:#F7F2E9;
+  --panel:#fff;
+  --line:#E5DCCD;
+  --blue:#5276A5;
+  --orange:#E58A32;
+  --ink:#202B4B;
+}
 *{box-sizing:border-box}
-body{margin:0}
-main{max-width:760px;padding:20px clamp(16px,4vw,32px) 54px;margin:auto}
-a{color:var(--blue);font-weight:700;text-decoration:none}
-a:hover{text-decoration:underline}
-a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #5276a5;outline-offset:3px}
-header{padding:25px 0 18px}
+body{margin:0;padding:16px;line-height:1.4}
+main{max-width:520px;margin:auto;padding-bottom:24px}
+#back {
+  display:inline-flex;
+  align-items:center;
+  min-height:40px;
+  padding:8px 15px;
+  border:2px solid var(--orange);
+  border-radius:9px;
+  background:var(--panel);
+  color:var(--blue);
+  font-size:13px;
+  font-weight:700;
+  text-decoration:none;
+}
+#back:hover{background:#FBF0E1}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+header{text-align:center;padding:12px 0 14px}
 h1,h2,p{margin:0}
-h1{font-size:clamp(32px,6vw,48px);letter-spacing:-.035em;color:#173453;margin-bottom:10px}
-h2{font-size:21px}
-p{line-height:1.55}
-.notice{color:#5e4a31;font-size:14px}
-.bar{display:grid;grid-template-columns:1fr 1fr;background:#fffaf2;border:1px solid var(--border);border-radius:14px;padding:14px 16px;margin:0 0 22px;gap:14px}
-.bar strong{display:block;margin-top:6px;font-size:18px;color:var(--orange)}
-.bar span{font-size:14px;color:var(--blue)}
-section{margin-top:22px;scroll-margin-top:16px}
-.rank-title{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
-#rank-kind{font-size:13px;color:var(--blue)}
-#ranking{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:7px}
-#ranking li{border:1px solid var(--border);background:#fffdf8;border-radius:10px;padding:9px 12px;display:grid;grid-template-columns:auto auto 1fr auto;align-items:center;gap:9px;font-size:14px}
-#ranking li.empty{display:block}
-#ranking img{width:38px;height:38px;object-fit:cover;border-radius:8px;background:#eee4d3}
-.rank-number,.votes{color:var(--orange);font-weight:700}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;margin-top:12px}
-.character{min-width:0;background:#fffdf8;border:1px solid var(--border);overflow:hidden;border-radius:13px}
-.character>img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;background:#ede5d7}
-.card-body{padding:11px;display:grid;gap:8px}
-.card-name{font-weight:700;word-break:keep-all;min-height:1.25em}
-button{font:inherit;cursor:pointer}
-.vote-button,.confirm{background:#a64e13;color:#fff;border:0;border-radius:8px;padding:9px 12px;font-weight:700;min-height:42px}
-button:disabled{cursor:default;opacity:.56}
-.cancel{border:1px solid var(--border);border-radius:8px;color:var(--blue);background:#fff;padding:9px 12px;font-weight:700;min-height:42px}
-dialog{width:min(420px,calc(100% - 32px));border:1px solid var(--border);border-radius:16px;color:#173453;background:#fffaf2;padding:18px}
-dialog::backdrop{background:#16293980}
+h1 {
+  margin:2px 0 8px;
+  color:var(--orange);
+  font-size:clamp(28px,8.5vw,40px);
+  font-weight:700;
+  line-height:1.2;
+  letter-spacing:-.6px;
+  word-break:keep-all;
+}
+h2{font-size:18px;line-height:1.3;letter-spacing:-.35px;color:var(--blue)}
+.notice{color:var(--blue);font-size:13px;line-height:1.55;word-break:keep-all}
+.panel{border:1px solid var(--line);border-radius:22px;background:var(--panel)}
+.bar{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);text-align:center;padding:12px 8px;font-size:13px}
+.bar>div{padding:0 6px}
+.bar>div+div{border-left:1px solid var(--line)}
+.bar strong{display:block;margin-top:5px;font-size:17px;color:var(--blue);line-height:1.2}
+#balance{font-size:20px}
+#deadline-label{font-size:12px}
+.rank-panel{margin-top:10px;padding:14px 16px 9px}
+.rank-title{display:flex;justify-content:space-between;align-items:center;gap:8px}
+#rank-kind{font-size:12px;flex-shrink:0}
+#ranking{list-style:none;padding:0;margin:5px 0 0}
+#ranking li{display:grid;grid-template-columns:auto auto minmax(0,1fr) auto;align-items:center;gap:9px;padding:6px 0;font-size:13px}
+#ranking li+li{border-top:1px solid var(--line)}
+#ranking li.empty{display:block;padding:10px 0}
+#ranking img{width:32px;height:32px;object-fit:cover;border-radius:7px;background:var(--paper)}
+.rank-number,.votes{font-weight:700}
+.rank-number{display:grid;place-items:center;width:23px;height:23px;border-radius:50%;background:#FBF0E1;color:var(--ink)}
+.choices{margin-top:18px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:9px}
+.character {
+  display:flex;
+  flex-direction:column;
+  min-width:0;
+  padding:7px;
+  border:1px solid var(--line);
+  border-radius:10px;
+  background:var(--panel);
+  text-align:center;
+}
+.character>img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:8px;background:var(--paper)}
+.card-body{display:flex;flex-direction:column;flex:1;gap:3px;padding-top:6px}
+.card-name{font-size:13px;font-weight:700;overflow-wrap:anywhere;word-break:keep-all}
+.card-body .notice{flex:1;font-size:12px}
+button{font:inherit;font-weight:700;cursor:pointer}
+.vote-button,.confirm {
+  border:0;
+  border-radius:9px;
+  background:var(--orange);
+  color:var(--ink);
+  padding:7px 10px;
+  font-size:13px;
+  min-height:36px;
+}
+.vote-button:hover,.confirm:hover{box-shadow:inset 0 0 0 2px var(--blue)}
+button:disabled{cursor:default;opacity:.55}
+.cancel{border:1px solid var(--line);border-radius:9px;color:var(--blue);background:var(--panel);padding:10px 14px}
+dialog{width:min(90%,420px);border:0;border-radius:20px;padding:22px;color:var(--blue);background:var(--panel)}
+dialog::backdrop{background:#0006}
 form{display:grid;gap:12px}
-label{font-weight:700}
-input{min-width:0;width:100%;border:1px solid #bba98d;border-radius:8px;padding:10px;color:#173453;background:#fff;font:inherit}
+label{font-size:14px;font-weight:700}
+input{min-width:0;width:100%;border:1px solid var(--line);border-radius:9px;padding:10px;color:var(--ink);background:var(--paper);font:inherit}
 .actions{display:flex;justify-content:flex-end;gap:8px}
-#feedback:not(:empty){background:#e9eff8;padding:9px 12px;border-radius:8px;margin-top:12px}
-@media(min-width:650px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.actions .confirm{min-height:42px;padding:10px 14px}
+#feedback:not(:empty){background:#fff;padding:10px 12px;border-radius:10px;margin-top:9px;border:1px solid var(--line);font-size:13px}
+@media(max-width:359px){body{padding:12px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 </head>
 <body>
 <main>
-<a id="back" href="./attendance-test.html?v=kp-vote-1">← 출석으로 돌아가기</a>
+<a id="back" href="./attendance-test.html?v=kp-vote-2">← 출석으로 돌아가기</a>
 <header>
 <h1 id="title">Kmon 캐릭터 투표</h1>
-<p class="notice" id="notice">테스트 미리보기 · 이 브라우저의 체험용 KP로 투표해 볼 수 있어요.</p>
+<p class="notice" id="notice">투표 체험용 KP예요. 계정에 적립되지 않아요.</p>
 </header>
-<div class="bar">
+<div class="panel bar">
 <div><span id="balance-label">체험용 KP</span><strong id="balance">1,000 KP</strong></div>
 <div><span id="deadline-label">이번 주 마감 · 한국시간</span><strong id="deadline"></strong></div>
 </div>
-<section aria-labelledby="ranking-title">
+<section class="panel rank-panel" aria-labelledby="ranking-title">
 <div class="rank-title"><h2 id="ranking-title">지난주 TOP 3</h2><span id="rank-kind"></span></div>
 <ol id="ranking"></ol>
 </section>
-<section aria-labelledby="grid-title">
+<section class="choices" aria-labelledby="grid-title">
 <h2 id="grid-title">이번 주 투표</h2>
 <p id="feedback" role="status"></p>
 <div class="grid" id="characters"></div>
@@ -204,7 +260,7 @@ document.documentElement.lang = tr("ko", "en");
 const labels = {
   back: tr("← 출석으로 돌아가기", "← Back to check-in"),
   title: tr("Kmon 캐릭터 투표", "Kmon Character Vote"),
-  notice: tr("체험용 KP와 투표 기록은 이 탭에만 저장돼요.", "Test preview · Demo KP and votes stay in this tab."),
+  notice: tr("투표 체험용 KP예요. 계정에 적립되지 않아요.", "Demo KP for trying the vote. No KP is added to your account."),
   "balance-label": tr("체험용 KP", "Demo KP"),
   "deadline-label": tr("이번 주 마감 · 한국시간", "Weekly deadline · Korea time"),
   "ranking-title": tr("지난주 TOP 3", "Last week’s top 3"),
