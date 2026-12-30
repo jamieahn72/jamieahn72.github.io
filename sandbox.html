@@ -3311,6 +3311,7 @@ document.addEventListener("click", event => {
   const link = event.target.closest?.('a[href^="#"]');
   if (link && kmonIsList(kmonRenderedHash)) kmonLastScroll = window.scrollY;
 }, true);
+let kmonSmoothCollection = false;
 function updatePage() {
   const hash = window.location.hash;
   const previousHash = kmonRenderedHash;
@@ -3387,6 +3388,8 @@ function updatePage() {
   const isIndexPage = hash === "#monster-index";
   const cardGroup = hash.match(/^#card-collection-([a-z]+)$/)?.[1];
   const isCardCollection = hash === "#card-collection" || Boolean(cardGroup);
+  const scrollCollection = hash === "#card-collection" && kmonSmoothCollection;
+  kmonSmoothCollection = false;
   const isEpisodeList = hash === "#episodes";
   const episodes = document.getElementById("videos");
   const episodeList = document.getElementById("episode-list-page");
@@ -3435,7 +3438,14 @@ function updatePage() {
   document.getElementById("page-footer").style.display = (isDetailPage || isIndexPage || isCardCollection) ? "none" : "block";
   document.getElementById("bottom-nav").style.display = (isDetailPage || isIndexPage || isCardCollection) ? "none" : "grid";
   if (isIndexPage) renderMonsterIndex(monsterIndexPage);
-  if (isCardCollection && window.kmonCardsReady) renderKmonCollection();
+  if (isCardCollection && window.kmonCardsReady) {
+    renderKmonCollection();
+    if (scrollCollection) kmonLoadCollectionLead();
+    else if (cardGroup) {
+      document.getElementById(cardGroup + "-card-group")?.querySelectorAll("img")
+        .forEach(image => { image.fetchPriority = "high"; });
+    }
+  }
   kmonActiveDetail = selectedPage ? document.getElementById(selectedPage) : null;
   if (selectedPage) {
     const galleryId = selectedPage.replace(/-detail$/, "-gallery");
@@ -3444,7 +3454,12 @@ function updatePage() {
       kmonGalleries.delete(galleryId);
       loadGallery();
     }
-    if (window.kmonCardsReady) renderKmonRelatedPreviews(kmonActiveDetail);
+    if (window.kmonCardsReady) {
+      const detail = kmonActiveDetail;
+      requestAnimationFrame(() => requestAnimationFrame(() => {
+        if (kmonActiveDetail === detail) renderKmonRelatedPreviews(detail);
+      }));
+    }
   }
   if (changed && kmonIsList(hash) && kmonListScroll.has(hash)) {
     const position = kmonListScroll.get(hash);
@@ -3461,7 +3476,11 @@ function updatePage() {
       if (section) section.scrollIntoView({block:"start",behavior:"instant"});
     });
   } else {
-    window.scrollTo({top:0,left:0,behavior:"instant"});
+    window.scrollTo({
+      top: 0, left: 0,
+      behavior: scrollCollection && !matchMedia("(prefers-reduced-motion: reduce)").matches
+        ? "smooth" : "instant"
+    });
   }
 }
 window.addEventListener("hashchange",updatePage);
@@ -4235,6 +4254,13 @@ function renderKmonCollection() {
  renderKmonCollectionNavigation();
 }
 
+function kmonLoadCollectionLead() {
+  const lead = document.getElementById("kmon-collection-cards").firstElementChild;
+  lead?.querySelectorAll(".kmon-card-grid img").forEach((image, index) => {
+    if (index < 4) image.loading = "eager";
+  });
+}
+
 const seroCardNavigation = document.getElementById("sero-card-navigation");
 
 
@@ -4755,6 +4781,26 @@ vi:["Hãy ủng hộ sự phát triển của KMON!","Sự ủng hộ của bạ
 })();
 </script>
 <script>
+const kmonCollectionLink = document.querySelector('#cards a[href="#card-collection"]');
+kmonCollectionLink?.addEventListener("click", event => {
+  if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey ||
+      event.shiftKey || event.altKey || location.hash === "#card-collection") return;
+  kmonSmoothCollection = true;
+});
+if (kmonCollectionLink && "IntersectionObserver" in window) {
+  const observer = new IntersectionObserver(entries => {
+    if (!entries.some(entry => entry.isIntersecting)) return;
+    observer.disconnect();
+    const prepare = () => {
+      if (!document.hidden && !document.documentElement.dataset.kmonAuth &&
+          kmonCollectionLink.getClientRects().length) renderKmonCollection();
+    };
+    if ("requestIdleCallback" in window) requestIdleCallback(prepare);
+    else requestAnimationFrame(prepare);
+  }, {rootMargin: "120px 0px"});
+  observer.observe(kmonCollectionLink);
+}
+
 document.addEventListener("pointerdown", event => {
   const link = event.target.closest?.('a[href^="#"]');
   if (!link || link.hash === location.hash || !kmonCanPrefetch()) return;
