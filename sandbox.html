@@ -4260,8 +4260,60 @@ function renderRelatedNavigation(container, cardKey, episodeKey) {
 }
 
 const kmonCollectLabels = {"ko":["지금 나에게 힘이 되어 줄 카드를 만나보세요!","등급마다 다른 고유 능력을 가진 4종의 디지털 카드 중 자신에게 필요한 능력을 소장해 보세요.","카드 소장하기"],"en":["Discover a card that gives you strength when you need it most!","Choose from four digital cards with distinct abilities and collect the one that speaks to your needs.","Collect this card"],"zh":["寻找此刻能给你心灵力量的卡牌！","四种数字卡牌各有独特能力，收藏符合自身需要的能力。","收藏卡牌"],"ja":["今のあなたの心の支えになるカードを見つけよう！","異なる固有能力を持つ4種類のデジタルカードから、自分に必要な能力をコレクションしましょう。","カードをコレクション"],"vi":["Hãy tìm một tấm thẻ tiếp thêm sức mạnh tinh thần cho bạn lúc này!","Chọn trong 4 thẻ kỹ thuật số có năng lực riêng và sưu tầm năng lực phù hợp với nhu cầu của bạn.","Sưu tầm thẻ"],"id":["Temukan kartu yang memberi kekuatan batin saat kamu membutuhkannya!","Pilih dari empat kartu digital dengan kemampuan unik dan koleksi kemampuan yang kamu butuhkan.","Koleksi kartu"],"es":["¡Descubre una carta que te dé fuerza interior cuando la necesites!","Elige entre cuatro cartas digitales con habilidades únicas y colecciona la que mejor se adapte a tus necesidades.","Coleccionar carta"],"fr":["Découvrez une carte qui vous donne de la force intérieure quand vous en avez besoin !","Parmi quatre cartes numériques aux capacités uniques, collectionnez celle qui répond à vos besoins.","Collectionner la carte"],"de":["Entdecke eine Karte, die dir gerade jetzt innere Stärke gibt!","Wähle aus vier digitalen Karten mit einzigartigen Fähigkeiten diejenige, die zu deinen Bedürfnissen passt.","Karte sammeln"],"pt":["Descubra uma carta que lhe dê força interior quando você precisar!","Escolha entre quatro cartas digitais com habilidades únicas e colecione aquela que corresponde às suas necessidades.","Colecionar carta"]};
+const kmonDetailCardImages = {
+  "testnet-media/optimized/sero_normal_thumbnail_1-eddf91d07ab3.webp": "testnet-media/optimized/sero_normal_thumbnail_1-eddf91d07ab3-detail-192-3f65fa1dbd46.avif",
+  "testnet-media/optimized/sero_rare_thumbnail_1-352f086b2d21.webp": "testnet-media/optimized/sero_rare_thumbnail_1-352f086b2d21-detail-192-c4701d3947cb.avif",
+  "testnet-media/optimized/sero_epic_thumbnail_1-2df7234cfece.webp": "testnet-media/optimized/sero_epic_thumbnail_1-2df7234cfece-detail-192-cf5bc994775f.avif",
+  "sero_legend_thumbnail_1.webp": "testnet-media/optimized/sero_legend_thumbnail_1-detail-192-0700a93cf369.avif",
+  "testnet-media/optimized/chemi_normal_thumbnail_1-b8906c42ebb6.webp": "testnet-media/optimized/chemi_normal_thumbnail_1-b8906c42ebb6-detail-192-a0f5486f94e6.avif",
+  "testnet-media/optimized/chemi_rare_thumbnail_1-e40026fca1d8.webp": "testnet-media/optimized/chemi_rare_thumbnail_1-e40026fca1d8-detail-192-8eeb34f50122.avif",
+  "testnet-media/optimized/chemi_epic_thumbnail_1-dcca0fad74e1.webp": "testnet-media/optimized/chemi_epic_thumbnail_1-dcca0fad74e1-detail-192-893e6e5edff4.avif",
+  "testnet-media/optimized/chemi_legend_thumbnail_1-05d4e7c4170e.webp": "testnet-media/optimized/chemi_legend_thumbnail_1-05d4e7c4170e-detail-192-0d3be745d289.avif",
+  "testnet-media/optimized/dumboo_normal_thumbnail_1-06cdff015e19.webp": "testnet-media/optimized/dumboo_normal_thumbnail_1-06cdff015e19-detail-192-f17c2638802b.avif",
+  "testnet-media/optimized/dumboo_rare_thumbnail_1-920ab5c36499.webp": "testnet-media/optimized/dumboo_rare_thumbnail_1-920ab5c36499-detail-192-a858e139c6b0.avif",
+  "testnet-media/optimized/dumboo_epic_thumbnail_1-6fb645b6a445.webp": "testnet-media/optimized/dumboo_epic_thumbnail_1-6fb645b6a445-detail-192-94ad497d583e.avif",
+  "testnet-media/optimized/dumboo_legend_thumbnail_1-208d6c845c2d.webp": "testnet-media/optimized/dumboo_legend_thumbnail_1-208d6c845c2d-detail-192-a74774c54bd8.avif",
+  "testnet-media/optimized/water_normal_thumbnail_1-5f1af35a9528.webp": "testnet-media/optimized/water_normal_thumbnail_1-5f1af35a9528-detail-192-42f51d0f8b90.avif",
+  "testnet-media/optimized/water_rare_thumbnail_1-b88738c1efe6.webp": "testnet-media/optimized/water_rare_thumbnail_1-b88738c1efe6-detail-192-7ee0bca6b659.avif",
+  "testnet-media/optimized/water_epic_thumbnail_1-4164f5fdcf18.webp": "testnet-media/optimized/water_epic_thumbnail_1-4164f5fdcf18-detail-192-d4d8d4c40622.avif",
+  "testnet-media/optimized/water_legend_thumbnail_1-5ca0f526a661.webp": "testnet-media/optimized/water_legend_thumbnail_1-5ca0f526a661-detail-192-202abe92773d.avif",
+  "testnet-media/optimized/ddbo_normal_thumbnail_1-400f2782ee31.webp": "testnet-media/optimized/ddbo_normal_thumbnail_1-400f2782ee31-detail-192-a462680350a4.avif",
+  "testnet-media/optimized/ddbo_rare_thumbnail_1-642c70e276ad.webp": "testnet-media/optimized/ddbo_rare_thumbnail_1-642c70e276ad-detail-192-c455ee8927c5.avif",
+  "testnet-media/optimized/ddbo_epic_thumbnail_1-cfd59bc1fc98.webp": "testnet-media/optimized/ddbo_epic_thumbnail_1-cfd59bc1fc98-detail-192-1ff81132504c.avif",
+  "testnet-media/optimized/ddbo_legend_thumbnail_1-24704237ee17.webp": "testnet-media/optimized/ddbo_legend_thumbnail_1-24704237ee17-detail-192-004b370e3087.avif",
+  "testnet-media/optimized/dongja_normal_thumbnail_1-fec14780d30b.webp": "testnet-media/optimized/dongja_normal_thumbnail_1-fec14780d30b-detail-192-1b04f329d647.avif",
+  "testnet-media/optimized/dongja_rare_thumbnail_1-bea4de1f38d8.webp": "testnet-media/optimized/dongja_rare_thumbnail_1-bea4de1f38d8-detail-192-24d58c797b53.avif",
+  "testnet-media/optimized/dongja_epic_thumbnail_1-444f83aceadd.webp": "testnet-media/optimized/dongja_epic_thumbnail_1-444f83aceadd-detail-192-cdace370f329.avif",
+  "testnet-media/optimized/dongja_legend_thumbnail_1-e56ebf7b1c57.webp": "testnet-media/optimized/dongja_legend_thumbnail_1-e56ebf7b1c57-detail-192-35a085706d70.avif",
+  "testnet-media/optimized/dongnyeo_normal_thumbnail_1-02f180cb750a.webp": "testnet-media/optimized/dongnyeo_normal_thumbnail_1-02f180cb750a-detail-192-eb7ce57de52a.avif",
+  "testnet-media/optimized/dongnyeo_rare_thumbnail_1-d22aab19902e.webp": "testnet-media/optimized/dongnyeo_rare_thumbnail_1-d22aab19902e-detail-192-118b6b0ac4e6.avif",
+  "testnet-media/optimized/dongnyeo_epic_thumbnail_1-08c133ee2eb2.webp": "testnet-media/optimized/dongnyeo_epic_thumbnail_1-08c133ee2eb2-detail-192-a65257a90bd2.avif",
+  "testnet-media/optimized/dongnyeo_legend_thumbnail_1-59d84ebf1350.webp": "testnet-media/optimized/dongnyeo_legend_thumbnail_1-59d84ebf1350-detail-192-24a66d467af5.avif",
+  "testnet-media/optimized/bbebbe_normal_thumbnail_1-299927f1c983.webp": "testnet-media/optimized/bbebbe_normal_thumbnail_1-299927f1c983-detail-192-61c50e726775.avif",
+  "testnet-media/optimized/bbebbe_rare_thumbnail_1-31d88a00812e.webp": "testnet-media/optimized/bbebbe_rare_thumbnail_1-31d88a00812e-detail-192-bac776af2fa4.avif",
+  "testnet-media/optimized/bbebbe_epic_thumbnail_1-325047e1e565.webp": "testnet-media/optimized/bbebbe_epic_thumbnail_1-325047e1e565-detail-192-21373a1ba92e.avif",
+  "testnet-media/optimized/bbebbe_legend_thumbnail_1-c4ee8e65f5bf.webp": "testnet-media/optimized/bbebbe_legend_thumbnail_1-c4ee8e65f5bf-detail-192-36520352cab7.avif",
+  "testnet-media/optimized/chesy_normal_thumbnail_1-e64ec6a7abdc.webp": "testnet-media/optimized/chesy_normal_thumbnail_1-e64ec6a7abdc-detail-192-54ef38507a37.avif",
+  "testnet-media/optimized/chesy_rare_thumbnail_1-fb0bed8c2c18.webp": "testnet-media/optimized/chesy_rare_thumbnail_1-fb0bed8c2c18-detail-192-7ee7fa4376ff.avif",
+  "testnet-media/optimized/chesy_epic_thumbnail_1-ffae21ab4504.webp": "testnet-media/optimized/chesy_epic_thumbnail_1-ffae21ab4504-detail-192-a34eebcd84d3.avif",
+  "testnet-media/optimized/chesy_legend_thumbnail_1-4f9adab30d8e.webp": "testnet-media/optimized/chesy_legend_thumbnail_1-4f9adab30d8e-detail-192-8d184ee288ee.avif",
+  "testnet-media/optimized/geuseundae_normal_thumbnail_1-a2bf64e5754d.webp": "testnet-media/optimized/geuseundae_normal_thumbnail_1-a2bf64e5754d-detail-192-447c1b23c332.avif",
+  "testnet-media/optimized/geuseundae_rare_thumbnail_1-535333684f1b.webp": "testnet-media/optimized/geuseundae_rare_thumbnail_1-535333684f1b-detail-192-0b1ee08bff8e.avif",
+  "testnet-media/optimized/geuseundae_epic_thumbnail_1-9e6a88cecb0b.webp": "testnet-media/optimized/geuseundae_epic_thumbnail_1-9e6a88cecb0b-detail-192-dcfda33cd08a.avif",
+  "testnet-media/optimized/geuseundae_legend_thumbnail_1-d37912a185c9.webp": "testnet-media/optimized/geuseundae_legend_thumbnail_1-d37912a185c9-detail-192-aa37bdcd1317.avif",
+  "testnet-media/optimized/dokkaebi_normal_thumbnail_1-80dd337b47c0.webp": "testnet-media/optimized/dokkaebi_normal_thumbnail_1-80dd337b47c0-detail-192-67aec2223352.avif",
+  "testnet-media/optimized/dokkaebi_rare_thumbnail_1-847e1545c9f6.webp": "testnet-media/optimized/dokkaebi_rare_thumbnail_1-847e1545c9f6-detail-192-bbc9c7bde3fc.avif",
+  "testnet-media/optimized/dokkaebi_epic_thumbnail_1-488efd16d111.webp": "testnet-media/optimized/dokkaebi_epic_thumbnail_1-488efd16d111-detail-192-d8e73f06c7ef.avif",
+  "testnet-media/optimized/dokkaebi_legend_thumbnail_1-fc65ac43f043.webp": "testnet-media/optimized/dokkaebi_legend_thumbnail_1-fc65ac43f043-detail-192-e591b4b8536e.avif",
+  "testnet-media/optimized/gumiho_normal_thumbnail_1-0e5b9253c014.webp": "testnet-media/optimized/gumiho_normal_thumbnail_1-0e5b9253c014-detail-192-49d0e4921251.avif",
+  "testnet-media/optimized/gumiho_rare_thumbnail_1-b0a7d62cbcf5.webp": "testnet-media/optimized/gumiho_rare_thumbnail_1-b0a7d62cbcf5-detail-192-e6f7b1b6b33c.avif",
+  "testnet-media/optimized/gumiho_epic_thumbnail_1-0310e9e9bf75.webp": "testnet-media/optimized/gumiho_epic_thumbnail_1-0310e9e9bf75-detail-192-5abaed0e4b91.avif",
+  "testnet-media/optimized/gumiho_legend_thumbnail_1-4da1f8d22748.webp": "testnet-media/optimized/gumiho_legend_thumbnail_1-4da1f8d22748-detail-192-052258e9a28f.avif"
+};
+
 function renderRelatedPreviews(slot, cards) {
   const isBestiary = !!slot.closest("main.character-detail");
+  const useDetailImage = isBestiary && matchMedia("(max-width: 520px) and (max-resolution: 2dppx)").matches;
   const labels = kmonCollectLabels[activeLanguage] || kmonCollectLabels.ko;
   const previews = cards.map(card => {
       const {character, rarity, image, power, description} = kmonTranslated(card);
@@ -4273,7 +4325,12 @@ function renderRelatedPreviews(slot, cards) {
       thumbnail.loading = "lazy";
       thumbnail.decoding = "async";
       thumbnail.fetchPriority = "low";
-      kmonSetImage(thumbnail, image);
+      const preview = useDetailImage && kmonDetailCardImages[image];
+      if (preview) {
+        kmonAvifReady.then(supported => kmonSetImage(thumbnail, supported ? preview : image, image));
+      } else {
+        kmonSetImage(thumbnail, image);
+      }
       thumbnail.alt = "";
       const copy = document.createElement("span");
       const name = document.createElement("strong");
