@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Kmon 캐릭터 투표</title>
+<style>
+:root{font-family:Arial,"Noto Sans KR",sans-serif;color:#173453;background:#f7f2e9;--blue:#305681;--orange:#a64e13;--border:#e4d9c6}
+*{box-sizing:border-box}
+body{margin:0}
+main{max-width:760px;padding:20px clamp(16px,4vw,32px) 54px;margin:auto}
+a{color:var(--blue);font-weight:700;text-decoration:none}
+a:hover{text-decoration:underline}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #5276a5;outline-offset:3px}
+header{padding:25px 0 18px}
+h1,h2,p{margin:0}
+h1{font-size:clamp(32px,6vw,48px);letter-spacing:-.035em;color:#173453;margin-bottom:10px}
+h2{font-size:21px}
+p{line-height:1.55}
+.notice{color:#5e4a31;font-size:14px}
+.bar{display:grid;grid-template-columns:1fr 1fr;background:#fffaf2;border:1px solid var(--border);border-radius:14px;padding:14px 16px;margin:0 0 22px;gap:14px}
+.bar strong{display:block;margin-top:6px;font-size:18px;color:var(--orange)}
+.bar span{font-size:14px;color:var(--blue)}
+section{margin-top:22px;scroll-margin-top:16px}
+.rank-title{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+#rank-kind{font-size:13px;color:var(--blue)}
+#ranking{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:7px}
+#ranking li{border:1px solid var(--border);background:#fffdf8;border-radius:10px;padding:9px 12px;display:grid;grid-template-columns:auto auto 1fr auto;align-items:center;gap:9px;font-size:14px}
+#ranking li.empty{display:block}
+#ranking img{width:38px;height:38px;object-fit:cover;border-radius:8px;background:#eee4d3}
+.rank-number,.votes{color:var(--orange);font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;margin-top:12px}
+.character{min-width:0;background:#fffdf8;border:1px solid var(--border);overflow:hidden;border-radius:13px}
+.character>img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;background:#ede5d7}
+.card-body{padding:11px;display:grid;gap:8px}
+.card-name{font-weight:700;word-break:keep-all;min-height:1.25em}
+button{font:inherit;cursor:pointer}
+.vote-button,.confirm{background:#a64e13;color:#fff;border:0;border-radius:8px;padding:9px 12px;font-weight:700;min-height:42px}
+button:disabled{cursor:default;opacity:.56}
+.cancel{border:1px solid var(--border);border-radius:8px;color:var(--blue);background:#fff;padding:9px 12px;font-weight:700;min-height:42px}
+dialog{width:min(420px,calc(100% - 32px));border:1px solid var(--border);border-radius:16px;color:#173453;background:#fffaf2;padding:18px}
+dialog::backdrop{background:#16293980}
+form{display:grid;gap:12px}
+label{font-weight:700}
+input{min-width:0;width:100%;border:1px solid #bba98d;border-radius:8px;padding:10px;color:#173453;background:#fff;font:inherit}
+.actions{display:flex;justify-content:flex-end;gap:8px}
+#feedback:not(:empty){background:#e9eff8;padding:9px 12px;border-radius:8px;margin-top:12px}
+@media(min-width:650px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<main>
+<a id="back" href="./attendance-test.html?v=kp-vote-1">← 출석으로 돌아가기</a>
+<header>
+<h1 id="title">Kmon 캐릭터 투표</h1>
+<p class="notice" id="notice">테스트 미리보기 · 이 브라우저의 체험용 KP로 투표해 볼 수 있어요.</p>
+</header>
+<div class="bar">
+<div><span id="balance-label">체험용 KP</span><strong id="balance">1,000 KP</strong></div>
+<div><span id="deadline-label">이번 주 마감 · 한국시간</span><strong id="deadline"></strong></div>
+</div>
+<section aria-labelledby="ranking-title">
+<div class="rank-title"><h2 id="ranking-title">지난주 TOP 3</h2><span id="rank-kind"></span></div>
+<ol id="ranking"></ol>
+</section>
+<section aria-labelledby="grid-title">
+<h2 id="grid-title">이번 주 투표</h2>
+<p id="feedback" role="status"></p>
+<div class="grid" id="characters"></div>
+</section>
+</main>
+<dialog id="ballot" aria-labelledby="ballot-title">
+<form id="vote-form">
+<h2 id="ballot-title"></h2>
+<label id="quantity-label" for="quantity">투표할 표 수 (1표 = 1 KP)</label>
+<input type="number" inputmode="numeric" min="1" step="1" required id="quantity" autofocus>
+<p id="remaining"></p>
+<div class="actions">
+<button class="cancel" id="cancel" type="button">취소</button>
+<button class="confirm" id="confirm" type="submit">투표 확정</button>
+</div>
+</form>
+</dialog>
+<script>
+const characters = [
+  {
+    "id": "sero",
+    "ko": "세로",
+    "en": "Sero",
+    "image": "testnet-media/thumb-sero_thumbnail_1-256.webp"
+  },
+  {
+    "id": "chesy",
+    "ko": "체시",
+    "en": "Chesy",
+    "image": "testnet-media/thumb-chesy_thumbnail_1-256.webp"
+  },
+  {
+    "id": "chery",
+    "ko": "체리",
+    "en": "Chery",
+    "image": "testnet-media/thumb-chery_thumbnail_1-256.webp"
+  },
+  {
+    "id": "chemi",
+    "ko": "체미",
+    "en": "Chemi",
+    "image": "testnet-media/thumb-chemi_thumbnail_1-256.webp"
+  },
+  {
+    "id": "dumboo",
+    "ko": "덤부",
+    "en": "Dumboo",
+    "image": "testnet-media/thumb-dumboo_thumbnail_1-256.webp"
+  },
+  {
+    "id": "ddboaq",
+    "ko": "뚱보아귀",
+    "en": "Hungry Monster",
+    "image": "testnet-media/thumb-ddboaq_thumbnail_1-256.webp"
+  },
+  {
+    "id": "water_ghost",
+    "ko": "물귀신",
+    "en": "Water Ghost",
+    "image": "testnet-media/thumb-water_ghost_thumbnail_1-256.webp"
+  },
+  {
+    "id": "dong_girl",
+    "ko": "동녀",
+    "en": "Ghost of a Little Girl",
+    "image": "testnet-media/thumb-dong_girl_thumbnail_1-256.webp"
+  },
+  {
+    "id": "egg",
+    "ko": "달걀귀신",
+    "en": "Egg Ghost",
+    "image": "testnet-media/thumb-egg_1_updated-256.webp"
+  },
+  {
+    "id": "bbeaq",
+    "ko": "빼빼아귀",
+    "en": "Skinny Hungry Monster",
+    "image": "testnet-media/thumb-bbeaq_thumbnail_1-256.webp"
+  },
+  {
+    "id": "dong_boy",
+    "ko": "동자",
+    "en": "Ghost of a Little Boy",
+    "image": "testnet-media/thumb-dong_boy_thumbnail_1-256.webp"
+  },
+  {
+    "id": "geuseundae",
+    "ko": "그슨대",
+    "en": "Geusundae",
+    "image": "testnet-media/thumb-geuseundae_thumbnail_1-256.webp"
+  },
+  {
+    "id": "dokkaebi",
+    "ko": "도깨비",
+    "en": "Dokkaebi",
+    "image": "testnet-media/thumb-dokkaebi_thumbnail_1-256.webp"
+  },
+  {
+    "id": "gumiho",
+    "ko": "구미호",
+    "en": "Gumiho",
+    "image": "testnet-media/thumb-gumiho_thumbnail_1-256.webp"
+  },
+  {
+    "id": "jiangshi",
+    "ko": "강시",
+    "en": "Jiangshi",
+    "image": "testnet-media/thumb-Jiangshi_thumbnail_1-256.webp"
+  },
+  {
+    "id": "dracula",
+    "ko": "드라큘라",
+    "en": "Dracula",
+    "image": "testnet-media/thumb-dracula_thumbnail_1-256.webp"
+  },
+  {
+    "id": "frankenstein",
+    "ko": "프랑켄슈타인",
+    "en": "Frankenstein",
+    "image": "testnet-media/thumb-frankenstein_thumbnail_1-256.webp"
+  },
+  {
+    "id": "oni",
+    "ko": "오니",
+    "en": "Oni",
+    "image": "testnet-media/thumb-oni_thumbnail_1-256.webp"
+  }
+];
+let korean = true;
+try {
+  korean = !localStorage.getItem("kmon-language") || localStorage.getItem("kmon-language") === "ko";
+} catch {}
+const tr = (ko, en) => korean ? ko : en;
+const $ = id => document.getElementById(id);
+const locale = tr("ko-KR", "en");
+document.documentElement.lang = tr("ko", "en");
+const labels = {
+  back: tr("← 출석으로 돌아가기", "← Back to check-in"),
+  title: tr("Kmon 캐릭터 투표", "Kmon Character Vote"),
+  notice: tr("체험용 KP와 투표 기록은 이 탭에만 저장돼요.", "Test preview · Demo KP and votes stay in this tab."),
+  "balance-label": tr("체험용 KP", "Demo KP"),
+  "deadline-label": tr("이번 주 마감 · 한국시간", "Weekly deadline · Korea time"),
+  "ranking-title": tr("지난주 TOP 3", "Last week’s top 3"),
+  "grid-title": tr("이번 주 투표", "This week’s vote"),
+  "quantity-label": tr("투표할 표 수 (1표 = 1 KP)", "Votes to cast (1 vote = 1 KP)"),
+  cancel: tr("취소", "Cancel"),
+  confirm: tr("투표 확정", "Confirm vote")
+};
+for (const [id, label] of Object.entries(labels)) $(id).textContent = label;
+document.title = labels.title;
+
+const day = 86_400_000;
+const week = 7 * day;
+const koreaOffset = 9 * 60 * 60 * 1000;
+const storageKey = "kmon-test-vote-preview-v1";
+function weekStart(now) {
+  const korea = new Date(now + koreaOffset);
+  const daysSinceMonday = (korea.getUTCDay() + 6) % 7;
+  return Date.UTC(korea.getUTCFullYear(), korea.getUTCMonth(), korea.getUTCDate() - daysSinceMonday) - koreaOffset;
+}
+
+let state = { balance: 1000, rounds: {}, sampleRound: weekStart(Date.now()) - week };
+try {
+  const saved = JSON.parse(sessionStorage.getItem(storageKey));
+  if (Number.isSafeInteger(saved?.balance) && saved.balance >= 0 && saved.rounds) state = saved;
+} catch {}
+
+let ballot;
+const buttons = new Map();
+const number = value => value.toLocaleString(locale);
+const nameOf = character => tr(character.ko, character.en);
+const formatVotes = votes => tr(number(votes) + "표", number(votes) + (votes === 1 ? " vote" : " votes"));
+const dateLabel = new Intl.DateTimeFormat(locale,{timeZone:"Asia/Seoul",month:"short",day:"numeric",weekday:"short"});
+
+function render() {
+  const current = weekStart(Date.now());
+  $("balance").textContent = number(state.balance) + " KP";
+  $("deadline").textContent = dateLabel.format(current + week) + tr(" 00:00", " 00:00");
+  const previous = state.rounds[current - week];
+  const showExample = !previous && current - week === state.sampleRound;
+  const results = previous || (showExample ? { sero: 152, gumiho: 130, dokkaebi: 84 } : {});
+  $("rank-kind").textContent = showExample ? tr("순위 예시", "Example results") : "";
+  const ranked = characters
+    .filter(character => results[character.id] > 0)
+    .sort((a,b) => results[b.id] - results[a.id]);
+  let rank = 0;
+  const rows = ranked.flatMap((character,index) => {
+    if (!index || results[character.id] !== results[ranked[index - 1].id]) rank = index + 1;
+    if (rank > 3) return [];
+    const row = document.createElement("li");
+    const ordinal = document.createElement("span");
+    const picture = document.createElement("img");
+    const name = document.createElement("span");
+    const count = document.createElement("span");
+    ordinal.className = "rank-number";
+    ordinal.textContent = rank;
+    picture.src = character.image;
+    picture.alt = "";
+    name.textContent = nameOf(character);
+    count.className = "votes";
+    count.textContent = formatVotes(results[character.id]);
+    row.append(ordinal,picture,name,count);
+    return [row];
+  });
+  if (!rows.length) {
+    const empty = document.createElement("li");
+    empty.className = "empty";
+    empty.textContent = tr("지난주 투표가 없어요.", "No votes last week.");
+    rows.push(empty);
+  }
+  $("ranking").replaceChildren(...rows);
+  for (const [id, {button, tally}] of buttons) {
+    button.disabled = state.balance === 0;
+    tally.textContent = formatVotes(state.rounds[current]?.[id] || 0);
+  }
+}
+
+for (const character of characters) {
+  const article = document.createElement("article");
+  article.className = "character";
+  const image = document.createElement("img");
+  image.loading = "lazy";
+  image.decoding = "async";
+  image.alt = "";
+  image.src = character.image;
+  const details = document.createElement("div");
+  details.className = "card-body";
+  const name = document.createElement("p");
+  name.className = "card-name";
+  name.textContent = nameOf(character);
+  const tally = document.createElement("p");
+  tally.className = "notice";
+  const button = document.createElement("button");
+  button.className = "vote-button";
+  button.type = "button";
+  button.textContent = tr("투표", "Vote");
+  button.setAttribute("aria-label", tr(nameOf(character) + "에게 투표", "Vote for " + nameOf(character)));
+  button.addEventListener("click", () => {
+    ballot = {character, round: weekStart(Date.now())};
+    $("ballot-title").textContent = tr(nameOf(character) + "에게 투표", "Vote for " + nameOf(character));
+    $("quantity").max = state.balance;
+    $("quantity").value = 1;
+    updateRemaining();
+    $("ballot").showModal();
+    $("quantity").select();
+  });
+  details.append(name,tally,button);
+  article.append(image,details);
+  $("characters").append(article);
+  buttons.set(character.id,{button,tally});
+}
+
+function updateRemaining() {
+  const quantity = $("quantity").valueAsNumber;
+  const valid = Number.isSafeInteger(quantity) && quantity >= 1 && quantity <= state.balance;
+  $("confirm").disabled = !valid;
+  $("remaining").textContent = valid
+    ? tr("투표 후 잔액 ", "Balance after voting: ") + number(state.balance - quantity) + " KP"
+    : tr("보유 KP 안에서 표 수를 골라 주세요.", "Choose a vote count within your KP balance.");
+}
+$("quantity").addEventListener("input",updateRemaining);
+$("cancel").onclick = () => $("ballot").close();
+$("vote-form").addEventListener("submit",event => {
+  event.preventDefault();
+  if (!$("ballot").open || !ballot || !$("quantity").checkValidity()) return;
+  const {character,round} = ballot;
+  const quantity = $("quantity").valueAsNumber;
+  if (!Number.isSafeInteger(quantity) || quantity < 1 || quantity > state.balance) return;
+  $("ballot").close();
+  ballot = null;
+  if (round !== weekStart(Date.now())) {
+    $("feedback").textContent = tr("새 회차가 시작됐어요. 다시 투표해 주세요.", "A new round has started. Please vote again.");
+    render();
+    return;
+  }
+  const totals = state.rounds[round] ??= {};
+  totals[character.id] = (totals[character.id] || 0) + quantity;
+  state.balance -= quantity;
+  try { sessionStorage.setItem(storageKey, JSON.stringify(state)); } catch {}
+  $("feedback").textContent = tr(nameOf(character) + "에게 " + formatVotes(quantity) + "를 보냈어요.", "Cast " + formatVotes(quantity) + " for " + nameOf(character) + ".");
+  render();
+});
+
+render();
+window.addEventListener("pageshow",render);
+window.setInterval(render,60_000);
+</script>
+</body>
+</html>
