@@ -1956,6 +1956,16 @@ if (/Android/i.test(navigator.userAgent) &&
         
         <div class="sero-episode-links" data-related-video="dracula"></div>
       </article>
+      <article class="episode-item" id="episode-extra-8" data-episode-extra hidden>
+        <h3 class="episode-title" id="episode-title-8">EP.08 구미호</h3>
+        <div class="episode-video" style="aspect-ratio: 20 / 11;">
+          <video controls playsinline preload="none" data-poster="gumiho_vod_1_poster.webp">
+            <source src="gumiho_vod_1.mp4" type="video/mp4">
+            브라우저에서 영상을 재생할 수 없습니다.
+          </video>
+        </div>
+        <div class="sero-episode-links" data-related-video="gumiho"></div>
+      </article>
     </div>
     <div class="more-monsters-wrap" id="episode-more-wrap"><a class="more-monsters-button" id="episode-more" href="#episodes">영상 더보기</a></div>
     <div class="detail-bottom" id="episode-back-wrap" hidden><a class="detail-back" id="episode-back" href="#videos">← 메인으로 돌아가기</a></div>
@@ -2176,6 +2186,19 @@ if (/Android/i.test(navigator.userAgent) &&
   
 </main>
 
+<main id="gumiho-episode-detail" class="character-detail" style="display:none">
+  <div class="sero-video-panel sero-video-panel-detail">
+    <div class="detail-heading"><h1 data-related-title="8">EP.08 구미호</h1></div>
+    <div class="episode-video" style="aspect-ratio: 20 / 11;">
+          <video controls playsinline preload="none" data-poster="gumiho_vod_1_poster.webp">
+            <source src="gumiho_vod_1.mp4" type="video/mp4">
+            브라우저에서 영상을 재생할 수 없습니다.
+          </video>
+        </div>
+    <div class="sero-episode-links" data-related-video="gumiho"></div>
+  </div>
+</main>
+
 <main id="sero-episode-detail" class="character-detail" style="display:none">
   <a class="detail-back" href="#sero" data-sero-episode-back>도감 보기</a>
   <div class="sero-video-panel sero-video-panel-detail">
@@ -2359,7 +2382,16 @@ if (/Android/i.test(navigator.userAgent) &&
     <p class="detail-intro">요괴 : 구미호</p>
   </div>
   <div class="character-gallery" id="gumiho-gallery"></div>
-  <div class="sero-related"><div data-related-previews="gumiho"></div></div>
+  <div class="sero-related">
+    <a class="sero-episode-link" href="#episode-gumiho">
+      <strong data-related-title="8">EP.08 구미호 · 에피소드 영상</strong>
+      <span class="sero-episode-poster">
+        <img src="gumiho_vod_1_poster.webp" alt="" loading="lazy">
+        <span class="sero-episode-play" aria-hidden="true">▶</span>
+      </span>
+    </a>
+    <div data-related-previews="gumiho"></div>
+  </div>
   <div class="detail-bottom"><a class="detail-back" href="#monster-index">← 도감으로 돌아가기</a></div>
 </main>
 
@@ -3011,7 +3043,8 @@ function applyTranslations(language) {
     pt: ["Fantasma da água", "Fantasma do ovo", "Monstro guloso"],
   };
   const names = episodeNames[language] || episodeNames.ko;
-  [...names, ...(language === "ko" ? ["체리", "강시", "세로", "드라큘라"] : ["Chery", "Jiangshi", "Sero", ({zh:"德古拉",ja:"ドラキュラ"})[language] || "Dracula"])].forEach((name, index) => {
+  const gumihoName = ({ko:"구미호",zh:"九尾狐",ja:"九尾の狐"})[language] || "Gumiho";
+  [...names, ...(language === "ko" ? ["체리", "강시", "세로", "드라큘라"] : ["Chery", "Jiangshi", "Sero", ({zh:"德古拉",ja:"ドラキュラ"})[language] || "Dracula"]), gumihoName].forEach((name, index) => {
     document.getElementById("episode-title-" + (index + 1)).textContent = "EP.0" + (index + 1) + " " + name;
   });
   const episodeMoreLabels = {"ko":"영상 더보기","en":"More Videos","zh":"查看更多视频","ja":"動画をもっと見る","vi":"Xem thêm video","id":"Lihat Video Lainnya","es":"Ver más videos","fr":"Voir plus de vidéos","de":"Weitere Videos","pt":"Ver mais vídeos"};
@@ -3328,6 +3361,7 @@ function updatePage() {
     "#episode-jiangshi":"jiangshi-episode-detail",
     "#episode-sero":"sero-episode-detail",
     "#episode-dracula":"dracula-episode-detail",
+    "#episode-gumiho":"gumiho-episode-detail",
     "#chesy":"chesy-detail",
     "#chery":"chery-detail",
     "#chemi":"chemi-detail",
@@ -3361,6 +3395,7 @@ function updatePage() {
     document.getElementById("jiangshi-episode-detail").style.display = "none";
     document.getElementById("sero-episode-detail").style.display = "none";
     document.getElementById("dracula-episode-detail").style.display = "none";
+    document.getElementById("gumiho-episode-detail").style.display = "none";
     document.getElementById("chesy-detail").style.display = "none";
     document.getElementById("chery-detail").style.display = "none";
     document.getElementById("chemi-detail").style.display = "none";
@@ -3418,6 +3453,7 @@ function updatePage() {
   document.getElementById("jiangshi-episode-detail").style.display = selectedPage === "jiangshi-episode-detail" ? "block" : "none";
   document.getElementById("sero-episode-detail").style.display = selectedPage === "sero-episode-detail" ? "block" : "none";
     document.getElementById("dracula-episode-detail").style.display = selectedPage === "dracula-episode-detail" ? "block" : "none";
+    document.getElementById("gumiho-episode-detail").style.display = selectedPage === "gumiho-episode-detail" ? "block" : "none";
   document.getElementById("chesy-detail").style.display = selectedPage === "chesy-detail" ? "block" : "none";
   document.getElementById("chery-detail").style.display = selectedPage === "chery-detail" ? "block" : "none";
   document.getElementById("chemi-detail").style.display = selectedPage === "chemi-detail" ? "block" : "none";
@@ -4265,7 +4301,7 @@ const seroCardNavigation = document.getElementById("sero-card-navigation");
 
 
 const relatedCardRoutes = {"sero":"sero","chery":"chery","chemi":"chemi","egg":"egg","dumboo":"dumboo","water":"water_ghost","ddbo":"ddboaq","dongja":"dong_boy","dongnyeo":"dong_girl","bbebbe":"bbeaq","chesy":"chesy","geuseundae":"geuseundae","dokkaebi":"dokkaebi","gumiho":"gumiho"};
-const relatedEpisodeRoutes = {"water_ghost":{"card":"water","number":1},"egg":{"card":"egg","number":2},"ddboaq":{"card":"ddbo","number":3},"chery":{"card":"chery","number":4},"jiangshi":{"card":"","number":5},"sero":{"card":"sero","number":6},"dracula":{"card":"","number":7}};
+const relatedEpisodeRoutes = {"water_ghost":{"card":"water","number":1},"egg":{"card":"egg","number":2},"ddboaq":{"card":"ddbo","number":3},"chery":{"card":"chery","number":4},"jiangshi":{"card":"","number":5},"sero":{"card":"sero","number":6},"dracula":{"card":"","number":7},"gumiho":{"card":"gumiho","number":8}};
 const relatedLinkLabels = {"ko":["도감 보기","카드 보기"],"en":["View bestiary","View cards"],"zh":["查看图鉴","查看卡牌"],"ja":["図鑑を見る","カードを見る"],"vi":["Xem bách khoa","Xem thẻ"],"id":["Lihat entri","Lihat kartu"],"es":["Ver bestiario","Ver cartas"],"fr":["Voir la fiche","Voir les cartes"],"de":["Eintrag ansehen","Karten ansehen"],"pt":["Ver bestiário","Ver cartas"]};
 const relatedWatchLabels = {
     ko:"영상 보기", en:"Watch video", zh:"观看视频", ja:"動画を見る", vi:"Xem video",
