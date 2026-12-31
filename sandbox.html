@@ -236,19 +236,10 @@ function kmonPreloadImage(source, priority) {
   });
 }
 
-function kmonPrepareBestiary(route, start = 0, priority = "high") {
-  if (route === "monster-index") {
-    monsters.slice(start, start + KMON_EAGER_THUMBNAILS).forEach((monster, index) => {
-      if (monster.thumbnail) {
-        kmonPreloadImage(kmonIndexThumbnail(monster.thumbnail),
-          priority === "high" && index >= 3 ? "auto" : priority);
-      }
-    });
-    return;
-  }
+function kmonPrepareBestiary(route) {
   if (!Object.prototype.hasOwnProperty.call(kmonGalleryLeadFiles, route)) return;
   kmonGalleryLeadFiles[route].forEach((file, index) => {
-    kmonPreloadImage(kmonStillSource(file, index), index === 0 ? priority : "auto");
+    kmonPreloadImage(kmonStillSource(file, index), index === 0 ? "high" : "auto");
   });
 }
 
@@ -2584,21 +2575,17 @@ function kmonCanPrefetch() {
   return !connection?.saveData && !/^(slow-)?2g$/.test(connection?.effectiveType || "");
 }
 
-function kmonWarmNextIndexPage(grid, page) {
-  const nextStart = page * MONSTERS_PER_PAGE;
-  if (!kmonMobileGallery() || nextStart >= monsters.length || !kmonCanPrefetch()) return;
-  const images = [...grid.querySelectorAll('img[loading="eager"]')];
-  Promise.allSettled(images.map(image => typeof image.decode === "function" ? image.decode() : undefined)).then(() => {
-    const warm = () => {
-      if (location.hash !== "#monster-index" || monsterIndexPage !== page || document.hidden ||
-          document.documentElement.dataset.kmonAuth) return;
-      kmonPrepareBestiary("monster-index", nextStart, "low");
-    };
-    if ("requestIdleCallback" in window) requestIdleCallback(warm, {timeout:600});
-    else setTimeout(warm, 100);
+function clearPendingBestiaryThumbnails() {
+  let cleared = false;
+  document.querySelectorAll("#monster-index-grid img").forEach(image => {
+    if (image.hasAttribute("src") && image.complete) return;
+    kmonPendingImages.delete(image);
+    image.onerror = null;
+    image.removeAttribute("src");
+    cleared = true;
   });
+  if (cleared) renderedMonsterLanguage = undefined;
 }
-
 
 function renderMonsterIndex(page=1) {
   const grid = document.getElementById("monster-index-grid");
@@ -2607,6 +2594,7 @@ function renderMonsterIndex(page=1) {
   const pageCount = Math.max(1,Math.ceil(monsters.length/MONSTERS_PER_PAGE));
   const pageToRender = Math.min(Math.max(1,page),pageCount);
   if (pageToRender === monsterIndexPage && renderedMonsterLanguage === activeLanguage) return;
+  clearPendingBestiaryThumbnails();
   monsterIndexPage = pageToRender;
   renderedMonsterLanguage = activeLanguage;
   grid.innerHTML = "";
@@ -2666,13 +2654,9 @@ function renderMonsterIndex(page=1) {
     button.type = "button";
     button.textContent = String(i);
     if (i===monsterIndexPage) button.setAttribute("aria-current","page");
-    button.addEventListener("pointerdown", () => {
-      if (i !== monsterIndexPage && kmonCanPrefetch()) kmonPrepareBestiary("monster-index", (i - 1) * MONSTERS_PER_PAGE);
-    }, {passive:true});
     button.addEventListener("click",()=>renderMonsterIndex(i));
     pagination.appendChild(button);
   }
-  kmonWarmNextIndexPage(grid, pageToRender);
 }
 
   /* 메인 홈페이지 번역 */
@@ -3349,6 +3333,7 @@ function updatePage() {
   const hash = window.location.hash;
   const previousHash = kmonRenderedHash;
   const changed = previousHash !== hash;
+  if (changed && previousHash === "#monster-index") clearPendingBestiaryThumbnails();
   if (changed && kmonIsList(previousHash)) kmonListScroll.set(previousHash, kmonLastScroll);
   kmonRenderedHash = hash;
   if (kmonRestoreFrame) cancelAnimationFrame(kmonRestoreFrame);
@@ -4840,7 +4825,7 @@ if (kmonCollectionLink && "IntersectionObserver" in window) {
 document.addEventListener("pointerdown", event => {
   const link = event.target.closest?.('a[href^="#"]');
   if (!link || link.hash === location.hash || !kmonCanPrefetch()) return;
-  kmonPrepareBestiary(link.hash.slice(1), (monsterIndexPage - 1) * MONSTERS_PER_PAGE);
+  kmonPrepareBestiary(link.hash.slice(1));
 }, {passive:true});
 </script>
 <script src="./testnet-game-transition.js?v=5" defer></script>
